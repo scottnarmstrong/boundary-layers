@@ -1,0 +1,26 @@
+{
+  "AKMP": [
+    "AKMP.Theorem11.proof"
+  ],
+  "Combined": [
+    "Combined.DirichletRate.proof",
+    "Combined.NeumannRate.proof"
+  ],
+  "SZ16": [
+    "SZ16.Theorem12.proof",
+    "SZ16.Theorem11.proof",
+    "SZ16.Theorem11Compatible.proof",
+    "SZ16.Theorem91.proof"
+  ],
+  "SZ17": [
+    "SZ17.Theorem11.proof",
+    "SZ17.Theorem12.proof",
+    "SZ17.HolderDirichlet.proof",
+    "SZ17.HolderNeumann.proof"
+  ],
+  "Lipschitz": [
+    "Lipschitz.Dirichlet.proof",
+    "Lipschitz.Neumann.proof",
+    "Lipschitz.Sharp.proof"
+  ]
+}

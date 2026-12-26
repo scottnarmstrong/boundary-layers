@@ -1,0 +1,489 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[hidelinks,pdftitle={Homogenized boundary data are Lipschitz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\avb}[1]{\bigl\langle #1\bigr\rangle}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\wh}{\widehat}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\Ga}{\Gamma}
+\DeclareMathOperator{\re}{Re}
+\numberwithin{equation}{section}
+\title{Homogenized boundary data are Lipschitz}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider elliptic systems with smooth periodic coefficients in a smooth, uniformly convex domain, with boundary data which
+oscillate at the scale of the coefficients. We prove that the homogenized boundary data are Lipschitz, for the Dirichlet problem
+and for the Neumann problem. This is the endpoint $p=\infty$ of the $W^{1,p}$ estimates of Shen and Zhuge. We also give an
+explicit example, a scalar equation in the unit ball, in which the homogenized data are not differentiable.
+\end{abstract}
+
+\section{Introduction}
+
+Let $d\ge2$ and $m\ge1$, and let $A=(A_{ij})_{1\le i,j\le d}$ be a smooth $\Z^d$-periodic function with values in the real
+$d\times d$ arrays of $m\times m$ matrices, such that
+\begin{equation}\label{e.ell}
+ \lambda|E|^2\le A(y)E\cdot E,\qquad |A(y)E|\le M|E|\qquad\text{for all } y\in\R^d,\ E\in\R^{d\times m},
+\end{equation}
+where $\lambda>0$. No symmetry is assumed. Let $\Omega\subset\R^d$ be a smooth bounded domain whose boundary has positive
+curvature, with outer normal $n=n(x)$. Consider the Dirichlet problem
+\begin{equation}\label{e.D}
+ -\nabla\cdot\bigl(A(\tfrac x\varepsilon)\nabla u_\varepsilon\bigr)=0\ \text{ in }\Omega,\qquad
+ u_\varepsilon(x)=g(x,\tfrac x\varepsilon)\ \text{ on }\partial\Omega,
+\end{equation}
+where $g(x,y)$ is smooth, and periodic in $y$, and the Neumann problem
+\begin{equation}\label{e.N}
+ -\nabla\cdot\bigl(A(\tfrac x\varepsilon)\nabla u_\varepsilon\bigr)=0\ \text{ in }\Omega,\qquad
+ n\cdot A(\tfrac x\varepsilon)\nabla u_\varepsilon=\sum_{i,j}T_{ij}\cdot\nabla\bigl(g_{ij}(x,\tfrac x\varepsilon)\bigr)
+ \ \text{ on }\partial\Omega,
+\end{equation}
+where $T_{ij}=n_ie_j-n_je_i$ are the tangential fields, and where we require $\int_\Omega u_\varepsilon=0$. As $\varepsilon\to0$ the
+solutions converge in $L^2(\Omega)$ to the solutions of the same problems for the homogenized equation, with Dirichlet data $\bar g$ and
+Neumann data $\sum_{ij}T_{ij}\cdot\nabla\bar g_{ij}$, the latter in the sense of distributions on $\partial\Omega$. This was proved by G\'erard-Varet and Masmoudi~\cite{GVM} for the Dirichlet problem, and by Shen and
+Zhuge~\cite{SZ1} for the Neumann problem in dimension $d\ge3$; for $d=2$ a proof is contained in~\cite{BL}. The data $\bar g$ are given by a boundary layer in the
+half-space tangent to $\partial\Omega$ at $x$. The layer depends on the arithmetic properties of the normal vector $n(x)$, and
+it is not clear from its definition that $\bar g$ is even continuous. For the Dirichlet problem it was shown in~\cite{AKMP} that
+$\bar g\in W^{s,1}(\partial\Omega)$ for $s<\frac23$ if $d=2$, and that $\nabla\bar g$ is in weak $L^{2(d-1)/3}$ if $d\ge3$. Shen and
+Zhuge improved this in~\cite{SZ1}, where they also treated the Neumann problem, and then showed in~\cite{SZ2} that
+$\bar g\in W^{1,p}(\partial\Omega)$ for every $p<\infty$, for both problems. Feldman and Zhang~\cite{FZ} described the limits of the Dirichlet data at rational directions. For coefficients which do not depend on one lattice direction $\nu_0$, Aleksanyan~\cite{A} proved that the Dirichlet data are Lipschitz on every set $\{|n\cdot\nu_0|>\tau\}$ with $\tau>0$. Moskow~\cite{M} computed the limits of boundary layers for two scalar equations in the plane, and observed kinks at some rational directions. Here we treat the case $p=\infty$. By $\bar g$ we always mean
+the data given by the formulas~\eqref{e.gD} and~\eqref{e.gN} below. In the Neumann problem $\bar g$ is an array, and
+$\|g(\cdot,y)\|_{C^1(\partial\Omega)}$ is the sum of the suprema of $|g(\cdot,y)|$ and of its tangential gradient.
+
+\begin{theorem}\label{t.main}
+There is an integer $K$, depending only on $d$, such that the homogenized data of both problems satisfy, after a change on a set
+of measure zero,
+\[
+ \sup_{\partial\Omega}|\bar g|+\sup_{x\ne x'}\frac{|\bar g(x)-\bar g(x')|}{|x-x'|}\le
+ C\biggl(\int_{\T^d}\|g(\cdot,y)\|_{C^1(\partial\Omega)}^2\,dy\biggr)^{1/2}.
+\]
+The constant $C$ depends on $d$, $m$, $\lambda$, $\Omega$ and a bound for $\|A\|_{C^K}$.
+\end{theorem}
+
+The next theorem shows that in general $\bar g$ is not of class $C^1$, even if the coefficients and the data are trigonometric
+polynomials.
+
+\begin{theorem}\label{t.kink}
+Let $\Omega$ be the unit ball and $A(y)=\bigl(1+\tfrac1{50}\cos(2\pi y_1)\bigr)I_d$. The homogenized data of the Dirichlet
+problem with $g=\sin(2\pi y_1)$, and those of the Neumann problem with $g_{12}=\sin(2\pi y_1)$ and $g_{ij}=0$ for
+$(i,j)\ne(1,2)$, are not differentiable at the point $e_1\in\partial\Omega$, and they do not become so by a change on a set of
+measure zero.
+\end{theorem}
+
+The proof of Theorem~\ref{t.main} compares the layers of two normal vectors, as in~\cite{SZ2}. Here the difference is estimated by
+duality with a layer of the adjoint equation. If the phase variable is chosen so that the coefficient does not depend on the
+distance to the boundary, then it does not depend on the normal either, and Green's identity shows that the difference is of
+order $|n-n'|$ as soon as the gradients of the layers are integrable in the distance to the boundary, uniformly in the normal.
+This integrability is the main point. The gradient of a layer can decay very slowly when $n$ is close to a rational
+direction, and the energy estimate alone does not give a uniform bound for its integral. We use two observations. First, the traces of the slowly varying modes
+of the layer can be estimated by testing with corrected solutions of the homogenized adjoint equation (Section~\ref{s.trace}).
+Secondly, the Fourier transform in the distance to the boundary satisfies an algebraic equation whose coefficients are
+elementary functions, and these can be estimated near their singularities (Section~\ref{s.depth}).
+
+\subsection*{Formalization}
+Theorems~\ref{t.main} and~\ref{t.kink} have been formalized and proved in Lean~4 with Mathlib, together with the main theorems
+of~\cite{AKMP,SZ1,SZ2} on which the introduction relies; see~\cite{BL}. In the formal version of Theorem~\ref{t.main} the
+supremum and the Lipschitz constant are estimated separately, for a function which is equal to $\bar g$ almost everywhere. The
+formal proof follows the present note, with weaker constants in the estimates of Section~\ref{s.kink}. The correspondence is listed in the
+repository.
+
+\subsection*{Use of AI}
+Theorems~\ref{t.main} and~\ref{t.kink} were found, and first proved, by the AI model GPT-6.3 Astra, which had been asked whether the
+theorem of~\cite{SZ2} can be improved. The shorter proof given here was sketched by an agent based on Claude Opus 5.6, which had refereed the first proof, and worked out by agents
+based on GPT-6.2 Sol. GPT-6.2 Sol also wrote the formal proof, and Claude Opus 5.6 organized the work and wrote the text. Independent AI reviewers
+examined the mathematical argument.
+
+\section{Layers and the formulas for the homogenized data}\label{s.layers}
+
+Let $\av{\cdot}$ be the mean over $\T^d$, and $P_n=I-n\otimes n$ for a unit vector $n$. A \emph{layer} for the normal $n$ is a
+function $V(\theta,t)$ on $\T^d\times[0,\infty)$ such that
+\begin{equation}\label{e.layer}
+ D_n\cdot\bigl(A(\theta-tn)D_nV\bigr)=0\ \text{ for }t>0,\qquad D_n:=P_n\nabla_\theta-n\partial_t.
+\end{equation}
+Here $t$ is the distance to the boundary: if $V$ is a layer, then $v(x)=V(x+tn,t)$, $t=-x\cdot n$, solves
+$\nabla\cdot(A\nabla v)=0$ in the half-space $\{x\cdot n<0\}$. We write
+\[
+ f=V(\cdot,0),\qquad h=n\cdot A D_nV(\cdot,0)
+\]
+for the trace and the outward flux of a layer. In the Dirichlet problem (D) the trace is prescribed. In the Neumann problem (N)
+the flux is prescribed in the form
+\[
+ h=\sum_{i,j}T_{ij}\cdot\nabla_\theta w_{ij},\qquad\text{and}\quad \av{f}=0 .
+\]
+We call $f$, respectively $w=(w_{ij})$, the \emph{input} of the layer, and denote it by $\Ga$.
+
+A unit vector $n$ is called \emph{good} if there is $\kappa>0$ with $|P_nk|\ge\kappa|k|^{-2}$ for all $0\ne k\in\Z^d$. Since
+$\partial\Omega$ has positive curvature, $n(x)$ is good for almost every $x\in\partial\Omega$. For good $n$ and smooth input
+there is a unique layer with bounded $V$ and $\int_0^\infty\av{|D_nV|^2}\,dt<\infty$. It is smooth up to $t=0$, and all
+derivatives of $D_nV$ decay faster than any power of $t$; see~\cite{GVM,AKMP} for (D) and~\cite{SZ1,SZ2} for (N). The rate depends on $\kappa$, so this is used only to justify
+manipulations. \emph{All constants below are independent of $n$ and $\kappa$.} They depend on $d,m,\lambda$ and on bounds for
+finitely many derivatives of $A$, and on the order $s$ of the norms where one occurs.
+
+Let $\chi^*_k$ be the correctors of the adjoint coefficient $A^*$, $(A^*)_{ij}=A_{ji}^{\tr}$, with mean zero, and $\wh A^*$ the
+homogenized matrix, which is the adjoint of $\wh A$. Repeated indices are summed, and a scalar which is added to a matrix is multiplied by $I_m$. Set
+\[
+ b^*_{ik}=A^*_{ij}(\delta_{jk}+\partial_j\chi^*_k)-\wh A^*_{ik}=\partial_l\phi^*_{lik},\qquad \phi^*_{lik}=-\phi^*_{ilk},
+\]
+where $\phi^*_{lik}=\partial_l\Delta^{-1}b^*_{ik}-\partial_i\Delta^{-1}b^*_{lk}$, with the inverse of $\Delta$ on periodic functions of mean zero, and
+$H=n_i\wh A^*_{ij}n_j$. The $C^j$ norms of $\chi^*$ and $\phi^*$ are bounded in terms of $d,m,\lambda$ and a bound for $\|A\|_{C^{j'}}$ with $j'=j'(d,j)$,
+and the operator norm of $H^{-1}$ is at most $\lambda^{-1}$. For (D) let $h_k$ be the flux of the layer for
+$A^*$ with trace $-\chi_k^*$. For (N) let $V_k$ be the layer for $A^*$ with flux $-n_ib^*_{ik}$, that is, with input
+$w_{il}=-\frac12\phi^*_{lik}$: indeed $T_{il}\cdot\nabla\phi^*_{lik}=n_i\partial_l\phi^*_{lik}-n_l\partial_i\phi^*_{lik}=2n_ib^*_{ik}$. Then at points with good normal
+\begin{equation}\label{e.gD}
+ \bar g=H^{-\tr}\avb{\bigl(H+n_in_kb^*_{ik}+n_kh_k\bigr)^{\tr}g}
+\end{equation}
+for (D), and for (N)
+\begin{equation}\label{e.gN}
+ \bar g_{jk}=n_i\wh A_{ji}H^{-\tr}\sum_{i',j'}\avb{\bigl[(T_{i'j'})_k+T_{i'j'}\cdot\nabla_\theta(\chi_k^*+V_k(\cdot,0))\bigr]^{\tr}g_{i'j'}} .
+\end{equation}
+These are the formulas of~\cite{AKMP,SZ1,SZ2}, up to the orientation of the normal, one inverse and the order of some matrices; the differences are listed in~\cite{BL}. Since almost
+every point has a good normal, we need to consider only good normals.
+
+Theorem~\ref{t.main} follows from the next proposition. The number of derivatives of the input in it is not important, since
+the inputs above are fixed functions.
+
+\begin{proposition}\label{p.layers}
+There is $r=r(d)$ such that the following holds for all good $n,n'$. Let $h_n$ be the flux of the layer in (D) with a trace $f$
+which does not depend on $n$. Then
+\[
+ \|h_n\|_{L^2(\T^d)}\le C\|f\|_{C^r},\qquad \|h_n-h_{n'}\|_{L^2(\T^d)}\le C|n-n'|\,\|f\|_{C^r}.
+\]
+Let $V_n$ be the layer in (N) with an input $w$ which does not depend on $n$, and let $\tau_n$ be the array of the
+functions $T_{ij}(n)\cdot\nabla_\theta V_n(\cdot,0)$. Then
+\[
+ \|\tau_n\|_{L^2(\T^d)}\le C\|w\|_{C^r},\qquad \|\tau_n-\tau_{n'}\|_{L^2(\T^d)}\le C|n-n'|\,\|w\|_{C^r}.
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{t.main} from Proposition~\ref{p.layers}]
+By~\eqref{e.gD} and~\eqref{e.gN}, $\bar g(x)=\av{K_{n(x)}(\theta)g(x,\theta)}$ with a kernel $K_n$ which is made of the
+functions in Proposition~\ref{p.layers} for the coefficient $A^*$ and the fixed inputs $\chi^*_k$ and $\phi^*$, of fixed smooth
+functions, and of factors depending smoothly on $n$. Hence $\|K_n\|_{L^2}\le C$ and $\|K_n-K_{n'}\|_{L^2}\le C|n-n'|$. By the
+Cauchy--Schwarz inequality,
+\[
+ |\bar g(x)-\bar g(x')|\le\|K_{n(x)}-K_{n(x')}\|_{L^2}\|g(x,\cdot)\|_{L^2}+\|K_{n(x')}\|_{L^2}\|g(x,\cdot)-g(x',\cdot)\|_{L^2}
+\]
+for points with good normals, where $|n(x)-n(x')|\le C|x-x'|$ and $|g(x,y)-g(x',y)|\le C|x-x'|\,\|g(\cdot,y)\|_{C^1(\partial\Omega)}$.
+Similarly $|\bar g(x)|\le C\|g(x,\cdot)\|_{L^2}$. This gives the estimate on a set of full measure. This set is dense, and the restriction of $\bar g$ to
+it extends to a Lipschitz function on $\partial\Omega$.
+\end{proof}
+
+The next four sections contain the proof of Proposition~\ref{p.layers}.
+
+\section{The moving phase, and the energy estimate}\label{s.energy}
+
+Put $U(y,t)=V(y+tn,t)$. Then
+\begin{equation}\label{e.moving}
+ E:=(\nabla_y-n\partial_t)U,\qquad Q:=A(y)E,\qquad (\nabla_y-n\partial_t)\cdot Q=0,
+\end{equation}
+and $E(y,t)=(D_nV)(y+tn,t)$. The coefficient does not depend on $t$. Denote the Fourier coefficients in $y$ by a subscript
+$k\in\Z^d$, and put
+\[
+ \ell_k=2\pi k,\qquad a_k=n\cdot\ell_k,\qquad b_k=P_n\ell_k,\qquad p_k=|b_k| .
+\]
+For good $n$ we have $p_k>0$ if $k\ne0$, but $p_k$ can be arbitrarily small. The equations~\eqref{e.moving} are
+\begin{equation}\label{e.modes}
+ E_k=\ii\ell_kU_k-n\,\partial_tU_k,\qquad \ii\ell_k\cdot Q_k-n\cdot\partial_tQ_k=0 .
+\end{equation}
+In particular $n\cdot Q_0$ is constant in $t$ and square integrable, so $n\cdot Q_0=0$ and $h_0=0$. For $s\in\Z$ let
+\[
+ \|u\|_s=\Bigl(\sum_k\br k^{2s}|u_k|^2\Bigr)^{1/2},\qquad \br k=1+|k| .
+\]
+The passage from $V(\cdot,t)$ to $U(\cdot,t)$ multiplies the Fourier coefficients by numbers of modulus one and does not change
+these norms.
+
+\medskip
+\noindent\textbf{Weights.} Let $\Lambda$ be the Fourier multiplier $\Lambda_k=(1+\epsilon|k|)^s$, $0<\epsilon\le1$. Since
+$1+\epsilon|k|\le(1+\epsilon|j|)(1+\epsilon|k-j|)$, we have
+\[
+ \Bigl|\frac{\Lambda_k}{\Lambda_j}-1\Bigr|\le(1+\epsilon|k-j|)^{|s|}-1\le\epsilon|s|\,|k-j|(1+|k-j|)^{|s|} .
+\]
+The Fourier coefficients of $A$ decay, so Schur's test gives $\|\Lambda A\Lambda^{-1}-A\|_{L^2\to L^2}\le C\epsilon$. We fix
+$\epsilon=\epsilon(s)$ so small that $\Lambda A\Lambda^{-1}$ is bounded and satisfies the first inequality in~\eqref{e.ell}, for the real part, with $\lambda/2$. The operator
+$\Lambda$ commutes with $\nabla_y$, with $\partial_t$ and with everything that acts on each mode separately. For fixed $\epsilon$ the norm $\|\Lambda\cdot\|_{L^2}$ is
+equivalent to the norm $\|\cdot\|_s$. Moreover
+$\Lambda U$, $\Lambda E$, $\Lambda Q$ satisfy~\eqref{e.modes} and $\Lambda Q=(\Lambda A\Lambda^{-1})\Lambda E$. \emph{Every
+estimate which uses only these equations and the bounds~\eqref{e.ell} for the operator therefore holds in all norms $\|\cdot\|_s$ once it holds for $s=0$.}
+
+\begin{lemma}\label{l.energy}
+For a layer with input $\Ga$ and every $s\in\Z$,
+\begin{align}
+ \Bigl(\int_0^\infty\|E(t)\|_s^2\,dt\Bigr)^{1/2}&\le C\|\Ga\|_{s+1},\label{e.energy}\\
+ \Bigl(\sum_k\br k^{2s}\bigl(|h_k|^2+p_k^2|f_k|^2\bigr)\Bigr)^{1/2}&\le C\|\Ga\|_{s+2}.\label{e.face}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $U_k=e^{\ii a_kt}v_k$. Then $E_k=e^{\ii a_kt}(\ii b_kv_k-nv_k')$ and
+\begin{equation}\label{e.onemode}
+ \int_0^\infty|E_k|^2\,dt=\int_0^\infty\bigl(p_k^2|v_k|^2+|v_k'|^2\bigr)\,dt\ge p_k|v_k(0)|^2=p_k|f_k|^2,
+\end{equation}
+with equality for $v_k=e^{-p_kt}f_k$. Let $s=0$. In (D) we test the equation with $U-\tilde U$, where $\tilde U$ is the function
+for which there is equality in~\eqref{e.onemode} for every $k$, and obtain
+$\int\|E\|_0^2\le C\sum_kp_k|f_k|^2$. In (N) we test with $U$ and obtain
+$\lambda\int\|E\|_0^2\le|\sum_kh_k\cdot\bar f_k|$, and by~\eqref{e.onemode} $\int\|E\|_0^2\le C\sum_{k\ne0}|h_k|^2/p_k$, where
+$|h_k|=|\sum_{ij}T_{ij}\cdot b_k\,w_{ij,k}|\le Cp_k|w_k|$. Since $p_k\le2\pi\br k$, this proves~\eqref{e.energy}
+for $s=0$, and then for all $s$. By~\eqref{e.modes},
+\[
+ |h_k|^2=|n\cdot Q_k(0)|^2\le2\int_0^\infty|n\cdot Q_k|\,|\ell_k\cdot Q_k|\,dt\le C\br k\int_0^\infty|Q_k|^2\,dt,
+\]
+and $p_k^2|f_k|^2\le p_k\int|E_k|^2\,dt$ by~\eqref{e.onemode}. Multiplication with $A$ is bounded in $\|\cdot\|_{s+1}$, and
+\eqref{e.face} follows.
+\end{proof}
+
+\section{The traces of the slowly decaying modes}\label{s.trace}
+
+The estimates~\eqref{e.face} are not good enough if $p_k$ is small: we need $h_k$ to be of order $p_k$, and $f_k$ to be bounded.
+
+\begin{lemma}\label{l.trace}
+For a layer with input $\Ga$, every $s\in\Z$ and every $k\ne0$,
+\[
+ |f_k|+\frac{|h_k|}{p_k}\le C\br k^{-s}\|\Ga\|_{s+2} .
+\]
+\end{lemma}
+
+\begin{proof}
+In (D) the bound for $f_k$ is trivial, and in (N) the bound for $h_k/p_k$. If $p_k\ge\frac14$ the rest
+follows from~\eqref{e.face}. Let $p=p_k<\frac14$. We test the equation of the layer with an approximate solution of the adjoint equation, made
+from a solution of the homogenized equation in the single mode $k$. Let $e(t)=\ii b_ku(t)-nu'(t)$, where
+$u:[0,\infty)\to\mathbb C^m$ decays and
+\[
+ D_n\cdot\wh A^*D_nw_0=0,\qquad w_0(\theta,t)=e^{\ii\ell_k\cdot\theta}u(t),\qquad D_nw_0=e^{\ii\ell_k\cdot\theta}e(t).
+\]
+We may prescribe either $u(0)=\beta$ or $n\cdot\wh A^*e(0)=p\beta$, with $|\beta|=1$. In both cases $u(t)=\tilde u(pt)$, where
+$\tilde u$ solves the same problem with $b_k$ replaced by the unit vector $b_k/p$ and $p$ by $1$. The energy estimate for this
+system of ordinary differential equations bounds $\tilde u$ in $H^1(0,\infty)$. The coefficient $n_i\wh A^*_{ij}n_j$ of $\tilde u''$ has a bounded inverse, so the
+equation bounds $\tilde u''$ in $L^2$. In terms of $u$,
+\begin{equation}\label{e.probe}
+ |u(0)|\le C,\qquad |e(0)|\le Cp,\qquad \|e\|_{L^2(0,\infty)}\le Cp^{1/2},\qquad \|e'\|_{L^2(0,\infty)}\le Cp^{3/2}.
+\end{equation}
+Set $W=w_0+\chi^*_j(\theta-tn)(D_nw_0)_j$. Since $D_n[F(\theta-tn)]=(\nabla F)(\theta-tn)$,
+\[
+ A^*(D_nW)=\wh A^*D_nw_0+D_{n,l}\bigl(\phi^*_{l\cdot j}(D_nw_0)_j\bigr)+R,\qquad
+ R=O\bigl(|D_nD_nw_0|\bigr),
+\]
+where $A^*$, $\chi^*$ and $\phi^*$ are evaluated at $\theta-tn$, and $R$ is linear in $D_nD_nw_0$ with smooth periodic coefficients. Now we integrate by parts in
+\[
+ \avb{h\cdot\overline{W(\cdot,0)}}=\int_0^\infty\avb{AD_nV\cdot\overline{D_nW}}\,dt=\int_0^\infty\avb{D_nV\cdot\overline{A^*D_nW}}\,dt .
+\]
+The first term of $A^*D_nW$ contributes $f_k\cdot\overline{n\cdot\wh A^*e(0)}$. In the second term the integral over $t>0$
+vanishes, because $D_{n,l}D_{n,i}V$ is symmetric and $\phi^*_{lij}$ is skew in $l,i$. There remains the boundary term
+$\av{D_{n,i}V\,\overline{n_l\phi^*_{lij}(D_nw_0)_j}}$ at $t=0$, and since $n_in_l\phi^*_{lij}=0$ it contains only the
+tangential part $P_n\nabla f$ of $D_nV$, whose Fourier coefficients have size $p_j|f_j|$. Therefore
+\begin{equation}\label{e.twoscale}
+ \bigl|h_k\cdot\overline{u(0)}-f_k\cdot\overline{n\cdot\wh A^*e(0)}\bigr|\le
+ C\br k^{-s}\Bigl[|e(0)|\bigl(\|h\|_s+\|P_n\nabla f\|_s\bigr)+\bigl(p\|e\|_{L^2}+\|e'\|_{L^2}\bigr)\Bigl(\int_0^\infty\|E\|_s^2\,dt\Bigr)^{1/2}\Bigr].
+\end{equation}
+The factor $\br k^{-s}$ is there because all terms on the right are integrals of $h$, $P_n\nabla f$ or $D_nV$
+against $e^{-\ii\ell_k\cdot\theta}$ times a smooth function $F(\theta-tn)$, and $|(Fu)_k|\le C\br k^{-s}\|u\|_s$ for every
+$s\in\Z$. By~\eqref{e.probe} and
+Lemma~\ref{l.energy} the right side is at most $Cp\,\br k^{-s}\|\Ga\|_{s+2}$. In (D) we choose $u(0)=\beta$ and obtain
+$|h_k|\le Cp(|f_k|+\br k^{-s}\|\Ga\|_{s+2})$. In (N) we choose $n\cdot\wh A^*e(0)=p\beta$ and obtain
+$p|f_k|\le C(|h_k|+p\br k^{-s}\|\Ga\|_{s+2})$, where $|h_k|\le Cp|w_k|$.
+\end{proof}
+
+\section{Integrability in the distance to the boundary}\label{s.depth}
+
+\begin{lemma}\label{l.depth}
+There is $r=r(d)$ such that for a layer with input $\Ga$ and every $s\in\Z$,
+\[
+ \int_0^\infty\|D_nV(\cdot,t)\|_s\,dt+\sup_{t\ge0}\|V(\cdot,t)\|_s\le C\|\Ga\|_{s+r} .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $n\cdot D_nV=-\partial_tV$, we have $\|V(t)\|_s\le\|f\|_s+\int_0^\infty\|D_nV\|_s$, and the second term is estimated by the
+first and Lemma~\ref{l.trace}; recall that $f_0=0$ in (N).
+
+\medskip
+\noindent\emph{The transformed equations.} Let $\wh E(\tau)=\int_0^\infty e^{-\ii\tau t}E(t)\,dt$ for $\tau\in\R$, and similarly for $Q$, and for $U_k$ if
+$k\ne0$. These integrals converge, since $n$ is good, $p_k>0$ and $p_k|U_k|\le|E_k|$, and $\wh Q=A\wh E$. Put
+$\xi_k=\ell_k-\tau n$ for $k\ne0$ and $\xi_0=n$. By~\eqref{e.modes}, $\wh E_k=\ii\xi_k\wh U_k+nf_k$ and
+$\ii\xi_k\cdot\wh Q_k+h_k=0$ for $k\ne0$. Let $P_k=P_k(\tau)$ be the orthogonal projection on $\xi_k$. Then
+\begin{equation}\label{e.proj}
+ (I-P_k)\wh E_k=(I-P_k)n\,f_k,\qquad P_k\wh Q_k=\frac{\ii p_k\xi_k}{|\xi_k|^2}\,q_k,\qquad q_k:=\frac{h_k}{p_k},
+\end{equation}
+for $k\ne0$, and for $k=0$ both left sides are zero, because $E_0=-n\,\partial_tU_0$ and $n\cdot Q_0=0$. For $k\ne0$ we have $|\xi_k|^2=p_k^2+(\tau-a_k)^2$. The equations~\eqref{e.proj}
+control $\wh E$: if $P$ is the operator with components $P_k$ and $G\in L^2(\T^d)$, then
+\begin{equation}\label{e.coercive}
+ \|G\|_0\le C\bigl(\|(I-P)G\|_0+\|PAG\|_0\bigr),
+\end{equation}
+since $\lambda\|PG\|_0^2\le\re\av{PG\cdot\overline{APG}}=\re\av{PG\cdot\overline{(PAG-PA(I-P)G)}}$. By the remark on weights, the same
+is true in $\|\cdot\|_s$.
+
+\medskip
+\noindent\emph{A bound for each mode.} The coefficients of $f_k$ and $q_k$ in~\eqref{e.proj} are at most $1$ in absolute value. Let $\beta=d+1$. By~\eqref{e.coercive}
+in the norm $\|\cdot\|_{s+\beta}$ and Lemma~\ref{l.trace} with $s+2\beta$ in place of $s$, we have, for every $\tau$ and $k\neq0$,
+\begin{equation}\label{e.amp}
+ \br k^s\bigl(|f_k|+|q_k|+|\wh E_k(\tau)|+|\wh Q_k(\tau)|\bigr)\le C\br k^{-\beta}N,\qquad N:=\|\Ga\|_{s+2\beta+2},
+\end{equation}
+and for $k=0$ the same bound for $\wh E_0$ and $\wh Q_0$.
+
+\medskip
+\noindent\emph{Differences in $\tau$.} Let $k\ne0$. With $x=\tau-a_k$ and $b_k=p_k\nu$, the three matrices
+\[
+ P_k-n\otimes n,\qquad (I-P_k)n,\qquad \frac{p_k\xi_k}{|\xi_k|^2}
+\]
+have entries which are products of components of $n$ and $\nu$ with $p_k^2/|\xi_k|^2$ and $p_kx/|\xi_k|^2$. They are bounded by $Cp_k/|\xi_k|$
+and their derivatives in $\tau$ by $Cp_k/|\xi_k|^2$. Since
+\[
+ \int_\R\frac{p^2\,dx}{p^2+x^2}=\pi p,\qquad \int_\R\frac{p^2\,dx}{(p^2+x^2)^2}=\frac\pi{2p},
+\]
+each of them satisfies, for $\sigma>0$,
+\begin{equation}\label{e.increment}
+ \|\mathsf m_k(\cdot+\sigma)-\mathsf m_k\|_{L^2(\R)}\le C\min\Bigl(\sqrt{p_k},\frac{\sigma}{\sqrt{p_k}}\Bigr).
+\end{equation}
+Let $\delta=\wh E(\tau+\sigma)-\wh E(\tau)$. We subtract the equations~\eqref{e.proj} at $\tau$ and $\tau+\sigma$ and
+apply~\eqref{e.coercive} to $\delta$, with the projection $P(\tau+\sigma)$. Since $P_0$ does not depend on $\tau$, $(I-P)\delta$ and $PA\delta$ are sums over $k\ne0$ of differences
+$\mathsf m_k(\tau+\sigma)-\mathsf m_k(\tau)$ applied to $f_k$, $q_k$, $\wh E_k(\tau)$ and $\wh Q_k(\tau)$. We bound the norm of each sum by the sum of the norms, and by~\eqref{e.amp} and~\eqref{e.increment}
+\begin{equation}\label{e.shift}
+ \Bigl(\int_\R\|\wh E(\tau+\sigma)-\wh E(\tau)\|_s^2\,d\tau\Bigr)^{1/2}\le
+ CN\sum_{k\ne0}\br k^{-\beta}\min\Bigl(\sqrt{p_k},\frac\sigma{\sqrt{p_k}}\Bigr).
+\end{equation}
+
+\noindent\emph{Conclusion.} The function $\wh E(\cdot+\sigma)-\wh E$ is the transform of $(e^{-\ii\sigma t}-1)E(t)$. For $\sigma=1/\rho$ and
+$\rho\le t\le2\rho$ we have $|e^{-\ii\sigma t}-1|\ge\frac12$. Plancherel's formula and the Cauchy--Schwarz inequality give
+\[
+ \int_\rho^{2\rho}\|E(t)\|_s\,dt\le CN\sum_{k\ne0}\br k^{-\beta}\min\Bigl(\sqrt{\rho p_k},\frac1{\sqrt{\rho p_k}}\Bigr).
+\]
+We sum over $\rho=2^j$, $j\ge0$. For every $p>0$ the sum of $\min(\sqrt{2^jp},1/\sqrt{2^jp})$ over $j\in\Z$ is at most an absolute constant,
+and $\sum_k\br k^{-\beta}<\infty$. Hence $\int_1^\infty\|E\|_s\,dt\le CN$. The integral over $(0,1)$ is estimated by~\eqref{e.energy}.
+\end{proof}
+
+\section{Two normals}\label{s.two}
+
+\begin{proof}[Proof of Proposition~\ref{p.layers}]
+Let $n$ and $n'$ be good. Let $V$ be a layer for $n$ and the coefficient $A$, with input $\Ga$, and $Z$ a layer for $n'$ and the
+coefficient $A^*$, with input $\Phi$, both real. We write both in their moving phases, as functions $U(y,t)=V(y+tn,t)$ and
+$Y(y,t)=Z(y+tn',t)$, with fluxes $Q=A(y)(\nabla-n\partial_t)U$ and $Q'=A^*(y)(\nabla-n'\partial_t)Y$. Let $f,h$ and $f',h'$ be the
+traces and outward fluxes. We test the equation of $Q$ with $Y$ and that of $Q'$ with $U$ and subtract. The terms
+$Q\cdot(\nabla-n'\partial_t)Y$ and $(\nabla-n\partial_t)U\cdot Q'$ are equal, and
+\begin{equation}\label{e.green}
+ \av{h\cdot f'}-\av{f\cdot h'}=-(n-n')\cdot\int_0^\infty\avb{Q\,\partial_tY+\partial_tU\,Q'}\,dt .
+\end{equation}
+This is first obtained with a cutoff in $t$ which is $1$ for $t<\rho$ and $0$ for $t>2\rho$. The terms with its derivative are $O(\rho^{-1})$, because
+by Lemma~\ref{l.depth} the gradients are integrable in $t$ and the functions are bounded. In particular
+$\av{h\cdot f'}=\av{f\cdot h'}$ if $n=n'$.
+
+Let $r\ge1$ be the number in Lemma~\ref{l.depth}. We insert $\partial_tY=n'\cdot\nabla Y-n'\cdot(\nabla-n'\partial_t)Y$ and the same for $U$ in~\eqref{e.green}. In the
+term with $Q$ and $\nabla Y$ we integrate by parts in $y$, so that there is no derivative on $Y$. We have $|\av{u\cdot v}|\le\|u\|_r\|v\|_{-r}$ for
+each $t$, and so the right side of~\eqref{e.green} is at most $C|n-n'|$ times
+\[
+ \int_0^\infty\Bigl(\|Q\|_{r+1}\|Y\|_{-r}+\|\nabla U\|_{r}\|Q'\|_{-r}+\|Q\|_r\|(\nabla-n'\partial_t)Y\|_{-r}+\|(\nabla-n\partial_t)U\|_r\|Q'\|_{-r}\Bigr)\,dt .
+\]
+In the first two terms one factor is bounded in $t$ and the other is integrable, by Lemma~\ref{l.depth}. In the last two
+terms both factors are square integrable, by Lemma~\ref{l.energy}. All of these estimates have the input of $Z$ in a norm $\|\cdot\|_{s}$ with $s\le0$, and we
+obtain
+\begin{equation}\label{e.twonormals}
+ \bigl|\av{h\cdot f'}-\av{f\cdot h'}\bigr|\le C|n-n'|\,\|\Ga\|_{2r+1}\|\Phi\|_{L^2(\T^d)} .
+\end{equation}
+
+Consider (D), and let $h_n,h_{n'}$ be the fluxes for the same trace $f$. Let $\Phi$ be smooth, and $Z$ the layer for $n'$ and $A^*$ with
+trace $\Phi$. We use~\eqref{e.twonormals} for the pair $V_n,Z$ and the equality for the pair $V_{n'},Z$. Since both have
+the same term $\av{f\cdot h'}$,
+\[
+ |\av{(h_n-h_{n'})\cdot\Phi}|\le C|n-n'|\,\|f\|_{2r+1}\|\Phi\|_{L^2}.
+\]
+This proves the second estimate, and the first one is contained in~\eqref{e.face}.
+
+In (N) let $V_n,V_{n'}$ be the layers with input $w$, with traces $f_n,f_{n'}$, and $Z$ the layer for $n'$ and $A^*$ with input
+$\Phi=(\Phi_{ij})$ and trace $f'$. An integration by parts in $\theta$ gives
+\[
+ \av{h\cdot f'}-\av{f_n\cdot h'}=-\sum_{ij}\avb{w_{ij}\cdot(T_{ij}(n)\cdot\nabla f')}+\sum_{ij}\avb{(T_{ij}(n')\cdot\nabla f_n)\cdot\Phi_{ij}} .
+\]
+We subtract the same identity for $V_{n'}$, for which the left side is zero and $T_{ij}(n)$ is replaced by $T_{ij}(n')$. It follows that
+$\av{(\tau_n-\tau_{n'})\cdot\Phi}$ is equal to the left side plus
+\[
+ \sum_{ij}\avb{w_{ij}\cdot\bigl((T_{ij}(n)-T_{ij}(n'))\cdot\nabla f'\bigr)}+\sum_{ij}\avb{\bigl((T_{ij}(n)-T_{ij}(n'))\cdot\nabla f_n\bigr)\cdot\Phi_{ij}} .
+\]
+By Lemma~\ref{l.depth} these two sums are bounded by $C|n-n'|\,\|w\|_{r+1}\|f'\|_{-r}\le C|n-n'|\,\|w\|_{r+1}\|\Phi\|_{L^2}$ and
+$C|n-n'|\,\|f_n\|_1\|\Phi\|_{L^2}\le C|n-n'|\,\|w\|_{r+1}\|\Phi\|_{L^2}$. With~\eqref{e.twonormals} this proves the last estimate, and the
+one before it is $\|\tau_n\|_{L^2}\le C\|f_n\|_1\le C\|w\|_{r+1}$. The norms $\|\cdot\|_{2r+1}$ are bounded by those of
+$C^{2r+1}(\T^d)$, and we rename $r$.
+\end{proof}
+
+\section{The example}\label{s.kink}
+
+We prove Theorem~\ref{t.kink}. Let $\eta=\frac1{50}$, $a(\theta)=1+\eta\cos(2\pi\theta_1)$ and $A=aI_d$. We abbreviate
+$\mathsf s=\sin(2\pi\theta_1)$ and $\mathsf c=\cos(2\pi\theta_1)$. The matrix is symmetric, and
+\[
+ \wh A=\operatorname{diag}(a_h,1,\dots,1),\quad a_h=\av{a^{-1}}^{-1}=\sqrt{1-\eta^2},\quad
+ \partial_1\chi_1=\frac{a_h}a-1,\quad \chi_j=0\ (j\ge2),
+\]
+where $\chi_1$ depends on $\theta_1$ only. Moreover $b_{i1}=0$ and $b_{ij}=\eta\delta_{ij}\mathsf c$ for $j\ge2$. On the sphere $n(x)=x$. Let $n$ be a good normal with $n_1>\frac12$, and
+\[
+ \rho=|P_ne_1|=\sqrt{1-n_1^2}>0,\qquad H=a_hn_1^2+\rho^2\in[\tfrac{49}{50},1] .
+\]
+In integrals over $t$ the coefficient $a$ is evaluated at $\theta-tn$. Write $\|F\|^2=\int_0^\infty\av{|F|^2}\,dt$. The functions $\mathsf s\,e^{-2\pi\rho t}$ and $\mathsf c\,e^{-2\pi\rho t}$ are layers for the coefficient $1$, with
+fluxes $2\pi\rho\mathsf s$ and $2\pi\rho\mathsf c$, and $\|D_n(\mathsf s\,e^{-2\pi\rho t})\|^2=\|D_n(\mathsf c\,e^{-2\pi\rho t})\|^2=\pi\rho$.
+
+\medskip
+\noindent\textbf{Dirichlet problem.} In~\eqref{e.gD} the terms $H$ and $b_{ik}$ have mean zero against $\mathsf s$, and the layers with $k\ge2$ vanish. Thus $\bar g=n_1H^{-1}\av{h\mathsf s}$, where $h$ is the flux of the
+layer $V$ with trace $-\chi_1$. Let $v_0=\mathsf se^{-2\pi\rho t}$. We test the equation of $V$ with $v_0$ and that of $v_0$
+with $V$:
+\[
+ \av{h\mathsf s}=\int_0^\infty\av{a\,D_nV\cdot D_nv_0}\,dt,\qquad -2\pi\rho\av{\chi_1\mathsf s}=\int_0^\infty\av{D_nV\cdot D_nv_0}\,dt .
+\]
+Here $-2\pi\av{\chi_1\mathsf s}=-\av{\partial_1\chi_1\,\mathsf c}=-a_h\av{\mathsf c/a}=\eta^{-1}(1-a_h)\in[\frac\eta2,\frac{51}{100}\eta]$. The difference of the two
+integrals is at most $\eta\|D_nV\|\sqrt{\pi\rho}$. By minimality of the energy of $V$ and~\eqref{e.onemode},
+\[
+ \|D_nV\|^2\le\frac{1+\eta}{1-\eta}\sum_{k}p_k|\chi_{1,k}|^2\le\frac{1+\eta}{1-\eta}\,\frac{\rho}{2\pi}\av{(\partial_1\chi_1)^2},\qquad
+ \av{(\partial_1\chi_1)^2}=\frac1{\sqrt{1-\eta^2}}-1\le\tfrac{51}{100}\eta^2 .
+\]
+So the difference is at most $\eta^2\rho$, and $\frac25\eta\rho\le\av{h\mathsf s}\le\frac35\eta\rho$. We conclude that
+\begin{equation}\label{e.kinkD}
+ \tfrac15\eta\,\rho\le\bar g\le\eta\,\rho .
+\end{equation}
+
+\noindent\textbf{Neumann problem.} In~\eqref{e.gN} consider the entry $\bar g_{12}$. Only $g_{12}=\mathsf s$ is different from zero, and $T_{12}=n_1e_2-n_2e_1$. Since
+$\chi_2=0$, and $V_2$ depends only on $\theta_1$ and $t$,
+\[
+ \bar g_{12}=\frac{n_1a_h}{H}\avb{(n_1-n_2\partial_1V_2(\cdot,0))\mathsf s}=\frac{n_1a_h}H\,2\pi n_2\av{V_2(\cdot,0)\mathsf c},
+\]
+where $V_2$ is the layer with flux $-\eta n_2\mathsf c$. Let $X=\|a^{1/2}D_nV_2\|^2=-\eta n_2\av{V_2(\cdot,0)\mathsf c}$. We test the
+equation of $V_2$ with $v_0=\mathsf ce^{-2\pi\rho t}$, and find $\frac14\eta^2n_2^2\le X(1+\eta)\pi\rho$. On the other hand, the layer for the
+coefficient $1$ with the same flux is $V^0=-\eta n_2(2\pi\rho)^{-1}v_0$, and
+$X=\int\av{D_nV^0\cdot D_nV_2}\,dt\le\|D_nV^0\|(1-\eta)^{-1/2}X^{1/2}$, hence $X\le\eta^2n_2^2/(4\pi\rho(1-\eta))$. Since
+$2\pi n_2\av{V_2(\cdot,0)\mathsf c}=-2\pi\eta^{-1}X$ and $n_2^2\le\rho^2$, we obtain
+\begin{equation}\label{e.kinkN}
+ -\eta\,\rho\le\bar g_{12}\le-\tfrac15\eta\,\frac{n_2^2}\rho .
+\end{equation}
+
+\noindent\textbf{Conclusion.} Let $v$ be equal to $\bar g$, respectively $\bar g_{12}$, almost everywhere on the sphere, and suppose that $v$ is
+differentiable at $e_1$ along the sphere, with derivative $L$ on $e_1^\perp$. The points $x$ with good normal at which $v(x)$ is equal to the
+homogenized data have full measure. Hence for every unit vector $\zeta\perp e_1$ there are such points $x\to e_1$ with
+$(x-e_1)/|x-e_1|\to\zeta$, and then $|x-e_1|/\rho(x)\to1$ and $x_2/\rho(x)\to\zeta_2$. By~\eqref{e.kinkD} and~\eqref{e.kinkN}, $v(x)\to0$, so $v(e_1)=0$, and $L(\zeta)\ge\frac15\eta$ in the case of
+the Dirichlet problem, $L(\zeta)\le-\frac15\eta\zeta_2^2$ in the case of the Neumann problem. For $\zeta=e_2$ and $\zeta=-e_2$ these inequalities contradict the
+linearity of $L$. This proves Theorem~\ref{t.kink}.\qed
+
+\begin{thebibliography}{99}
+\bibitem{A} H.~Aleksanyan, \emph{Regularity of boundary data in periodic homogenization of elliptic systems in layered media},
+Manuscripta Math.\ 154 (2017), 225--256.
+\bibitem{AKMP} S.~Armstrong, T.~Kuusi, J.-C.~Mourrat and C.~Prange, \emph{Quantitative analysis of boundary layers in periodic
+homogenization}, Arch.\ Ration.\ Mech.\ Anal.\ 226 (2017), 695--741, arXiv:1607.06716.
+\bibitem{BL} \emph{Boundary layers in periodic homogenization}, 2026,
+\url{https://github.com/scottnarmstrong/boundary-layers}. The correspondence with this note is in the file
+\texttt{lean/docs/correspondence.md}. The theorems of this note are \texttt{Lipschitz.Dirichlet.proof}, \texttt{Lipschitz.Neumann.proof} and
+\texttt{Lipschitz.Sharp.proof}, and the convergence for the Neumann problem in dimension $d=2$ is
+\texttt{Combined.NeumannRate.proof}, all in the namespace \texttt{BoundaryLayers}.
+\bibitem{FZ} W.~M.~Feldman and Y.~P.~Zhang, \emph{Continuity properties for divergence form boundary data homogenization problems},
+Anal.\ PDE 12 (2019), 1963--2002.
+\bibitem{GVM} D.~G\'erard-Varet and N.~Masmoudi, \emph{Homogenization and boundary layers}, Acta Math.\ 209 (2012), 133--178.
+\bibitem{M} S.~Moskow, \emph{A cell problem for the boundary density and approximation of boundary correctors in homogenization theory}, arXiv:2610.17026 (2026).
+\bibitem{SZ1} Z.~Shen and J.~Zhuge, \emph{Boundary layers in periodic homogenization of Neumann problems}, Comm.\ Pure Appl.\
+Math.\ 71 (2018), 2163--2219, arXiv:1610.05273.
+\bibitem{SZ2} Z.~Shen and J.~Zhuge, \emph{Regularity of homogenized boundary data in periodic homogenization of elliptic systems},
+J.\ Eur.\ Math.\ Soc.\ 22 (2020), 2751--2776, arXiv:1707.03160.
+\end{thebibliography}
+\end{document}

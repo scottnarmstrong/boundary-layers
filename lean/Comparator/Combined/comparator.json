@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Comparator.Combined.Challenge",
+  "solution_module": "Comparator.Combined.Solution",
+  "theorem_names": [
+    "BoundaryLayersComparator.Combined.DirichletRate.proof",
+    "BoundaryLayersComparator.Combined.NeumannRate.proof"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

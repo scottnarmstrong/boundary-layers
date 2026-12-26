@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below, together with the relevant papers."
+title: "boundary-layers: a Lean 4 formalization of boundary layers in periodic homogenization"
+version: "1.0"
+abstract: >-
+  A Lean 4 / Mathlib formalization of the main theorems of Armstrong, Kuusi, Mourrat and Prange, "Quantitative analysis
+  of boundary layers in periodic homogenization", and of Shen and Zhuge, "Boundary layers in periodic homogenization of
+  Neumann problems" and "Regularity of homogenized boundary data in periodic homogenization of elliptic systems": the
+  homogenization of the Dirichlet and Neumann problems with oscillating boundary data for elliptic systems, with
+  convergence rates, and the regularity of the homogenized boundary data. A fourth paper, the note "Homogenized boundary data are Lipschitz" in this repository, contains the endpoint of the regularity theorem and an example which shows that it is sharp. The formal proofs use only the standard axioms.
+type: software
+authors:
+  - family-names: Armstrong
+    given-names: Scott
+keywords:
+  - Lean
+  - mathlib
+  - formal verification
+  - periodic homogenization
+  - boundary layers
+  - elliptic systems
+license: Apache-2.0
+repository-code: "https://github.com/scottnarmstrong/boundary-layers"
+references:
+  - type: article
+    title: "Quantitative analysis of boundary layers in periodic homogenization"
+    authors:
+      - family-names: Armstrong
+        given-names: Scott
+      - family-names: Kuusi
+        given-names: Tuomo
+      - family-names: Mourrat
+        given-names: Jean-Christophe
+      - family-names: Prange
+        given-names: Christophe
+    journal: "Archive for Rational Mechanics and Analysis"
+    year: 2017
+    url: "https://arxiv.org/abs/1607.06716v2"
+  - type: article
+    title: "Boundary layers in periodic homogenization of Neumann problems"
+    authors:
+      - family-names: Shen
+        given-names: Zhongwei
+      - family-names: Zhuge
+        given-names: Jinping
+    journal: "Communications on Pure and Applied Mathematics"
+    year: 2018
+    url: "https://arxiv.org/abs/1610.05273v2"
+  - type: article
+    title: "Regularity of homogenized boundary data in periodic homogenization of elliptic systems"
+    authors:
+      - family-names: Shen
+        given-names: Zhongwei
+      - family-names: Zhuge
+        given-names: Jinping
+    journal: "Journal of the European Mathematical Society"
+    year: 2020
+    url: "https://arxiv.org/abs/1707.03160v1"

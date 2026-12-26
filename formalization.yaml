@@ -1,0 +1,337 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Boundary layers in periodic homogenization"
+  description: >-
+    A Lean 4 / Mathlib formalization of the main theorems of four papers on elliptic systems with periodic
+    coefficients and oscillating boundary data, in smooth uniformly convex domains of dimension d >= 2: Armstrong,
+    Kuusi, Mourrat and Prange (AKMP, arXiv:1607.06716), and Shen and Zhuge (SZ16, arXiv:1610.05273, and SZ17,
+    arXiv:1707.03160). It proves the homogenization of the Dirichlet and Neumann problems with convergence rates, a
+    higher-order rate for the Neumann problem, and the W^{1,p} regularity of the homogenized boundary data and Hoelder regularity of their representatives.
+    The fourth paper is a short note in this repository, Homogenized boundary data are Lipschitz: the data are in W^{1,infinity}, and an example shows that in general they are not C^1.
+  authors:
+    - "Scott Armstrong"
+  responsible_maintainers:
+    - "Scott Armstrong"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35B27", "35J57", "35B40"]
+
+sources:
+  - title: "Quantitative analysis of boundary layers in periodic homogenization"
+    authors:
+      - "Scott Armstrong"
+      - "Tuomo Kuusi"
+      - "Jean-Christophe Mourrat"
+      - "Christophe Prange"
+    type: "article"
+    location: "arXiv:1607.06716v2, Theorem 1"
+    relationship: "formalizes"
+    note: "See lean/docs/differences.md. Scott Armstrong directed the formalization. The other paper authors did not participate. The endorsement field records his participation only."
+    license: "not included in this repository"
+    author_endorsement: "participated"
+  - title: "Boundary layers in periodic homogenization of Neumann problems"
+    authors:
+      - "Zhongwei Shen"
+      - "Jinping Zhuge"
+    type: "article"
+    location: "arXiv:1610.05273v2, Theorems 1.1, 1.2 and 9.1"
+    relationship: "formalizes"
+    note: "The differences between the formal statements and the printed ones are listed in lean/docs/differences.md."
+    license: "not included in this repository"
+  - title: "Regularity of homogenized boundary data in periodic homogenization of elliptic systems"
+    authors:
+      - "Zhongwei Shen"
+      - "Jinping Zhuge"
+    type: "article"
+    location: "arXiv:1707.03160v1, Theorems 1.1 and 1.2 and the remark after them"
+    relationship: "formalizes"
+    note: "The differences between the formal statements and the printed ones are listed in lean/docs/differences.md."
+    license: "not included in this repository"
+  - title: "Homogenized boundary data are Lipschitz"
+    authors: ["not listed; see the statement on the use of AI"]
+    type: "article"
+    location: "paper/homogenized-boundary-data.pdf, Theorems 1 and 2"
+    relationship: "formalizes"
+    note: "The note has no author line. See the statement on the use of AI. Independent AI reviewers examined the mathematical argument."
+    license: "all rights reserved; not covered by the Apache-2.0 license of the code"
+
+related_formalizations:
+  - id: "https://github.com/scottnarmstrong/KAM-dev"
+    relationship: "adapts"
+    note: "One lemma on averages of derivatives over the period cell is adapted from it."
+
+status:
+  scope: >-
+    Complete for the fourteen library theorems and their fourteen comparator solution wrappers. The counts exclude
+    fourteen intentional sorry declarations in the Challenge files. The background results used are proved as well.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BoundaryLayers.AKMP.Theorem11.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Rates/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/AKMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.SZ16.Theorem12.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Rates/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ16/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.SZ16.Theorem11.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Rates/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ16/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.SZ16.Theorem11Compatible.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Rates/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ16/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.SZ16.Theorem91.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Higher/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ16/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.SZ17.Theorem11.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Data/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ17/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.SZ17.Theorem12.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Data/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ17/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.SZ17.HolderDirichlet.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Holder/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ17/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.SZ17.HolderNeumann.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Holder/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ17/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Combined.DirichletRate.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Rates/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Combined/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Combined.NeumannRate.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Rates/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Combined/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Lipschitz.Dirichlet.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Lipschitz/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Lipschitz/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Lipschitz.Neumann.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Lipschitz/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Lipschitz/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Lipschitz.Sharp.proof"
+      file: "lean/BoundaryLayers/Proofs/Main/Sharp/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Lipschitz/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.AKMP.Theorem11.proof"
+      file: "lean/Comparator/AKMP/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/AKMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.SZ16.Theorem12.proof"
+      file: "lean/Comparator/SZ16/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ16/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.SZ16.Theorem11.proof"
+      file: "lean/Comparator/SZ16/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ16/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.SZ16.Theorem11Compatible.proof"
+      file: "lean/Comparator/SZ16/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ16/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.SZ16.Theorem91.proof"
+      file: "lean/Comparator/SZ16/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ16/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.SZ17.Theorem11.proof"
+      file: "lean/Comparator/SZ17/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ17/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.SZ17.Theorem12.proof"
+      file: "lean/Comparator/SZ17/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ17/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.SZ17.HolderDirichlet.proof"
+      file: "lean/Comparator/SZ17/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ17/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.SZ17.HolderNeumann.proof"
+      file: "lean/Comparator/SZ17/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/SZ17/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Combined.DirichletRate.proof"
+      file: "lean/Comparator/Combined/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Combined/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Combined.NeumannRate.proof"
+      file: "lean/Comparator/Combined/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Combined/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Lipschitz.Dirichlet.proof"
+      file: "lean/Comparator/Lipschitz/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Lipschitz/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Lipschitz.Neumann.proof"
+      file: "lean/Comparator/Lipschitz/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Lipschitz/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Lipschitz.Sharp.proof"
+      file: "lean/Comparator/Lipschitz/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Lipschitz/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.2-sol"
+        - "claude-opus-5-6"
+        - "gpt-6.3-astra"
+      framework: "Codex and Claude Code, directed by Scott Armstrong."
+      tool_setup: >-
+        Lean 4.35.0-rc2 and Mathlib. The statements of the main theorems and their definitions were fixed first, and
+        kept fixed while the proofs were written. For the 347 background theorems, stating, checking and proving
+        were assigned to separate agents.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+  notes: >-
+    The formalization was directed by Scott Armstrong, an author of AKMP. GPT-6.2 Sol wrote the Lean proofs. GPT-6.3 Astra found both theorems of the note, and their first proof. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note. Claude Opus 5.6 organized the work and wrote the note and the texts. The other authors of the three papers were not involved. Every library and comparator solution proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See lean/docs/differences.md. In the main results: the tangent half-space lies on the inner side of the tangent
+    plane; ellipticity is assumed for the tensor of the operator; the matrix factors in the formulas for the homogenized
+    data stand in the order which the derivation gives; the domain has positive curvature; the constants may depend on
+    the domain; the Neumann loads without derivatives have their mean subtracted or satisfy the compatibility condition; for d = 2 the
+    regularity in Theorem 1.2 of SZ16 is W^{s,1} for s < 1. The formal proofs do not use Green, Poisson or Neumann
+    functions.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    The kernel checks the formal proofs. AI agents who had not written the formal statements compared them clause by clause with the mathematical statements. Independent AI reviewers also examined the mathematical argument in the note.
+
+alignment:
+  namespace: "BoundaryLayers"
+  correspondence_table: "lean/docs/correspondence.md"
+  statements:
+    - source: "AKMP, Theorem 1 (Dirichlet problem: homogenized data and rates)"
+      lean: "BoundaryLayers.AKMP.Theorem11.Stmt"
+      module: "BoundaryLayers.Statements.Main.AKMP"
+      status: "proved"
+    - source: "SZ16, Theorem 1.2 (Dirichlet problem: regularity of the data, rates for d = 2, 3)"
+      lean: "BoundaryLayers.SZ16.Theorem12.Stmt"
+      module: "BoundaryLayers.Statements.Main.SZ16"
+      status: "proved"
+    - source: "SZ16, Theorem 1.1 (Neumann problem, means of the loads without derivatives subtracted)"
+      lean: "BoundaryLayers.SZ16.Theorem11.Stmt"
+      module: "BoundaryLayers.Statements.Main.SZ16"
+      status: "proved"
+    - source: "SZ16, Theorem 1.1 (Neumann problem, compatible data)"
+      lean: "BoundaryLayers.SZ16.Theorem11Compatible.Stmt"
+      module: "BoundaryLayers.Statements.Main.SZ16"
+      status: "proved"
+    - source: "SZ16, Theorem 9.1 (higher-order rate for the Neumann problem)"
+      lean: "BoundaryLayers.SZ16.Theorem91.Stmt"
+      module: "BoundaryLayers.Statements.Main.SZ16"
+      status: "proved"
+    - source: "SZ17, Theorem 1.1 (homogenized Dirichlet data in W^{1,p})"
+      lean: "BoundaryLayers.SZ17.Theorem11.Stmt"
+      module: "BoundaryLayers.Statements.Main.SZ17"
+      status: "proved"
+    - source: "SZ17, Theorem 1.2 (homogenized Neumann data in W^{1,p})"
+      lean: "BoundaryLayers.SZ17.Theorem12.Stmt"
+      module: "BoundaryLayers.Statements.Main.SZ17"
+      status: "proved"
+    - source: "SZ17, the remark after Theorem 1.2 (Hoelder continuity, Dirichlet data)"
+      lean: "BoundaryLayers.SZ17.HolderDirichlet.Stmt"
+      module: "BoundaryLayers.Statements.Main.SZ17"
+      status: "proved"
+    - source: "SZ17, the remark after Theorem 1.2 (Hoelder continuity, Neumann data)"
+      lean: "BoundaryLayers.SZ17.HolderNeumann.Stmt"
+      module: "BoundaryLayers.Statements.Main.SZ17"
+      status: "proved"
+    - source: "AKMP, Theorem 1 and Remark 1.1, with SZ16, Theorem 1.2 (Dirichlet rate in every dimension)"
+      lean: "BoundaryLayers.Combined.DirichletRate.Stmt"
+      module: "BoundaryLayers.Statements.Main.Combined"
+      status: "proved"
+    - source: "SZ16, Theorem 1.1, extended to d = 2 (Neumann rate in every dimension)"
+      lean: "BoundaryLayers.Combined.NeumannRate.Stmt"
+      module: "BoundaryLayers.Statements.Main.Combined"
+      status: "proved"
+    - source: "Note, Theorem 1 (homogenized Dirichlet data are Lipschitz)"
+      lean: "BoundaryLayers.Lipschitz.Dirichlet.Stmt"
+      module: "BoundaryLayers.Statements.Main.Lipschitz"
+      status: "proved"
+    - source: "Note, Theorem 1 (homogenized Neumann data are Lipschitz)"
+      lean: "BoundaryLayers.Lipschitz.Neumann.Stmt"
+      module: "BoundaryLayers.Statements.Main.Lipschitz"
+      status: "proved"
+    - source: "Note, Theorem 2 (an example in which the homogenized data are not differentiable)"
+      lean: "BoundaryLayers.Lipschitz.Sharp.Stmt"
+      module: "BoundaryLayers.Statements.Main.Lipschitz"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib.

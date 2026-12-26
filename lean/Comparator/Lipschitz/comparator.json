@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Comparator.Lipschitz.Challenge",
+  "solution_module": "Comparator.Lipschitz.Solution",
+  "theorem_names": [
+    "BoundaryLayersComparator.Lipschitz.Dirichlet.proof",
+    "BoundaryLayersComparator.Lipschitz.Neumann.proof",
+    "BoundaryLayersComparator.Lipschitz.Sharp.proof"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

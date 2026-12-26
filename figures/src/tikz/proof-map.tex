@@ -1,0 +1,29 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=center,text=ink,minimum height=1.45cm,minimum width=4.2cm,inner xsep=6pt,font=\normalsize,fill=white},
+  thm/.style={box,fill=blue!10,draw=blue},hot/.style={box,fill=orange!12,draw=orange},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,draw=line},x=1cm,y=1cm]
+\node[box] (P1) at (0,0) {\textbf{1. The torus}\\the layers, with\\one more variable};
+\node[box] (P2) at (5.5,1.55) {\textbf{2. The formula}\\the data as an average\\with a density};
+\node[box] (P3) at (5.5,-1.55) {\textbf{3. Long layers}\\how strong they are,\\and how far they reach};
+\node[hot] (P4) at (11,1.55) {\textbf{4. Two directions}\\an estimate with weights\\in the distance};
+\node[box] (P5) at (11,-1.55) {\textbf{5. The curved boundary}\\from the domain\\to the half-space};
+\node[thm] (R) at (16.7,1.55) {\textbf{Regularity of the data}\\Shen and Zhuge 2020};
+\node[hot] (P6) at (16.7,-1.55) {\textbf{6. The rates}\\the boundary is cut by\\the arithmetic of the normal};
+\node[thm] (T1) at (22.4,1.0) {\textbf{Convergence rates}\\Armstrong, Kuusi, Mourrat\\and Prange 2017,\\Shen and Zhuge 2018};
+\node[thm] (T2) at (22.4,-2.1) {\textbf{First-order expansion}\\Shen and Zhuge 2018};
+\draw[ar] (P1.east) to[out=0,in=180] (P2.west);\draw[ar] (P1.east) to[out=0,in=180] (P3.west);
+\draw[ar] (P2)--(P4);\draw[ar] (P3)--(P2);\draw[ar] ($(P2.south east)+(-.5,0)$) to[out=-28,in=165] ($(P6.north west)+(.5,0)$);\draw[ar] (P3)--(P5);\draw[ar] (P3.east) to[out=0,in=180] (P4.west);
+\draw[ar] (P4)--(R);\draw[ar] (R)--(P6);\draw[ar] (P5)--(P6);
+\draw[ar] (P6.east) to[out=0,in=180] (T1.west);\draw[ar] (P6.east) to[out=0,in=180] (T2.west);
+\end{tikzpicture}
+\end{document}
