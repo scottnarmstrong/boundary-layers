@@ -22,5 +22,20 @@
     "Lipschitz.Dirichlet.proof",
     "Lipschitz.Neumann.proof",
     "Lipschitz.Sharp.proof"
+  ],
+  "Expansion": [
+    "Expansion.AllOrders.proof",
+    "Expansion.CollarExists.proof",
+    "Expansion.CorrectorExists.proof",
+    "Expansion.SolutionExists.proof",
+    "Expansion.AdmissibleExists.proof",
+    "Expansion.AdmissibleExtend.proof",
+    "Expansion.Solvable.proof",
+    "Expansion.Bounds.proof",
+    "Expansion.LrBounds.proof",
+    "Expansion.GradientLower.proof",
+    "Expansion.RelativeError.proof",
+    "Expansion.FlatNoLimit.proof",
+    "Expansion.FlatNoRate.proof"
   ]
 }

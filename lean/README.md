@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [The main theorems](docs/theorems.md) · [Correspondence with the papers](docs/correspondence.md) · [Differences from the papers](docs/differences.md) · [Proof](docs/proof.md) · [Sources](docs/sources.md)
 
-A Lean 4 and Mathlib formalization of the main theorems of four papers:
+A Lean 4 and Mathlib formalization of the main theorems of five papers:
 
 > **[AKMP]** S. Armstrong, T. Kuusi, J.-C. Mourrat and C. Prange, *Quantitative analysis of boundary layers in periodic
 > homogenization*, Arch. Ration. Mech. Anal. (2017), [arXiv:1607.06716v2](https://arxiv.org/abs/1607.06716v2).
@@ -14,13 +14,15 @@ A Lean 4 and Mathlib formalization of the main theorems of four papers:
 > systems*, J. Eur. Math. Soc. (2020), [arXiv:1707.03160v1](https://arxiv.org/abs/1707.03160v1).
 >
 > **[Note]** *Homogenized boundary data are Lipschitz* (2026), [PDF](../paper/homogenized-boundary-data.pdf) in this repository.
+>
+> **[Expansion]** *Boundary layers to all orders in periodic homogenization* (2026), [PDF](../paper/boundary-layers-to-all-orders.pdf) in this repository.
 
-The library has about 148,000 lines in 603 files, including comments and blank lines. It contains no `sorry` and uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Mathlib is the sole direct package dependency. The background results are proved here.
+The library has about 188,000 lines in 742 files, including comments and blank lines. It contains no `sorry` and uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Mathlib is the sole direct package dependency. The background results are proved here.
 
 ## Main results
 
 All theorems are proved with no hypothesis beyond those of the statement, for every dimension $`d`$ in the range shown
-and, except for the example, for every system size. Here $`\sigma>0`$ is arbitrarily small, and the constants do not depend on $`\varepsilon`$. The rate
+and, except for the examples, for every system size. In the rates $`\sigma>0`$ is arbitrarily small, and the constants do not depend on $`\varepsilon`$. The rate
 theorems include the existence of the correctors and of the homogenized data, and unique solvability of both problems.
 
 | In the papers | Statement | Proof |
@@ -35,8 +37,13 @@ theorems include the existence of the correctors and of the homogenized data, an
 | **Their consequence.** For each datum, a single representative equal to it surface-almost everywhere is in $`C^{0,\alpha}(\partial\Omega)`$ for every $`0\lt\alpha\lt1`$ | [`SZ17.HolderDirichlet.Stmt`](BoundaryLayers/Statements/Main/SZ17.lean#L56)<br>[`SZ17.HolderNeumann.Stmt`](BoundaryLayers/Statements/Main/SZ17.lean#L66) | [`SZ17.HolderDirichlet.proof`](BoundaryLayers/Proofs/Main/Holder/Assembly.lean#L17)<br>[`SZ17.HolderNeumann.proof`](BoundaryLayers/Proofs/Main/Holder/Assembly.lean#L22) |
 | **[Note], Theorem 1.** For both Dirichlet data and first-order Neumann arrays, $`d\ge2`$, there is a representative $`v=\bar g`$ surface-almost everywhere with $`\sup_{\partial\Omega}\Vert v\Vert`$ and its boundary Lipschitz constant each bounded by $`C(\int_{\mathbb T^d}\Vert g(\cdot,y)\Vert_{C^1(\partial\Omega)}^2\,dy)^{1/2}`$. The constant depends on $`d,m,\Omega`$, ellipticity and a coefficient $`C^k`$ bound, with $`k`$ depending only on $`d`$. This is the endpoint $`p=\infty`$ of [SZ17]. | [`Lipschitz.Dirichlet.Stmt`](BoundaryLayers/Statements/Main/Lipschitz.lean#L23)<br>[`Lipschitz.Neumann.Stmt`](BoundaryLayers/Statements/Main/Lipschitz.lean#L29) | [`Lipschitz.Dirichlet.proof`](BoundaryLayers/Proofs/Main/Lipschitz/Assembly.lean#L17)<br>[`Lipschitz.Neumann.proof`](BoundaryLayers/Proofs/Main/Lipschitz/Assembly.lean#L21) |
 | **[Note], Theorem 2.** This is sharp. For every $`d\ge2`$, a scalar equation with explicit trigonometric coefficients and data on the unit ball, for which no surface-almost-everywhere equal representative of the homogenized Dirichlet datum, or of the first-order Neumann array, is differentiable along the boundary at $`e_1`$. | [`Lipschitz.Sharp.Stmt`](BoundaryLayers/Statements/Main/Lipschitz.lean#L36) | [`Lipschitz.Sharp.proof`](BoundaryLayers/Proofs/Main/Sharp/Assembly.lean#L19) |
+| **[Expansion], Theorem 1.1.** The Dirichlet problem with smooth periodic coefficients and smooth data in a smooth bounded domain, $`d\ge2`$: for every $`J`$ there is a sum $`w_J`$ of $`J+1`$ terms given by the recursion of the paper, with $`w_J=u_\varepsilon`$ on $`\partial\Omega`$, $`\Vert u_\varepsilon-w_J\Vert\le C\varepsilon^{(J+1)/4}`$ and $`\Vert\nabla^i(u_\varepsilon-w_J)\Vert\le C\varepsilon^{(J+1)/4}\,\varepsilon^{1-i}/(\varepsilon+\delta)`$ in $`\Omega`$, where $`\delta`$ is the distance to $`\partial\Omega`$ | [`Expansion.AllOrders.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L24) | [`Expansion.AllOrders.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L109) |
+| **[Expansion], Theorem 2.3 and Corollary 1.2.** The recursion has a solution for every admissible choice of the pieces of the boundary, and its functions are smooth and unique; the estimates with uniform constants; the errors in all $`L^r`$, $`1\le r\le\infty`$ | [`Expansion.Solvable.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L89)<br>[`Expansion.Bounds.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L111)<br>[`Expansion.LrBounds.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L138) | [`Expansion.Solvable.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L99)<br>[`Expansion.Bounds.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L104)<br>[`Expansion.LrBounds.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L115) |
+| **[Expansion], Section 2 and the problem (1.2).** Normal coordinates, cell correctors, existence and uniqueness for the oscillating problem; admissible choices exist and can be extended to higher orders (Proposition 2.2) | [`Expansion.CollarExists.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L44)<br>[`Expansion.CorrectorExists.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L50)<br>[`Expansion.SolutionExists.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L56)<br>[`Expansion.AdmissibleExists.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L67)<br>[`Expansion.AdmissibleExtend.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L78) | [`Expansion.CollarExists.proof`](BoundaryLayers/Proofs/Expansion/Collar/Main.lean#L371)<br>[`Expansion.CorrectorExists.proof`](BoundaryLayers/Proofs/Expansion/Flat/Corrector.lean#L15)<br>[`Expansion.SolutionExists.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L91)<br>[`Expansion.AdmissibleExists.proof`](BoundaryLayers/Proofs/Expansion/Admissible/Exists.lean#L117)<br>[`Expansion.AdmissibleExtend.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L95) |
+| **[Expansion], Proposition 1.3.** If the data oscillate along the boundary, then $`\Vert\nabla u_\varepsilon\Vert_{L^r}\ge c\,\varepsilon^{1/r-1}`$, and the relative error of the gradient is small | [`Expansion.GradientLower.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L157)<br>[`Expansion.RelativeError.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L170) | [`Expansion.GradientLower.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L119)<br>[`Expansion.RelativeError.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L123) |
+| **[Expansion], Proposition 1.4.** Two planar domains with a flat piece of the boundary: for a rational normal without a limit, for an irrational one without an algebraic rate | [`Expansion.FlatNoLimit.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L188)<br>[`Expansion.FlatNoRate.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L196) | [`Expansion.FlatNoLimit.proof`](BoundaryLayers/Proofs/Expansion/Flat/NoLimit.lean#L21)<br>[`Expansion.FlatNoRate.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L127) |
 
-For each `X`, the statement is `X.Stmt` and the theorem is `BoundaryLayers.X.proof : X.Stmt`. Importing `BoundaryLayers` gives all proofs. The [correspondence](docs/correspondence.md) lists the numbered results of the papers and the sections of the proof, with their Lean counterparts. The proofs of the theorems of the first three papers do not use those of the note.
+For each `X`, the statement is `X.Stmt` and the theorem is `BoundaryLayers.X.proof : X.Stmt`. Importing `BoundaryLayers` gives all proofs. The [correspondence](docs/correspondence.md) lists the numbered results of the papers and the sections of the proof, with their Lean counterparts. The proofs of the theorems of the first three papers do not use those of the note. The proofs of the expansion use some of the background results, but none of the other main theorems.
 
 ## How close it is to the papers
 
@@ -70,19 +77,22 @@ The main deviations: "strictly convex" is read as uniformly convex, with positiv
 [SZ16] is stated both for data with the mean subtracted and for compatible data; existence and uniqueness of all solutions are
 part of the conclusions. The planar SZ16 Dirichlet result includes a quantitative $`W^{s,1}`$ estimate for $`0\lt s\lt1`$, and a separate centered planar Neumann rate is proved.
 
+The proof in [Expansion] was revised after the formalization, and follows the formal one. The differences between its statements and the formal ones are listed in a [separate section](docs/differences.md#the-expansion-paper).
+
 ## What the theorems say
 
-[The main theorems](docs/theorems.md) explains the formal statements and their definitions in words. Smooth periodic coefficients are uniformly elliptic, with no symmetry assumption, and the bounded domain has positive curvature. The rates include unique solvability, the cell correctors and the existence of the homogenized data. Neumann loads are centered or satisfy the compatibility condition.
+[The main theorems](docs/theorems.md) explains the formal statements and their definitions in words. Smooth periodic coefficients are uniformly elliptic, with no symmetry assumption, and the bounded domain has positive curvature. In the theorems of [Expansion] it is only smooth. The rates include unique solvability, the cell correctors and the existence of the homogenized data. Neumann loads are centered or satisfy the compatibility condition.
 
-[The proof](docs/proof.md) gives the argument in ordinary mathematical language, and the [guide](../story) explains it with pictures.
+[The proof](docs/proof.md) gives the argument in ordinary mathematical language, and the [guide](../story) explains it with pictures. Both treat the first three papers. The proofs for the other two are in the papers themselves.
 
 ## How it is checked
 
-Lean checks every proof when the library is built. Three other checks can be repeated.
+Lean checks every proof when the library is built. Four other checks can be repeated.
 
 - **Sources.** [`scripts/check-sources.py`](scripts/check-sources.py) scans the shipped Lean sources for forbidden constructs, compares the Challenge and SolutionBasic definitions and statements with those of the library, and checks the declaration headers in Solution. The kernel comparator checks the elaborated theorem types and proofs. [`scripts/test-checks.py`](scripts/test-checks.py) tests the scripts themselves on forged sources.
-- **Axioms.** `scripts/check-axioms.py` generates a probe from `scripts/theorems.json` to check that the fourteen library theorems use only the three standard axioms.
-- **Comparator.** [`Comparator`](Comparator) states the theorems again, in five files (`Challenge.lean`) which import only
+- **Definitions.** [`scripts/check-terms.py`](scripts/check-terms.py) compares what Lean made of the copied definitions and statements with the library, since a name in the same text could refer to something else.
+- **Axioms.** `scripts/check-axioms.py` generates a probe from `scripts/theorems.json` to check that the twenty-seven library theorems use only the three standard axioms.
+- **Comparator.** [`Comparator`](Comparator) states the theorems again, in six files (`Challenge.lean`) which import only
   Mathlib and contain every definition the theorems need. The definitions are copied from the library. Only in the example of
   [Note], Theorem 2 are the proofs that two indices are in range written differently; the file says why. The `sorry`s there, in place of the proofs, are intentional.
   `Solution.lean` proves the same statements from the library. Lean's comparator checks that the two sides agree, and replays
@@ -91,7 +101,7 @@ Lean checks every proof when the library is built. Three other checks can be rep
 
 The workflows [Build and verify](https://github.com/scottnarmstrong/boundary-layers/actions/workflows/build.yml) and [Comparator](https://github.com/scottnarmstrong/boundary-layers/actions/workflows/comparator.yml) repeat these checks on GitHub.
 
-**What no machine checks.** The kernel checks the formal proofs. AI agents who had not written the formal statements compared them clause by clause with the mathematical statements. A reader can make the comparison using the Challenge files. The note was examined by independent AI reviewers.
+**What no machine checks.** The kernel checks the formal proofs. AI agents who had not written the formal statements compared them clause by clause with the mathematical statements. A reader can make the comparison using the Challenge files. The note and [Expansion] were examined by independent AI reviewers.
 
 ## Building
 
@@ -110,6 +120,7 @@ Then the checks:
 python3 scripts/check-sources.py
 python3 scripts/test-checks.py
 python3 scripts/check-axioms.py
+python3 scripts/check-terms.py
 scripts/verify-comparator.sh
 ```
 
@@ -118,9 +129,9 @@ Each comparator group runs separately. The hosted workflow uses Lake's sandbox.
 ## Organization
 
 - [`BoundaryLayers/Defs/Main/`](BoundaryLayers/Defs/Main) and [`BoundaryLayers/Statements/Main/`](BoundaryLayers/Statements/Main):
-  the main theorems and the definitions they use. Together these files depend only on Mathlib.
-- [`BoundaryLayers/Statements/`](BoundaryLayers/Statements) and [`BoundaryLayers/Defs/`](BoundaryLayers/Defs): the 347 background
-  theorems of the proof and their definitions, in eleven parts.
+  the main theorems and the definitions they use. Those of the expansion use also `Defs/Expansion/`.
+- [`BoundaryLayers/Statements/`](BoundaryLayers/Statements) and [`BoundaryLayers/Defs/`](BoundaryLayers/Defs): the 383 background
+  theorems of the proofs and their definitions, in twelve parts.
 - [`BoundaryLayers/Proofs/`](BoundaryLayers/Proofs): the proofs, in the same parts.
 - [`Comparator/`](Comparator): the comparator challenges and their solutions.
 - [`docs/`](docs) and [`scripts/`](scripts): the documentation and the checks.
@@ -137,16 +148,17 @@ Each comparator group runs separately. The hosted workflow uses Lake's sandbox.
 | `Rate` | the convergence rates and the higher-order expansion |
 | `Main` | the proofs of the main theorems from the other parts |
 | `Phase`, `Trace`, `Kink` | the theorems of the note: the dependence of the layers on the normal, the Lipschitz bound, and the example |
+| `Expansion` | the expansion to all orders: the pieces of the boundary, layers, the recursion and its estimates, and the two examples |
 
-The comments cite the paper keys and printed result numbers, or lines in the TeX files of the versions listed in [Sources](docs/sources.md). `PROOF §6.4` is Section 6.4 of [proof.md](docs/proof.md). `NOTE §4` is Section 4 of [Homogenized boundary data are Lipschitz](../paper/homogenized-boundary-data.pdf).
+The comments cite the paper keys and printed result numbers, or lines in the TeX files of the versions listed in [Sources](docs/sources.md). `PROOF §6.4` is Section 6.4 of [proof.md](docs/proof.md). `NOTE §4` is Section 4 of [Homogenized boundary data are Lipschitz](../paper/homogenized-boundary-data.pdf), and "expansion paper" is [Boundary layers to all orders in periodic homogenization](../paper/boundary-layers-to-all-orders.pdf).
 
 ## Use of AI
 
-The formalization was directed by **Scott Armstrong**, an author of [AKMP]. The other authors of the first three papers were not involved. GPT-6.2 Sol wrote the Lean proofs. Claude Opus 5.6 organized the work and wrote the texts. The theorems of the note were found, and first proved, by GPT-6.3 Astra. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note, which Claude Opus 5.6 wrote. [`formalization.yaml`](../formalization.yaml) gives more details.
+The formalization was directed by **Scott Armstrong**, an author of [AKMP]. The other authors of the first three papers were not involved. GPT-6.2 Sol wrote the Lean proofs for the first four papers, and Claude Sonnet 5.6 and Claude Opus 5.6 those for the expansion. Claude Opus 5.6 organized the work and wrote the texts. The theorems of the note were found, and first proved, by GPT-6.3 Astra. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note, which Claude Opus 5.6 wrote. The expansion and its proof were also found by GPT-6.3 Astra. [`formalization.yaml`](../formalization.yaml) gives more details.
 
 To cite this formalization, use [`CITATION.cff`](../CITATION.cff), together with the relevant papers.
 
 ## License
 
 Apache License 2.0; see [`LICENSE`](../LICENSE). One lemma is adapted from
-[KAM-dev](https://github.com/scottnarmstrong/KAM-dev) (Scott Armstrong and Zohar Komargodski, Apache License 2.0). Two dyadic-shell proof patterns follow Mathlib’s `Mathlib/MeasureTheory/Function/BorelGrowth.lean` (Stefan Kebekus, Apache License 2.0). The three published papers are not included and are not covered by this license.
+[KAM-dev](https://github.com/scottnarmstrong/KAM-dev) (Scott Armstrong and Zohar Komargodski, Apache License 2.0). Two dyadic-shell proof patterns follow Mathlib’s `Mathlib/MeasureTheory/Function/BorelGrowth.lean` (Stefan Kebekus, Apache License 2.0). The three published papers are not included and are not covered by this license. The two papers in [paper/](../paper), the texts and the figures are not covered by it either.

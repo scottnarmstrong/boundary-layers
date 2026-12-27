@@ -17,6 +17,7 @@ import checks
 ROOT = Path(__file__).resolve().parents[1]
 check = runpy.run_path(str(ROOT / "scripts/check-sources.py"))["check"]
 parse_reports = runpy.run_path(str(ROOT / "scripts/check-axioms.py"))["parse_reports"]
+parse_terms = runpy.run_path(str(ROOT / "scripts/check-terms.py"))["parse_report"]
 
 
 def expect_failure(label, function):
@@ -64,6 +65,9 @@ def source_tests(root):
         "interpolation": 'def bad : String := s!"{(show Nat from by sorry)}"',
         "string with comment markers": 'def bad := "--"\ntheorem bad : False := by sorry',
         "escape in string": r'def bad := "\u0073orry"',
+        "docstring which looks like a closed comment": "/--/\ndef bad := 1\n-- -/ axiom bad : False",
+        "closed comment which looks open": "/-/-/ axiom bad : False\n/- -/ -/ -/",
+        "comment markers inside of a token": "def bad := 1 //-1\naxiom worse : False -- -/",
         "comment markers in quoted identifier": "def «/-» := 0\ntheorem bad : False := by sorry",
         "macro": 'macro "hole" : term => `(sorry)',
         "elaborator": 'elab "hole" : term => pure default',
@@ -119,6 +123,9 @@ def source_tests(root):
         name: read(name).replace("2 ≤ d → 0 < m", "3 ≤ d → 0 < m") for name in copies})
     fails("changed opening context in both copies", {
         name: read(name).replace("open MeasureTheory Set Filter", "open MeasureTheory Set") for name in copies})
+    old = "def akmpBase (d : ℕ) : ℝ := if d = 2 then 1 / 3 else if d = 3 then 2 / 3 else 1"
+    fails("definition hidden from the scan in both copies", {
+        name: read(name).replace(old, "/--/\n" + old + "\n-- -/ def akmpBase (d : ℕ) : ℝ := 1") for name in copies})
     fails("changed theorem type", {copies[0]: read(copies[0]).replace(
         "AKMP.Theorem11.Stmt := sorry", "True := sorry")})
     fails("extra Challenge sorry", {copies[0]: read(copies[0]) + "\ntheorem bad : True := sorry\n"})
@@ -201,6 +208,16 @@ def source_tests(root):
     data = checks.manifest(root)
     del data["Lipschitz"]
     fails("Lipschitz missing manifest group", {"scripts/theorems.json": json.dumps(data)})
+
+    base = "Comparator/Expansion/"
+    copies = [base + name + ".lean" for name in ("Challenge", "SolutionBasic")]
+    fails("Expansion changed definition in both copies", {
+        name: read(name).replace("if i = j then 1 else 0", "if i = j then 2 else 0") for name in copies})
+    # Used only as `Ω.dist`, so found by following field access.
+    dist = "def SmoothDomain.dist (Ω : SmoothDomain d) (x : Point d) : ℝ := Metric.infDist x Ω.boundary"
+    assert all(dist in read(name) for name in copies)
+    fails("Expansion missing field-access definition in both copies", {
+        name: read(name).replace(dist, "") for name in copies})
 
     link = root / "docs" / "link"
     link.symlink_to(root / "BoundaryLayers.lean")
@@ -303,6 +320,21 @@ def dispatch_tests(root, tmp):
         print(f"PASS {group} wrapper propagates Lake exit 42 and uses validated configuration")
 
 
+def term_tests():
+    good = "compared BoundaryLayers.a\ncompared BoundaryLayers.b\ncompared BoundaryLayers.a.mk\n"
+    assert parse_terms("G", {"a", "b"}, good, "", 0) == 2
+    print("PASS complete comparison of terms (accepted)")
+    for label, args in {
+        "different term": ({"a"}, "different BoundaryLayersComparator.a\ncompared BoundaryLayers.a\n", "", 0),
+        "missing term": ({"a", "c"}, good, "", 0),
+        "no terms": (set(), good, "", 0),
+        "unexpected line in the comparison": ({"a"}, good + "warning\n", "", 0),
+        "error output of the comparison": ({"a"}, good, "error", 0),
+        "failed comparison": ({"a"}, good, "", 1),
+    }.items():
+        expect_failure(label, lambda: parse_terms("G", *args))
+
+
 def main():
     # Reuse the pure scans of unchanged text across mutations. Each check still
     # walks the copy, reads its current files, and validates all configurations.
@@ -323,6 +355,7 @@ def main():
         print("PASS unmodified source copy (accepted)")
         source_tests(root)
         axiom_tests(root)
+        term_tests()
         dispatch_tests(root, tmp)
         check(root)
         print("PASS restored source copy (accepted)")

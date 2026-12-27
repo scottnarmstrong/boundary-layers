@@ -1,0 +1,1022 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,pdftitle={Boundary layers to all orders in periodic homogenization}}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Boundary layers to all orders}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\e}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ha}{\widehat A}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ns}{\nabla_{\!\Sigma}}
+\usepackage{tikz}
+\definecolor{layerblue}{HTML}{2A6FC9}
+\title{Boundary layers to all orders in periodic homogenization}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We consider elliptic systems with smooth periodic coefficients at a small scale~$\e$ in a smooth bounded domain, with Dirichlet data which oscillate at the same scale. We construct an expansion of the solution to any order, uniformly up to the boundary and for all derivatives. After $J+1$ terms the error of the gradient is at most $C\e^{(J+1)/4}/(\e+\delta)$, where $\delta$ is the distance to the boundary. The terms are built from solutions of problems in half-spaces with rational normal vectors, of periodic cell problems, and of problems with constant coefficients in the domain. Besides smoothness nothing is assumed about the shape of the domain or about the arithmetic of its normal vectors, and the boundary may contain flat pieces in rational directions. The main point is the choice of the half-spaces. On small pieces of the boundary the normal vector is replaced by a rational direction, which is chosen such that the error is small compared to the inverse of the depth of the layer in units of~$\e$, and the part of the layer which does not decay is kept as a boundary value for the homogenized problem instead of being averaged.
+\end{abstract}
+
+\section{Introduction}\label{s.intro}
+
+\subsection{The problem}
+
+Let $\Omega\subset\R^d$, $d\ge2$, be a bounded open set with smooth boundary~$\Sigma$. Let $A$ be a smooth $\Z^d$-periodic function whose values are real linear maps on~$\R^{m\times d}$, $m\ge1$, and assume that there is a constant $c>0$ such that
+\begin{equation}\label{e.ell}
+A(y)E\cdot E\ge c|E|^2\qquad\text{for all }y\in\R^d,\ E\in\R^{m\times d}\,.
+\end{equation}
+No symmetry is assumed. For smooth functions $f(x,y)$ and $g(p,y)$ on $\overline\Omega\times\R^d$ and $\Sigma\times\R^d$ with values in~$\R^m$, $\Z^d$-periodic in~$y$, let $u=u_\e$ be the solution of
+\begin{equation}\label{e.problem}
+-\dv A(\tfrac x\e)\nabla u=f(x,\tfrac x\e)\quad\text{in }\Omega\,,\qquad u(p)=g(p,\tfrac p\e)\quad\text{for }p\in\Sigma\,.
+\end{equation}
+The coefficients and the boundary values oscillate on the same scale. In a layer near~$\Sigma$ of depth comparable to~$\e$ the gradient of~$u$ can therefore be of size~$\e^{-1}$, and there the solution is not described by the usual expansion in terms of periodic correctors. The structure of the layer depends on the position of the tangent plane with respect to the lattice. Consider a point of~$\Sigma$ with outer normal~$n$, and the Laplace operator in the half-space with the same outer normal which is bounded by the tangent plane at this point. The boundary values $e^{2\pi ik\cdot x/\e}$ oscillate along the plane with the frequency $|P_nk|/\e$, where $P_n=I-n\otimes n$, and the solution decays in the interior on the length~$\e/|P_nk|$. This length is infinite if $n$ is parallel to~$k$, and it is not bounded near such points. For periodic coefficients the modes interact with each other, and the layer has in general a limit which is not zero, but the same lengths appear. So the depth of the layer can be very different at different points of a curved boundary.
+
+In uniformly convex domains G\'erard-Varet and Masmoudi~\cite{GVM2} proved that $u_\e$ converges in $L^2(\Omega)$ to the solution of a homogenized problem with an effective boundary value. The rates of convergence and the regularity of the effective boundary value were studied in~\cite{AKMP,SZ1,SZ2}, see also~\cite{Z,F} for more general domains, \cite{ASS,A} for constant and layered coefficients, and~\cite{P} for a single half-space. For a curved boundary these results compare the values of $u_\e$ with the solution of the homogenized problem in $L^p(\Omega)$, and they do not give an approximation of the gradient in the layer. Expansions which contain the layers themselves are known for polygons and similar domains whose normal vectors are rational or satisfy a Diophantine condition \cite{MV,AA,GVM1}. Along a curved boundary the depth of the layer varies, and one has to say how layers of different depths fit together. We give an expansion here which does this, to every order and with pointwise bounds for the gradient up to the boundary.
+
+\subsection{The expansion}
+
+Put
+\begin{equation*}
+q=\e^{1/4}\,,\qquad\delta(x)=\dist(x,\Sigma)\,,
+\end{equation*}
+and let $\pi(x)$ be the point of~$\Sigma$ closest to~$x$, if $x$ is close to~$\Sigma$. The terms of the expansion have the form
+\begin{equation}\label{e.form}
+V_j(x)=v_j(x)+\bigl[\eta(\tfrac\delta\e)K_j+(1-\eta(\tfrac\delta\e))K_{j+1}\bigr](x,\tfrac x\e)+\zeta(\delta)\sum_\alpha Z_{j\alpha}\bigl(\pi(x),\tfrac x\e,\tfrac\delta\e\bigr)\,,
+\end{equation}
+where $\eta$ and $\zeta$ are cutoff functions equal to one near zero. There are three kinds of functions in this formula.
+\begin{itemize}
+\item The function $v_j$ solves a boundary value problem in $\Omega$ for the homogenized operator $-\dv\ha\nabla$, which has constant coefficients.
+\item The function $K_j(x,y)$ is periodic in~$y$. It is computed from the derivatives of $v_0,\ldots,v_{j-1}$ and from~$f$ by solving periodic cell problems, as in classical homogenization, and $K_0=0$.
+\item The function $Z_{j\alpha}(p,y,t)$ is a boundary layer. For each boundary point $p$ it is given by the solution of a problem in the half-space with a normal vector~$\nu_\alpha$, and it tends to zero as $t\to\infty$. The index $\alpha$ runs through the elements of partitions of unity on~$\Sigma$, one for each order from $0$ to~$j$, and the vector $\nu_\alpha$ does not depend on~$p$.
+\end{itemize}
+These functions are obtained one after the other from $A$, $f$, $g$, and~$\Omega$, by a recursion which is given in Section~\ref{s.def}. The solution~$u$ does not appear in it. The functions $v_j$ and $K_j$ depend on~$\e$ too, as we explain below.
+
+\begin{theorem}\label{t.intro}
+For every integer $J\ge0$ and all sufficiently small $\e>0$, the recursion of Section~\ref{s.def} can be carried out with rational vectors~$\nu_\alpha$, that is, with multiples of vectors in~$\Z^d$, and it gives functions $V_0,\ldots,V_J$ of the form~\eqref{e.form} such that $w_J=V_0+\cdots+V_J$ has the same boundary values as~$u$ and, for every $i\ge1$ and $x\in\Omega$,
+\begin{align}
+|u-w_J|&\le C\,\e^{(J+1)/4}\min\bigl\{1,\tfrac\delta\e\bigr\}\,,\label{e.introv}\\
+|\nabla^i(u-w_J)|&\le C\,\e^{(J+1)/4}\,\frac{\e^{1-i}}{\e+\delta}\,.\label{e.introg}
+\end{align}
+The constant $C$ and the upper bound for~$\e$ depend only on $J$, $i$, $\Omega$, $d$, $m$, $c$ and on bounds for finitely many derivatives of $A$, $f$ and~$g$. The functions $V_j$ do not depend on~$i$.
+\end{theorem}
+
+At points of the layer $\delta\le\e$ where the gradient of~$u$ is of size $\e^{-1}$ (see Proposition~\ref{p.rel}), the theorem gives it with a relative error of order~$\e^{(J+1)/4}$. The gradients of the terms $V_j$ are bounded by $C\e^{j/4}/(\e+\delta)$, so the expansion improves by the factor~$\e^{1/4}$ at every step, at every depth. In particular
+\begin{equation*}
+\|u-w_J\|_{C^i(\overline\Omega)}\le C\e^{(J+1)/4-i}\,,
+\end{equation*}
+and the error is smaller than any given power of $\e$, in any $C^i$ norm, if $J$ is large. We state a more precise version, for a general class of partitions and vectors, in Theorem~\ref{t.main}.
+
+By integration of~\eqref{e.introg} we get bounds for the error in $L^r$ for every~$r$.
+
+\begin{corollary}\label{c.lr}
+In the situation of Theorem~\ref{t.intro} let $1\le r\le\infty$ and $i\ge1$. Put $\ell_\infty=1$ and
+\begin{equation*}
+\ell_r=\min\bigl\{1+\log\tfrac1\e,\tfrac1{r-1}\bigr\}^{1/r}\qquad\text{for }1\le r<\infty\,,\text{ where }\tfrac10=\infty\,.
+\end{equation*}
+Then
+\begin{equation*}
+\|u-w_J\|_{L^r(\Omega)}\le C\e^{(J+1)/4}\,,\qquad\|\nabla^i(u-w_J)\|_{L^r(\Omega)}\le C\ell_r\,\e^{(J+1)/4}\,\e^{1/r-i}\,,
+\end{equation*}
+where $C$ does not depend on~$r$.
+\end{corollary}
+
+If the boundary values oscillate along the boundary, then this gives a bound for the relative error of the gradient. The following condition is satisfied, for instance, by $g(p,y)=a(p)\cos(2\pi k\cdot y)$ if $a(p_0)\ne0$ and $P_{n(p_0)}k\neq0$ for some $p_0\in\Sigma$.
+
+\begin{proposition}\label{p.rel}
+Let $w_J$ be as in Theorem~\ref{t.intro}, and assume that there is a point $p_0\in\Sigma$ such that for every $y\in\R^d$ the function $v\mapsto g(p_0,y+v)$ is not constant on the plane $\{v:v\cdot n(p_0)=0\}$. Then there is a constant $c_0>0$, which does not depend on $\e$ and~$r$, such that for all sufficiently small $\e$ and all $1\le r\le\infty$
+\begin{equation*}
+\|\nabla u\|_{L^r(\Omega)}\ge c_0\,\e^{1/r-1}\,,\qquad\text{and hence}\qquad\frac{\|\nabla(u-w_J)\|_{L^r(\Omega)}}{\|\nabla u\|_{L^r(\Omega)}}\le C\ell_r\,\e^{(J+1)/4}\,,
+\end{equation*}
+where in the last estimate $C$ also depends on~$c_0$.
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{boundary-layers-to-all-orders-figure.pdf}
+\caption{The unit disk with $A=I$, $f=0$ and $g(p,y)=a(p)e^{2\pi iy_1}$, where $a=1+0.3\cos\varphi+0.2\sin2\varphi$ at the point $p$ with polar angle~$\varphi$ (the real and the imaginary part are the data of two real problems). Left: the size of $\e\nabla u$ for $\e=\frac1{300}$, as a function of the depth and of the signed angle from $e_1$ to the normal~$n$. The dashed curve is the depth $\e/(2\pi|P_ne_1|)$ of the layer in the tangent half-space, which is infinite for $n=e_1$. Right: numerical values of the maximum of $(\e+\delta)|\nabla(u-w_J)|$ for one choice of the pieces as in Section~\ref{s.choice}, for thirteen values of~$\e$ between $\frac1{50000}$ and~$\frac1{50}$. The dashed lines have the slopes $\frac{J+1}4$ of the upper bound in Theorem~\ref{t.intro}.}
+\label{f.disk}
+\end{figure}
+
+Figure~\ref{f.disk} illustrates the theorem by a numerical example with constant coefficients. There the equations for the layers reduce to ordinary differential equations in~$t$, one for each Fourier mode, and besides these only harmonic functions in the disk have to be computed.
+
+
+\subsection{Flat pieces of the boundary}\label{ss.flat}
+
+There is no condition on the domain in Theorem~\ref{t.intro}, except that it is bounded and smooth. This may be surprising, because the behavior of $u_\e$ as $\e\to0$ does depend on flat pieces of the boundary. The two statements are compatible because the expansion is computed at the given value of~$\e$. Its functions $v_j$ solve problems with constant coefficients, but their boundary values contain what remains of the oscillation of $g(p,\frac p\e)$ behind the layer, and near a rational direction this can depend on~$\e$ in an essential way. The following example shows what happens on a flat piece.
+
+\begin{proposition}\label{p.flat}
+Let $d=2$, $A=I$, $m=1$ and $f=0$.
+\begin{enumerate}[label=(\roman*)]
+\item There are a smooth bounded domain $\Omega$ with a flat piece of boundary with normal~$e_1$, a point $x_0\in\Omega$ and a smooth function~$g$ such that $u_\e(x_0)$ has no limit as $\e\to0$.
+\item There are a smooth bounded domain $\Omega$ with a flat piece of boundary whose normal is not a multiple of a vector in~$\Z^2$, a point $x_0\in\Omega$ and a smooth function~$g$ such that $u_\e(x_0)\to0$ as $\e\to0$, but $\limsup_{\e\to0}\e^{-\gamma}|u_\e(x_0)|=\infty$ for every $\gamma>0$.
+\end{enumerate}
+\end{proposition}
+
+So in general the convergence to a homogenized problem which does not depend on~$\e$ needs an assumption on the flat pieces of the boundary, and an algebraic rate of convergence needs a quantitative one. The expansion holds without them, with the same bounds. If a limit is wanted, it can be studied by means of the functions~$v_j$, which solve problems with constant coefficients.
+
+\subsection{Ideas of the proof}\label{ss.ideas}
+
+\paragraph{Freezing the normal.} Consider a small piece of the boundary and replace its normal vector $n(p)$ by a constant vector~$\nu$. The corresponding layer solves a problem in a half-space. The modes $e^{2\pi ik\cdot y}$ with $P_\nu k=0$ are constant along the plane. We call them \emph{free}. As the depth increases, the layer approaches a function which contains only free modes. This function is in general not zero, even if there are no free modes in the boundary values, since the coefficients mix the modes. The depth on which the limit is approached is determined by the numbers $1/|P_\nu k|$ of the other modes, in units of~$\e$. Suppose that they are at most of order~$T$, in the sense that $|P_\nu k|\ge(HT|k|^\sigma)^{-1}$ if $P_\nu k\ne0$, with constants $H$ and~$\sigma$. Changing $\nu$ back to $n(p)$ produces an error in the equation, which is of relative size $|n-\nu|+\e/\lambda$ if the layer varies on the length~$\lambda$ along the boundary. It acts over the depth~$T$. The correction is thus small if $T|n-\nu|$ and $T\e/\lambda$ are small, and we require that both are at most of order~$q$. The next layer corrects this error, and so on. In this way every step gains a factor~$q$.
+
+\paragraph{The exponent.} These requirements determine~$q$. We ignore constant factors. On a piece of size $s$ the normal varies by at most~$s$, and the functions in a partition of unity vary on the length~$s$. So we need $Ts\le q$ and $T\e/s\le q$, and there is such a number $s$ if $\e T^2\le q^2$. On the other hand, in dimension two, for every $N\ge1$, every direction~$n$ has a rational approximation $\nu=k/|k|$ with $|k|\le N$ and $|n-\nu|\le\frac{2}{|k|N}$, by Dirichlet's theorem, and the depth for this $\nu$ is $T=|k|$. Then $T|n-\nu|\le q$ if $N$ is of order~$q^{-1}$, and the depths go up to this value of~$N$. So we need $\e q^{-2}\le q^2$, and the smallest such number is $q=\e^{1/4}$. In higher dimensions the choice is similar (Lemma~\ref{l.round}). We can take pieces of the same size $\e^{1/2}$ everywhere. The depth $\e T$ is between $\e$ and~$\e^{3/4}$, and it changes from piece to piece, see Figure~\ref{f.pieces}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.45cm,>=stealth]
+\def\Rad{16}
+\foreach \a/\b/\dep in {99/103.6/0.55,94.4/99/1.55,89.8/94.4/0.95,85.2/89.8/0.35,80.6/85.2/1.2,76/80.6/0.65}{
+  \foreach \s in {39,...,0}{
+    \pgfmathsetmacro{\rb}{\Rad-\dep*(\s+1)/28}
+    \pgfmathtruncatemacro{\mix}{72*exp(-\s/11)}
+    \fill[layerblue!\mix!white] (\a:\Rad) arc[start angle=\a,end angle=\b,radius=\Rad] -- (\b:\rb) arc[start angle=\b,end angle=\a,radius=\rb] -- cycle;
+  }
+}
+\draw[line width=0.9pt] (104.8:\Rad) arc[start angle=104.8,end angle=74.8,radius=\Rad];
+\foreach \a in {103.6,99,94.4,89.8,85.2,80.6,76}{\draw[line width=0.6pt] (\a:\Rad+0.07)--(\a:\Rad-0.07);}
+\node[anchor=west] at (74.8:\Rad) {$\Sigma$};
+\draw[<->,line width=0.5pt] (98.95:\Rad+0.2) arc[start angle=98.95,end angle=94.45,radius=\Rad+0.2];
+\node at (96.7:\Rad+0.42) {$\e^{1/2}$};
+\draw[->,line width=0.8pt] (87.5:\Rad)--++(87.5:0.95) node[right,inner sep=3pt] {$n$};
+\draw[->,line width=0.8pt,layerblue!75!black] (87.5:\Rad)--++(100:0.95) node[left,inner sep=3pt] {$\nu_\alpha$};
+\draw[<->,line width=0.5pt] (82.9:\Rad-0.03)--(82.9:\Rad-1.2);
+\node[anchor=west,inner sep=3pt] at (82.8:\Rad-0.8) {$\e T_\beta$};
+\node at (88.2:\Rad-1.35) {$v_j$};
+\end{tikzpicture}
+\caption{The pieces of the boundary and their layers (without the overlap). In our construction all pieces have the size~$\e^{1/2}$. On each piece the normal vector~$n$ is replaced by a constant rational vector, and the depth of the layer, $\e T_\beta$ for the piece~$\beta$, is between $\e$ and~$\e^{3/4}$. Behind the layers the functions $v_j$ and~$K_j$ remain, and the boundary values of~$v_j$ contain the part of the layers that does not decay. The angle and the depths are exaggerated.}
+\label{f.pieces}
+\end{figure}
+
+\paragraph{The part which does not decay.} As $t\to\infty$ the layer over a piece with normal~$\nu$ approaches $b(p,y+t\nu)$, where the function~$b(p,y)$ contains only free modes in~$y$. Along the plane with normal~$\nu$ these are constant, and on the actual boundary $b(p,\frac p\e)$ varies slowly, on the length $\lambda=\e T/q$, because $|n-\nu|$ is at most of order $q/T$. This length is between $\e^{3/4}$ and~$\e^{1/2}$. Near rational directions with small denominators this function can depend on~$\e$ in an essential way, however small $\e$ is, and we do not try to replace it by an average. It is the boundary value for the homogenized problem in~$\Omega$, and the layer without this part tends to zero rapidly. This is the reason why nothing has to be assumed about the domain.
+
+\paragraph{The estimates.} Two steps need new estimates. First, the boundary values of $v_j$ vary on lengths between $q^3$ and~$q^2$, and for $j\ge1$ the source in its equation can be large near the boundary, of size $q^jq^3(q^3+\delta)^{-3}$. We show that $v_j$ is nevertheless bounded by $Cq^j$ (Section~\ref{s.sup}). These terms are integrable against the Green's function because the latter vanishes at the boundary. Secondly, the correction of a layer solves an equation with a source, and the constants must not depend on~$T$ except through~$q$. We prove a weighted energy estimate in which every power of the depth costs one factor~$T$ (Section~\ref{s.layers}). This is sharp enough because only the modes which are not free enter the critical term.
+
+\paragraph{Consistency.} Finally, the functions of different orders have to be estimated together, because the boundary values of the layers which start at step~$j\ge1$ contain the function $K_j$, which contains derivatives of $v_{j-1}$, and these can be large near those boundary points where the depth~$T$ and the length~$\lambda$ in the previous step are small. We choose the vectors~$\nu$ such that the depth does not increase by more than a constant factor from one piece to the pieces close to it in later steps. Then $v_{j-1}$ varies slowly enough where it is needed, and an induction gives all bounds (Section~\ref{s.induction}). To get the error estimate we do not estimate the first $J+1$ terms alone. We continue the expansion to an order at which a crude energy estimate suffices, and use that the additional terms have the right size (Section~\ref{s.proof}).
+
+\subsection{Formal proof and use of AI}
+
+All theorems, propositions, lemmas and corollaries of this paper are also proved in Lean~4, together with the known facts which are collected in Section~\ref{ss.known}, see~\cite{BL}. The main steps of the proofs in the text are those of the formal ones. The numerical example in Figure~\ref{f.disk} and the remarks outside of the numbered statements, for instance on the logarithm in Section~\ref{s.lr} and on the two examples at the end of Section~\ref{s.flat}, are not part of the formal proof.
+
+The expansion and its proof were found by the AI model GPT-6.3 Astra, which had been asked for an expansion of the gradient in the boundary layer. Agents based on Claude Sonnet~5.6 and Claude Opus~5.6 wrote the formal proofs, and some steps of the proof given here come from them. The text was written by Claude Opus 5.6, which also organized the work, and other AI agents examined it.
+
+\section{The expansion}\label{s.def}
+
+We now give the recursion and state the main theorem for a general class of choices. Gradients of functions with values in~$\R^m$ are in $\R^{m\times d}$, and $\dv$ acts on the $d$~components of a flux.
+
+\subsection{Notation}\label{ss.not}
+
+The torus is $\T^d=\R^d/\Z^d$, and a bar denotes the mean over $y\in\T^d$. For $E\in\R^{m\times d}$ let $\chi E$ be the periodic corrector, that is, the solution with mean zero of $-\dv_yA(E+\nabla_y\chi E)=0$ in~$\T^d$, and let $\ha E=\overline{A(E+\nabla_y\chi E)}$ be the homogenized tensor. It satisfies~\eqref{e.ell} with the same constant~$c$, and $|\ha|$ is bounded by a constant which depends only on $c$ and on a bound for~$|A|$.
+
+Let $n$ be the outer normal of~$\Sigma$. We fix $r_0\in(0,1]$ so small that $(p,s)\mapsto p-sn(p)$ is a diffeomorphism of $\Sigma\times(-2r_0,2r_0)$ onto a neighborhood of~$\Sigma$. In this neighborhood $\delta$ is the signed distance to~$\Sigma$, positive in~$\Omega$, and $\pi$ is the projection, so that $x=\pi(x)-\delta(x)n(\pi(x))$. Let $d\pi(x)$ be the derivative of~$\pi$ and $d\pi(x)^\tr$ its transpose. The image of $d\pi(x)$ is tangent to~$\Sigma$ at~$\pi(x)$, and differentiation of the identity for~$x$ gives
+\begin{equation}\label{e.dpi}
+\nabla\delta=-n\circ\pi\,,\qquad d\pi^\tr(n\circ\pi)=0\,.
+\end{equation}
+Let $U=\{|\delta|<r_0\}$. We fix smooth functions $\eta,\zeta,\kappa$ of one real variable with values in $[0,1]$ such that
+\begin{equation*}
+\begin{aligned}
+\eta(t)&=1\ (t\le1)\,,&\zeta(s)&=1\ (|s|\le\tfrac14r_0)\,,&\kappa(s)&=1\ (|s|\le\tfrac58r_0)\,,\\
+\eta(t)&=0\ (t\ge2)\,,&\zeta(s)&=0\ (|s|\ge\tfrac12r_0)\,,&\kappa(s)&=0\ (|s|\ge\tfrac78r_0)\,.
+\end{aligned}
+\end{equation*}
+The number $r_0$ and these functions are chosen once and for all for the given domain. A product which contains $\zeta(\delta)$ or $\kappa(s)$ is defined to be zero where this factor vanishes, even if the other factors are not defined there. Matrices such as $P_n$ and $d\pi^\tr$ act on the index of the derivative.
+
+\subsection{Pieces of the boundary}\label{ss.pieces}
+
+The next definition contains the conditions for the pieces of the boundary and for the vectors which replace the normal on them. The number $T_\alpha$ measures the depth of the layers in units of~$\e$, and
+\begin{equation*}
+\lambda_\alpha=q^3T_\alpha\,,\qquad\rho_\alpha=\frac q{T_\alpha}=\frac\e{\lambda_\alpha}
+\end{equation*}
+are the length on which the layer varies along the boundary and the relative size of the error, in suitable norms, which is made if the normal is frozen. For $\nu\in\R^d$ with $|\nu|=1$ let $P_\nu=I-\nu\otimes\nu$. For a function $F$ on~$\Sigma$ we denote by $\partial_p^iF$ the array of the $i$-th derivatives of $F\circ\pi$ in~$U$.
+
+\begin{definition}\label{d.adm}
+Let $J\ge0$ and $\sigma\ge0$ be integers, and let $H\ge1$ and $H_0,H_1,\ldots$ be constants. An \emph{admissible family} up to order~$J$, for a given $\e\in(0,1]$, consists of finite disjoint index sets $I_0,\ldots,I_J$ and, for each $\alpha\in I_l$, of a smooth function $\phi_\alpha:\Sigma\to\R$, a unit vector~$\nu_\alpha$ and a number $T_\alpha$ such that the following holds with $S_\alpha=\supp\phi_\alpha$. (This is a closed subset of~$\Sigma$ which may be empty, and the distance to the empty set is infinite.)
+\begin{enumerate}[label=(\roman*)]
+\item For every $l$ we have $\sum_{\alpha\in I_l}\phi_\alpha=1$ on~$\Sigma$, and no point of~$\Sigma$ belongs to more than $H$ of the sets $S_\alpha$, $\alpha\in I_l$.
+\item For every $\alpha$
+\begin{equation}\label{e.ad1}
+1\le T_\alpha\le q^{-1}\,,\qquad|n-\nu_\alpha|\le H\rho_\alpha\ \text{ on }S_\alpha\,,\qquad\lambda_\alpha^i|\partial_p^i\phi_\alpha|\le H_i\quad(i\ge0)\,.
+\end{equation}
+\item For every $\alpha$ and every $k\in\Z^d$ with $P_{\nu_\alpha}k\ne0$
+\begin{equation}\label{e.ad2}
+|P_{\nu_\alpha}k|\ge\frac1{HT_\alpha|k|^\sigma}\,.
+\end{equation}
+\item If $\alpha\in I_l$ and $\beta\in I_{l'}$ with $l<l'$, and $\dist(S_\alpha,S_\beta)\le q^2$, then
+\begin{equation}\label{e.ad3}
+T_\beta\le HT_\alpha\,.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+If $\alpha\in I_l$, then we write $l(\alpha)=l$ and call $\alpha$ a \emph{piece} of order~$l$. At every order $l$ a new partition of unity is used, for the boundary values which arise at this order. Condition (iv) relates the partitions of different orders, and there is no such condition within one order. The number of pieces does not enter, and nothing is assumed about the arithmetic of the vectors~$n(p)$. The conditions can always be satisfied, and we will prove this in Section~\ref{s.choice}.
+
+\begin{proposition}\label{p.exist}
+For every $J\ge0$ there are constants $H$ and $H_i$, which depend only on $J$, $d$, $\Omega$ and~$i$, such that for all sufficiently small $\e>0$ there is an admissible family up to order~$J$ with $\sigma=1$, in which all $\nu_\alpha$ are multiples of vectors in~$\Z^d$ and $\phi_\alpha\ge0$. Moreover, if $J<L$, then every admissible family up to order~$J$ is the restriction of an admissible family up to order~$L$ with the same $\e$ and~$\sigma$. For the extended family the constant~$H$ is replaced by a larger one, which depends only on $H$, $L$, $d$ and~$\Omega$, and $H_i$ is replaced by $\max\{H_i,C_i\}$, where $C_i$ depends only on $i$, $d$ and~$\Omega$.
+\end{proposition}
+
+\subsection{The recursion}\label{ss.rec}
+
+The layers are functions of $p\in\Sigma$, $y\in\T^d$ and $t\ge0$. Later we put $y=\frac x\e$ and $t=\frac\delta\e$. For a piece $\alpha$ consider the operators
+\begin{equation}\label{e.DR}
+D=\nabla_y-\nu_\alpha\partial_t\,,\qquad R=-(n(p)-\nu_\alpha)\partial_t+\e\kappa(\e t)\,d\pi\bigl(p-\e t\,n(p)\bigr)^\tr\,\ns\,,
+\end{equation}
+where $\ns$ is the tangential gradient with respect to~$p$. If $F(p,y,t)$ is smooth, then by~\eqref{e.dpi}
+\begin{equation}\label{e.chain}
+\e\nabla\bigl[F(\pi(x),\tfrac x\e,\tfrac{\delta}\e)\bigr]=\bigl[(D+R)F\bigr](\pi(x),\tfrac x\e,\tfrac\delta\e)\qquad\text{for }0\le\delta(x)\le\tfrac58r_0\,.
+\end{equation}
+So $D$ is the gradient in the half-space with the normal~$\nu_\alpha$, and $R$ contains the change of the normal and the derivatives along the boundary. Note that $D$ commutes with~$\partial_t$, and that $A(y)$ does not depend on~$t$. For fluxes let $D\cdot Q=\sum_iD_iQ_i$ and $R\cdot Q=\sum_iR_iQ_i$.
+
+Let an admissible family up to order~$J$ be given, and put $K_0=0$ and $F_{-1}=0$. For $j=0,1,\ldots,J$ carry out the following three steps.
+
+\medskip\noindent\emph{Step 1: Layers.} For every $\alpha$ with $l(\alpha)\le j$ let $W_j=W_{j\alpha}$ be the solution of
+\begin{equation}\label{e.layer}
+\begin{aligned}
+&D\cdot Q_j=-R\cdot Q_{j-1}\,,\qquad Q_j=A(y)(DW_j+RZ_{j-1})\,,\\
+&W_j|_{t=0}=\ind_{\{j=l(\alpha)\}}\,\phi_\alpha\bigl(\ind_{\{j=0\}}g-K_j|_\Sigma\bigr)
+\end{aligned}
+\end{equation}
+with $DW_j(p,\cdot)\in L^2(\T^d\times(0,\infty))$ for all~$p$, where $Z_{j-1}=0$ and $Q_{j-1}=0$ if $j=l(\alpha)$. Here and below we omit the index~$\alpha$ of the functions $W_j,Q_j,b_j,Z_j$ where no confusion is possible. Then let
+\begin{equation}\label{e.tail}
+b_j(p,y)=\lim_{t\to\infty}W_j(p,y-t\nu_\alpha,t)\,,\qquad Z_j(p,y,t)=W_j(p,y,t)-b_j(p,y+t\nu_\alpha)\,.
+\end{equation}
+
+\noindent\emph{Step 2: Cells.} For every $x\in\overline\Omega$ let $c_j(x,\cdot)$ be the periodic function with mean zero which solves
+\begin{equation}\label{e.cell}
+\dv_yP_j=-\e\bigl(\dv_xF_{j-1}+\ind_{\{j=1\}}f\bigr)\,,\qquad P_j=A(y)(\nabla_xK_j+\nabla_yc_j)\,.
+\end{equation}
+
+\noindent\emph{Step 3: The homogenized problem.} Let $v_j$ be the solution of
+\begin{equation}\label{e.bulk}
+-\dv\bigl(\ha\nabla v_j+\overline{P_j}\bigr)=\ind_{\{j=0\}}\bar f\quad\text{in }\Omega\,,\qquad v_j(p)=\sum_{l(\alpha)\le j}b_{j\alpha}(p,\tfrac p\e)\quad\text{for }p\in\Sigma\,,
+\end{equation}
+and put
+\begin{equation}\label{e.update}
+K_{j+1}=\e(c_j+\chi\nabla v_j)\,,\qquad F_j=P_j+A(y)\bigl(\nabla v_j+\nabla_y(\chi\nabla v_j)\bigr)\,.
+\end{equation}
+
+\medskip
+Finally, let
+\begin{equation}\label{e.w}
+\begin{aligned}
+V_j(x)&=v_j(x)+\bigl[\eta(\tfrac\delta\e)K_j+(1-\eta(\tfrac\delta\e))K_{j+1}\bigr](x,\tfrac x\e)\\
+&\qquad+\zeta(\delta)\sum_{l(\alpha)\le j}Z_{j\alpha}\bigl(\pi(x),\tfrac x\e,\tfrac\delta\e\bigr)\,,\qquad w_J=\sum_{j=0}^JV_j\,.
+\end{aligned}
+\end{equation}
+
+\paragraph{Order zero.} For $j=0$ the functions $c_0$ and $P_0$ in Step~2 are zero, so that $K_1=\e\chi\nabla v_0$. The layers $W_{0\alpha}$ solve the homogeneous equation in the half-space with the boundary values $\phi_\alpha g$, and
+\begin{equation*}
+w_0=v_0+(1-\eta(\tfrac\delta\e))\,\e\chi(\tfrac x\e)\nabla v_0+\zeta(\delta)\sum_{\alpha\in I_0}Z_{0\alpha}\bigl(\pi(x),\tfrac x\e,\tfrac\delta\e\bigr)\,,
+\end{equation*}
+where $v_0$ solves the homogenized problem with the right-hand side $\bar f$ and with the boundary values $\sum_\alpha b_{0\alpha}(p,\frac p\e)$. The functions $Z_{0\alpha}$ tend to zero for $t\to\infty$, and near the boundary they give the part of the gradient of size~$\e^{-1}$. At a fixed distance from the boundary, $w_0$ is equal to the classical approximation $v_0+\e\chi\nabla v_0$ up to an error which is smaller than any power of~$\e$, but the function~$v_0$ depends on~$\e$.
+
+\paragraph{Higher orders.} The right-hand side in~\eqref{e.layer} compensates the error of the previous layer: the sum of the fluxes $Q_j$ has a divergence with respect to $D+R$ which telescopes. In the same way~\eqref{e.cell} compensates the slow derivatives of the previous flux in the interior. The solvability condition for~\eqref{e.cell} is that the mean of the right-hand side is zero, and for $j\ge1$ this follows from~\eqref{e.bulk} for the previous index. In general the functions $K_j$, $j\ge1$, do not vanish on the boundary, and their boundary values are compensated by the layers which start at order~$j$.
+
+\subsection{The main theorem}
+
+For an integer $a\ge0$ and a smooth function $h$ on $\overline\Omega$ put
+\begin{equation*}
+[h]_a=|h|+(\e+\delta)\sum_{i=1}^a\e^{i-1}|\nabla^ih|\,.
+\end{equation*}
+This is a function on~$\overline\Omega$. A bound $[h]_a\le M$ implies that $|h|\le M$ and that $|\nabla^ih|\le M\e^{1-i}/(\e+\delta)$ for $1\le i\le a$.
+
+\begin{theorem}\label{t.main}
+Let $J,a,\sigma\ge0$ be integers, and let $H,H_0,H_1,\ldots$ be constants. There are $\e_0>0$, $C$ and an integer~$N$ such that the following holds for all $0<\e\le\e_0$, for every admissible family up to order~$J$ with these constants, and for all smooth functions $f,g$ with $\|f\|_{C^N(\overline\Omega\times\T^d)}+\|g\|_{C^N(\Sigma\times\T^d)}\le1$. The functions in the recursion exist, they are smooth and unique, $w_J=u$ on~$\Sigma$, and on~$\overline\Omega$
+\begin{gather}
+[V_j]_a\le Cq^j\qquad(0\le j\le J)\,,\label{e.mainV}\\
+[u-w_J]_a\le Cq^{J+1}\,,\qquad|u-w_J|\le Cq^{J+1}\min\bigl\{1,\tfrac\delta\e\bigr\}\,.\label{e.mainu}
+\end{gather}
+The number~$N$ depends only on $J$, $a$, $d$, $m$, $c$, $\Omega$, $\sigma$ and on an upper bound for~$|A|$. The numbers $\e_0$ and~$C$ depend in addition only on $H$, on the numbers $H_i$ with $i\le N$, and on bounds for the derivatives of $A$ up to the order~$N$.
+\end{theorem}
+
+With Proposition~\ref{p.exist} this gives Theorem~\ref{t.intro}, since $q^{J+1}=\e^{(J+1)/4}$ and since all functions in the recursion depend linearly on $(f,g)$ if the family is fixed. The bounds are uniform in the choice of the admissible family. Therefore the family may be chosen for each~$\e$ separately, and two different choices give approximations which differ by at most twice the bound for the error.
+
+\section{The choice of the pieces}\label{s.choice}
+
+In this section we prove Proposition~\ref{p.exist}. The point is to find, near a given direction, a rational direction~$\nu$ such that the projections $P_\nu k$ of the lattice vectors $k\in\Z^d$ are not too small unless they are zero.
+
+\begin{lemma}\label{l.round}
+There are constants $C$ and $q_0>0$, which depend only on~$d$, such that for every unit vector $n_0$ and every $0<q\le q_0$ there are $1\le T\le q^{-1}$ and $k\in\Z^d$ with $0<|k|\le2q^{-2}$ such that $\nu=k/|k|$ satisfies
+\begin{equation*}
+|n_0-\nu|\le\frac{Cq}T\,,\qquad|P_\nu k'|\ge\frac1{2T|k'|}\qquad\text{for all }k'\in\Z^d\text{ with }P_\nu k'\ne0\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let $k,k'\in\Z^d$, $k\ne0$, and suppose that $P_{k/|k|}k'\ne0$. Then $|k|^2|P_{k/|k|}k'|^2=|k|^2|k'|^2-(k\cdot k')^2$ is a positive integer, and hence
+\begin{equation}\label{e.minor}
+|k|\,|P_{k/|k|}k'|\ge1\,.
+\end{equation}
+Round the coordinates of $q^{-2}n_0$ to integers. The result $k_0$ satisfies $\frac12q^{-2}\le|k_0|\le2q^{-2}$ for small~$q$, and $\mu=k_0/|k_0|$ satisfies $|\mu-n_0|\le Cq^2$.
+
+Suppose first that there is a vector $k\in\Z^d$ with $0<|k|\le q^{-1}$ and $|P_\mu k|<q$. We may assume that $k\cdot\mu\ge0$, and we take $\nu=k/|k|$ and $T=|k|$. Then $|\mu-\nu|\le\sqrt2|P_\mu\nu|\le\sqrt2q/T$, and since $q^2\le q/T$ we get $|n_0-\nu|\le Cq/T$. By~\eqref{e.minor}, $|P_\nu k'|\ge1/T$ whenever it is not zero.
+
+If there is no such vector, then we take $\nu=\mu$ and $T=q^{-1}$. For $0<|k'|\le q^{-1}$ we have $|P_\mu k'|\ge q=1/T$, and for $|k'|>q^{-1}$ with $P_\mu k'\ne0$ we have $|P_\mu k'|\ge1/|k_0|\ge\frac12q^2\ge1/(2T|k'|)$ by~\eqref{e.minor}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.exist}]
+Take a maximal subset of~$\Sigma$ in which any two points have distance at least~$q^2$. The balls with radius $q^2$ around these points cover~$\Sigma$, and the balls with radius $\frac12q^2$ are disjoint, so that no point belongs to more than $C$ of the balls with radius~$2q^2$. Take smooth nonnegative functions which are equal to one on the balls with radius~$q^2$, vanish outside of the balls with radius~$2q^2$, and whose derivatives of order~$i$ are bounded by~$C_iq^{-2i}$. We divide them by their sum. On~$\Sigma$ this gives a partition of unity with overlap at most~$C$ whose derivatives $\partial_p^i$ are bounded by $C_iq^{-2i}$. This implies the last condition in~\eqref{e.ad1} for every possible~$T_\alpha$, because $\lambda_\alpha\le q^2$. We use a partition of this kind for every order~$l$.
+
+For $l=0$ we apply Lemma~\ref{l.round} to the normal at a point of~$S_\alpha$ and get $\nu_\alpha$ and~$T_\alpha$. The normal changes by at most $Cq^2\le Cq/T_\alpha$ on~$S_\alpha$. This proves \eqref{e.ad1} and~\eqref{e.ad2} with $\sigma=1$.
+
+Now let $l>0$, and assume that the families for the smaller orders are given, by this construction or by assumption. For $\beta\in I_l$ consider all $\alpha$ with $l(\alpha)<l$ and $\dist(S_\alpha,S_\beta)\le q^2$. There are such $\alpha$, since the functions of each order sum up to one. Choose one for which $T_\alpha$ is smallest and set $T_\beta=T_\alpha$ and $\nu_\beta=\nu_\alpha$. Then~\eqref{e.ad3} holds for~$\beta$ with the constant~$1$, and \eqref{e.ad2} is inherited. Every point of $S_\beta$ has distance at most $5q^2$ from a point of~$S_\alpha$, and so $|n-\nu_\beta|\le H\rho_\alpha+Cq^2\le(H+C)\rho_\beta$ on~$S_\beta$. The constant~$H$ increases by a fixed amount at every order, and the last condition in~\eqref{e.ad1} holds for the new pieces with the constants $C_i$ of the partition. This proves both assertions.
+\end{proof}
+
+\section{Preliminaries}\label{s.prelim}
+
+\subsection{Conventions}
+
+As orders of derivatives and of weights, $r,M,i,k$ are nonnegative integers, and bounds for derivatives up to some order include the function itself. Unless something else is said, coefficients, data and solutions are smooth up to the boundary. The letter~$C$ denotes a constant which may change from line to line and depends only on the quantities listed at the end of Theorem~\ref{t.main} and on the orders of the derivatives and weights in the estimate at hand. In particular it does not depend on $\e$, on the admissible family, or on $f$ and~$g$. The estimates lose derivatives. We therefore use statements of the following form: for all $r,M$ there are $k$ and~$C$ such that a bound for derivatives up to order~$k$ implies one for derivatives up to order~$r$. The order $k$ depends only on $r$, $M$, $d$, $m$, $c$, $\Omega$, $\sigma$, an upper bound for~$|A|$ and the indices of the recursion, but not on the bounds for the derivatives of~$A$ or on the constants $H$ and~$H_i$. Since the number of steps is finite, we need finitely many derivatives in the end, and we do not count them. We always assume that $f$ and $g$ are bounded by one in a norm $C^N$ with $N$ sufficiently large, and that $\e$ is sufficiently small.
+
+A function on $\Sigma$ is extended to~$U$ by composition with~$\pi$, and $\partial_p$ denotes derivatives in~$U$ of the extension. For a piece~$\alpha$ and a function $F(p,y,t)$ let
+\begin{equation*}
+|F(t)|_r=\max_{i_1+i_2+i_3\le r}\ \sup_{p,y}\bigl|(\lambda_\alpha\partial_p)^{i_1}\partial_y^{i_2}\partial_t^{i_3}F(p,y,t)\bigr|\,,\qquad\omega_M(t)=\Bigl(1+\frac t{T_\alpha}\Bigr)^{-M}\,,
+\end{equation*}
+where $p$ ranges over~$U$ and $y$ over~$\T^d$, and similarly without the missing variables if $F$ does not depend on $t$ or~$y$. We say that $F$ is supported in~$S_\alpha$ if it vanishes for $p\in\Sigma\setminus S_\alpha$. We omit the index~$\alpha$ when a single piece is considered. For a unit vector $\nu$ the modes $k\in\Z^d$ with $P_\nu k=0$ are called \emph{free}, $\Pi_\nu$ is the projection which keeps exactly the free modes in the Fourier series of a function on~$\T^d$, and a function $b$ with $\Pi_\nu b=b$ is called free. This means that $b(y+v)=b(y)$ for all $v\perp\nu$. For such functions, and $D=\nabla_y-\nu\partial_t$,
+\begin{equation}\label{e.free}
+D\bigl[b(y+t\nu)\bigr]=(P_\nu\nabla_yb)(y+t\nu)=0\,.
+\end{equation}
+
+\subsection{Slow variation along the boundary}
+
+The following lemma contains the consequences of~\eqref{e.ad1}. Applying $R$ gives a factor $\rho=q/T$, and the values of a free function on the curved boundary vary on the length~$\lambda$.
+
+\begin{lemma}\label{l.chain}
+Let $\alpha$ be a piece of an admissible family, and let $F(p,y,t)$ and $b(p,y)$ be smooth and supported in~$S_\alpha$.
+\begin{enumerate}[label=(\roman*)]
+\item For every $r$ we have $|RF(t)|_r\le C\rho|F(t)|_{r+1}$ and
+\begin{equation}\label{e.comm}
+|DRF(t)|_r\le C\rho\bigl(|DF(t)|_{r+1}+\e|F(t)|_{r+1}\bigr)\,.
+\end{equation}
+\item If $b(p,y)$ is free, then the function $b^\e(p)=b(p,\frac p\e)$ on~$\Sigma$ satisfies $|b^\e|_r\le C|b|_r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $p\in\Sigma$ we have $d\pi(p)=P_n$, and therefore $\partial_pF=\ns F$. So the extension of~$RF$ has at $p\in U$ the value
+\begin{equation*}
+-(n-\nu)\partial_tF+\rho\,G(p,\e t)\,\lambda\partial_pF\,,\qquad G(p,s)=\kappa(s)\,d\pi\bigl(\pi(p)-s\,n(\pi(p))\bigr)^\tr\,,
+\end{equation*}
+where $n$, $\partial_tF$ and~$\partial_pF$ are evaluated at~$\pi(p)$. The function $G$ is smooth, and it vanishes for $|s|\ge\frac78r_0$. So it is bounded together with all derivatives. The composition with~$\pi$ costs only a constant factor, since $\lambda\le1$. On $\pi^{-1}(S_\alpha)$ we have $|n-\nu|\le H\rho$, and for $i\ge1$ we have $\lambda^i|\partial_p^in|\le C\lambda\le C\rho$, since $\lambda\le q^2\le\rho$. Outside of this set all terms vanish. The first estimate follows. The operators $D$ and $\lambda\partial_p$, $\partial_t$ commute, and $D$ applied to $G(p,\e t)$ gives a factor~$\e$. This is~\eqref{e.comm}.
+
+For (ii) we use that $b(p,y)=b(p,(y\cdot\nu)\nu)$. The extension of $b^\e$ is $b(\pi(p),\nu\,\nu\cdot\pi(p)/\e)$. Since $d\pi^\tr n=0$,
+\begin{equation*}
+\frac\lambda\e\bigl|\partial_p(\nu\cdot\pi(p))\bigr|=\frac\lambda\e\bigl|d\pi^\tr(\nu-n)\bigr|\le\frac{C\lambda\rho}\e=C\,,\qquad\frac{\lambda^i}\e\bigl|\partial_p^i(\nu\cdot\pi(p))\bigr|\le\frac{C\lambda^2}\e\le C\quad(i\ge2)
+\end{equation*}
+on $\pi^{-1}(S_\alpha)$. Outside of this set $b\circ\pi$ vanishes, and the chain rule gives the claim.
+\end{proof}
+
+\subsection{Known estimates}\label{ss.known}
+
+We use four known facts and a rule for functions which depend on parameters. In (I) and (II) there is no small parameter, and (III) and (IV) are due to Avellaneda and Lin~\cite{AL} and to~\cite{GVM1,GVM2}, respectively.
+
+\paragraph{(I) Fixed scale.} Let $A_0$ be a smooth coefficient field which satisfies~\eqref{e.ell}. For smooth $F$ and $h$ there is a unique smooth solution of $-\dv A_0\nabla u=F$ in $\Omega$ with $u=h$ on~$\Sigma$. If $h=0$, then $c\|\nabla u\|_{L^2}^2\le|\int_\Omega F\cdot u|$. Let $0<s\le1$, $x_0\in\overline\Omega$ and $\Omega_s=\Omega\cap B_s(x_0)$. For every $r$ there is an integer~$k$, depending only on $r$, $d$, $m$ and~$\Omega$, such that
+\begin{equation}\label{e.local}
+\sum_{i\le r}s^i\|\nabla^iu\|_{L^\infty(\Omega_{s/2})}\le C\Bigl(s^{-d/2}\|u\|_{L^2(\Omega_s)}+s^2\sum_{i\le k}s^i\|\nabla^iF\|_{L^\infty(\Omega_s)}+\sum_{i\le k}s^i\|\nabla^ih\|_{L^\infty(\Omega_s)}\Bigr)\,,
+\end{equation}
+where $h$ is a smooth function in $\Omega_s$ with $u=h$ on $\Sigma\cap B_s(x_0)$. For this estimate it suffices that $u$ solves the equation in~$\Omega_s$. The constant depends on bounds for $s^i|\nabla^iA_0|$, $i\le k$. If $\Sigma$ does not meet $B_s(x_0)$, then there is no term with~$h$, and in this form the estimate holds, with $k$ depending only on $r$ and~$d$, for every ball in~$\R^d$ with radius $s\le1$ in which the equation is satisfied. 
+These are the classical estimates for elliptic systems, see~\cite{ADN}. They follow from the estimates in the whole space and in a half-space. Indeed, near a point of~$\Sigma$ with normal~$\nu$ the domain is given by $x\cdot\nu<a(x)$, where the smooth function~$a$ is constant in the direction~$\nu$. The map $\Phi(x)=x-a(x)\nu$ preserves the volume and maps the domain near this point to a half-space. The function $u\circ\Phi^{-1}$ solves an equation of the same form with the coefficients $(d\Phi\,A_0\,d\Phi^\tr)\circ\Phi^{-1}$, where $d\Phi$ is the derivative of~$\Phi$, and with the right-hand side $F\circ\Phi^{-1}$. A dilation by~$1/s$ only improves the bounds for the derivatives of~$a$. The solution itself is given by the Lax--Milgram theorem, and it is smooth by the same argument.
+
+We also use the existence of solutions and the energy estimate in balls of any radius instead of~$\Omega$. There we allow right-hand sides $F+\dv G$, and then $\|G\|_{L^2}\|\nabla u\|_{L^2}$ is added to the right-hand side of the energy estimate. Finally we need Poincar\'e's inequality for functions which vanish on~$\Sigma$. For $p\in\Sigma$ and all $s>0$
+\begin{equation}\label{e.poin}
+\|u\|_{L^2(\Omega\cap B_s(p))}\le Cs\|\nabla u\|_{L^2(\Omega\cap B_s(p))}\qquad\text{if }u=0\text{ on }\Sigma\cap B_s(p)\,.
+\end{equation}
+Indeed, $B_s(p)$ contains a ball of radius~$\gamma s$ which does not meet~$\Omega$, where $\gamma>0$ depends only on~$\Omega$, and one can integrate $\nabla u$ along the segments from the points of $\Omega\cap B_s(p)$ to the points of this ball, up to the first point on~$\Sigma$. For large~$s$ this is the inequality in~$\Omega$.
+
+\paragraph{(II) Cells.} For smooth periodic $F$ and $h$ with $\bar h=0$ there is a unique periodic solution $w$ with mean zero of $-\dv_yA\nabla_yw=\dv_yF+h$, and $\|w\|_{C^r}\le C(\|F\|_{C^k}+\|h\|_{C^k})$ for some $k$ depending on $r$ and~$d$.
+
+\paragraph{(III) Lipschitz estimate.} If $-\dv A(\cdot+z)\nabla h=0$ in a ball $B_s$ of any radius $s>0$, where $z\in\R^d$, then
+\begin{equation}\label{e.lip}
+\sup_{B_{s/2}}|\nabla h|\le Cs^{-1-d/2}\|h\|_{L^2(B_s)}\,,
+\end{equation}
+with a constant which does not depend on $s$ and~$z$. The same is true up to a flat boundary: if $h$ solves the equation in the part of~$B_s$ in a half-space and vanishes on the part of the boundary of the half-space in~$B_s$, then \eqref{e.lip} holds with $B_{s/2}$ and $B_s$ replaced by their intersections with the half-space, and the constant does not depend on the position and the direction of the half-space either.
+
+\paragraph{(IV) Half-spaces.} Let $\nu$ be a unit vector and $D=\nabla_y-\nu\partial_t$. Let $h$ be smooth on~$\T^d$, and let $G$ be smooth on $\T^d\times[0,\infty)$ such that all derivatives are square integrable. Then there is a unique smooth function $W$ with
+\begin{equation}\label{e.half}
+D\cdot(A(y)DW+G)=0\,,\qquad W|_{t=0}=h\,,\qquad DW\in L^2(\T^d\times(0,\infty))\,,
+\end{equation}
+and for every~$r$ we have $\|DW\|_{H^r}\le C(\|h\|_{C^{r+1}}+\|G\|_{H^r})$. If $G=0$, then
+\begin{equation}\label{e.halfsup}
+\sup|W|\le C\sup|h|\,,\qquad(1+t)|DW|\le C\|h\|_{C^{d+4}}\,.
+\end{equation}
+The constants do not depend on~$\nu$. The existence of~$W$ and the estimate of~$DW$ follow from the Lax--Milgram theorem in the variables $\theta=y+t\nu$ and~$t$, see~\cite{GVM2,AKMP}. In these variables $D$ is the operator $\D=P_\nu\nabla_\theta-\nu\partial_t$. One subtracts $h(\theta)\eta(t)$ from the solution and uses the completion, with respect to the norm $\|\D W\|_{L^2}$, of the smooth functions with bounded support which vanish for $t=0$. Derivatives in~$\theta$ are estimated by differentiating the equation. For the derivatives in~$t$ let $E=\D W$ and $F=A\,\D W+G$, as functions of $\theta$ and~$t$. Then
+\begin{equation*}
+P_\nu\partial_tE=-P_\nu\nabla_\theta(\nu\cdot E)\,,\qquad\partial_t(\nu\cdot F)=P_\nu\nabla_\theta\cdot F\,.
+\end{equation*}
+Let $A_{ij}$, $1\le i,j\le d$, be the $m\times m$ blocks of~$A$. By~\eqref{e.ell} the matrix $\sum_{i,j}\nu_iA_{ij}\nu_j$ is invertible, and the norm of its inverse is at most~$c^{-1}$. So these identities express $\partial_tE$ by~$E$ and its derivatives in~$\theta$ and by $G$ and its first derivatives.
+
+The solution is unique among all smooth functions with $DW\in L^2$. Indeed, let $w(\theta,t)$ be the difference of two solutions. We test its equation with $\eta(\frac t{R_0})^2w$. Since $w=0$ for $t=0$, we have $|w(\theta,t)|^2\le t\int_0^\infty|\partial_tw(\theta,s)|^2\,ds$, and therefore the norm of $\frac1{R_0}\eta'(\frac t{R_0})w$ in~$L^2$ is at most $C\|\partial_tw\|_{L^2}$. This function vanishes for $t\le R_0$. So the error in the energy identity is at most a constant times the product of $\|\partial_tw\|_{L^2}$ and the norm of $\D w$ in $L^2(\{t\ge R_0\})$, and it tends to zero as $R_0\to\infty$. Hence $\D w=0$. In particular $\partial_tw=-\nu\cdot\D w=0$, and since $w=0$ for $t=0$, we get $w=0$.
+
+We now prove~\eqref{e.halfsup}. Fix $y$ and $t>0$ and consider
+\begin{equation}\label{e.phys}
+u(z)=W(y+z,t-\nu\cdot z)\,,
+\end{equation}
+whose gradient in $z$ is $DW$ at the corresponding point. This function solves the equation with the coefficients $A(y+z)$ in the half-space $\mathcal H=\{\nu\cdot z<t\}$, and $u(0)=W(y,t)$. Let $h_0$ be smooth with support in $B_{t/4}$ and $\|h_0\|_{L^1}\le1$, and let $\varphi$ be the solution of $-\dv A^*(y+\cdot)\nabla\varphi=h_0$ in~$\mathcal H$ with $\varphi=0$ on~$\partial\mathcal H$ and $\nabla\varphi\in L^2(\mathcal H)$, where $A^*$ is the adjoint. It exists by the Lax--Milgram theorem, because \eqref{e.poin} also holds for $\mathcal H$ instead of~$\Omega$. Then
+\begin{equation*}
+|\varphi(z)|\le Ct|z|^{1-d}\,,\qquad|\nabla\varphi(z)|\le Ct|z|^{-d}\qquad\text{for }|z|\ge\tfrac t2\,,
+\end{equation*}
+uniformly in the position and direction of the half-space, see~\cite{AL,GVM1}. The proof is that of Lemma~\ref{l.adj} below, which does not use~(IV), with $\mathcal H$, $0$, $t$ and~$A(y+\cdot)$ instead of $\Omega$, $x$, $\delta_0$ and~$A_0$. The local bounds in its second step follow for all radii from the Lipschitz estimate up to a flat boundary in~(III). The factor~$\delta_0^{d/2}$ in its third step is absent, since $h_0$ is bounded in~$L^1$ and not in~$L^2$. We test the equations for $u$ and~$\varphi$ with $\varphi$ and~$u$, multiplied by a cutoff function which is one in~$B_{R_0}$ and zero outside of~$B_{2R_0}$, and get
+\begin{equation*}
+\Bigl|\int_{\mathcal H}h_0\cdot u\Bigr|\le C\sup|h|\int_{\partial\mathcal H}\frac t{|z|^d}+\frac{Ct}{R_0^d}\int_{\mathcal H\cap B_{2R_0}}\Bigl(|\nabla u|+\frac{|u|}{R_0}\Bigr)\,.
+\end{equation*}
+The first integral does not depend on~$t$. By the estimate of~$DW$ and Sobolev's inequality $\sup_y|DW(y,t)|$ is a square integrable function of~$t$, so that $W$ grows at most like~$\sqrt t$, and the last term tends to zero as $R_0\to\infty$. Since $h_0$ is arbitrary, we obtain the first estimate in~\eqref{e.halfsup}. The second estimate follows for $t\ge1$ from the first one and~\eqref{e.lip} in a ball with radius~$t$, and for $t\le1$ from the estimate of~$DW$ and Sobolev's inequality.
+
+\paragraph{The rule for parameters.} In (II) and (IV) let the data depend smoothly on a parameter in an open subset of~$\R^d$, while $A$ and~$\nu$ are fixed. In (IV) assume that $G$ and all its derivatives, including those with respect to the parameter, decay faster than any power of~$t$, locally uniformly in the parameter. Then the solution is a smooth function of all variables, and its derivatives with respect to the parameter are the solutions for the differentiated data. Indeed, the solution depends linearly on the data, and it is bounded in $C^r$ on every set $\{t\le t_0\}$ by finitely many norms of the data. If one applies this bound to the remainder in Taylor's formula for the data, then one obtains the differentiability, and one can repeat the argument. The operators do not depend on the parameter, since $\nu$ is fixed on every piece. This is the reason why the normal is frozen: a derivative with respect to $\nu$ never occurs.
+
+\section{A bound for the homogenized problem}\label{s.sup}
+
+The functions $v_j$ solve a problem with constant coefficients and with a source which is large near the boundary. For the source $\tau(\tau+\delta)^{-3}$ with small~$\tau$, the solution is bounded uniformly in~$\tau$, although the integral of the source is of order~$\tau^{-1}$. The reason is that the Green's function vanishes on the boundary. We prove this for systems, where there is no maximum principle, by estimating the solution of the adjoint problem with a source near a given point.
+
+We first note that for all $x\in\R^d$ and all $r,s>0$
+\begin{equation}\label{e.strip}
+\bigl|\{y\in\Omega\cap B_r(x)\,:\,\delta(y)<s\}\bigr|\le Csr^{d-1}\,.
+\end{equation}
+Let $\gamma>0$ be a small constant which depends only on~$\Omega$. If $s\ge\gamma r$, then~\eqref{e.strip} holds because the volume of $B_r(x)$ is at most~$Cr^d$. Suppose that $s<\gamma r$, that $r$ is small, and that the set is not empty. Then it lies in a small ball around a point $p\in\Sigma$ in which the derivative of~$\delta$ in the direction $n(p)$ is at most~$-\frac12$. Every line with this direction meets the set in a set of length at most~$2s$, and we integrate over the lines. If $r$ is not small, then we cover $\Omega$ by finitely many small balls.
+
+\begin{lemma}\label{l.adj}
+Let $A_0$ be a constant tensor which satisfies~\eqref{e.ell}, and let $A_0^*$ be its adjoint. Let $x\in\Omega$, $\delta_0=\delta(x)$, and let $h_0$ be smooth with support in $B_{\delta_0/4}(x)$ and $\|h_0\|_{L^2}\le1$. Let $\varphi$ be the solution of $-\dv A_0^*\nabla\varphi=h_0$ in~$\Omega$ with $\varphi=0$ on~$\Sigma$. Then $\|\nabla\varphi\|_{L^2(\Omega)}\le C\delta_0$, and for $y\in\overline\Omega$ with $r=|x-y|\ge\frac12\delta_0$
+\begin{equation*}
+|\nabla\varphi(y)|\le C\delta_0^{1+d/2}r^{-d}\,,\qquad|\varphi(y)|\le C\delta_0^{1+d/2}r^{-d}\delta(y)\,.
+\end{equation*}
+The constants also depend on an upper bound for~$|A_0|$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Energy.} Let $z\in\Sigma$ and $s>0$, and suppose that the source is supported in $B_{4s}(z)$ and has norm at most one in~$L^2$. By (I) and~\eqref{e.poin} the gradient of the solution has norm at most~$Cs$ in $L^2(\Omega)$. This holds for $A_0$ and for~$A_0^*$. The first claim follows if we take for $z$ the point of $\Sigma$ closest to~$x$ and $s=\delta_0$.
+
+\emph{Step 2: Local bounds.} If a solution of the equation without source in $\Omega\cap B_s(z)$, where $z\in\overline\Omega$ and $s\le2\diam\Omega$, vanishes on $\Sigma\cap B_s(z)$, then it is bounded in $\Omega\cap B_{2s/3}(z)$ by $Cs^{-d/2}$ times its norm in $L^2(\Omega\cap B_s(z))$, and its gradient by $Cs^{-1-d/2}$ times this norm. This follows from~\eqref{e.local} at the points of the smaller ball, with a small multiple of~$s$ as radius.
+
+\emph{Step 3: Duality.} Let $h_1$ be smooth with support in $\Omega\cap B_{r/16}(y)$ and $\|h_1\|_{L^2}\le1$, and let $\psi$ solve $-\dv A_0\nabla\psi=h_1$ with zero boundary values. Let $z$ be the point of $\Sigma$ closest to~$x$. Since $\delta_0\le2r$, the balls $B_{r/16}(y)$ and $B_{3r/4}(x)$ are contained in~$B_{4r}(z)$. By Step~1 and~\eqref{e.poin} we have $\|\nabla\psi\|_{L^2}\le Cr$, and $\|\psi\|_{L^2}\le Cr^2$ on $\Omega\cap B_{3r/4}(x)$, where $\psi$ has no source. By Step~2
+\begin{equation*}
+|\psi|\le Cr^{2-d/2}\,,\qquad|\nabla\psi|\le Cr^{1-d/2}\qquad\text{in }\Omega\cap B_{r/2}(x)\,.
+\end{equation*}
+In $B_{\delta_0/4}(x)$ we even have $|\psi|\le C\delta_0r^{1-d/2}$. If $\delta_0\ge\frac18r$ this is clear, and otherwise it follows by integrating the gradient along the segment to the closest boundary point. Hence
+\begin{equation*}
+\Bigl|\int_\Omega\varphi\cdot h_1\Bigr|=\Bigl|\int_\Omega h_0\cdot\psi\Bigr|\le C\delta_0^{d/2}\,\delta_0r^{1-d/2}\,,
+\end{equation*}
+and since $h_1$ is arbitrary, we find $\|\varphi\|_{L^2(\Omega\cap B_{r/16}(y))}\le C\delta_0^{1+d/2}r^{1-d/2}$. There $\varphi$ has no source, and Step~2 gives the bound for the gradient in $B_{r/32}(y)$, and $|\varphi(y)|\le C\delta_0^{1+d/2}r^{1-d}$. If $\delta(y)<\frac1{32}r$, then the bound for $\varphi(y)$ follows by integrating the gradient along the segment to the closest boundary point. Otherwise it follows from the last inequality.
+\end{proof}
+
+\begin{proposition}\label{p.sup}
+There is an integer $k$, depending only on~$d$, such that the following holds for every constant tensor $A_0$ which satisfies~\eqref{e.ell}. Let $0<\tau\le1$ and $\Theta\ge0$, and let $v$ be the smooth solution of $-\dv A_0\nabla v=F$ in~$\Omega$ with $v=h$ on~$\Sigma$. If $|h|\le\Theta$ and
+\begin{equation*}
+|\nabla^iF|\le\Theta\,\frac\tau{(\tau+\delta)^{3+i}}\qquad\text{for }0\le i\le k\,,
+\end{equation*}
+then $|v|\le C\Theta$ in~$\Omega$, where $C$ also depends on an upper bound for~$|A_0|$.
+\end{proposition}
+
+\begin{proof}
+Fix $x\in\Omega$, let $\delta_0=\delta(x)$, and let $\varphi$ be as in Lemma~\ref{l.adj} for a source~$h_0$. For small $s>0$ let $\eta_s=1-\eta(\frac\delta s)$. This function vanishes for $\delta\le s$, it is one for $\delta\ge2s$, and $|\nabla\eta_s|\le C/s$. If $s$ is small, then $\eta_s=1$ on the support of~$h_0$. We test the equations for $\varphi$ and~$v$ with $\eta_sv$ and $\eta_s\varphi$, respectively, and subtract:
+\begin{equation*}
+\int_\Omega v\cdot h_0=\int_\Omega\eta_s\,F\cdot\varphi+\int_\Omega A_0^*\nabla\varphi\cdot(v\otimes\nabla\eta_s)-\int_\Omega A_0\nabla v\cdot(\varphi\otimes\nabla\eta_s)\,.
+\end{equation*}
+In the last two integrals $s\le\delta\le2s$. There $|\varphi|\le C's$ and $|v|\le\Theta+C's$, where $C'$ may depend on $v$ and~$\varphi$, but not on~$s$. By~\eqref{e.strip} the last integral tends to zero as $s\to0$. In the second integral on the right-hand side the distance from~$x$ is at least~$\frac12\delta_0$. By Lemma~\ref{l.adj} and~\eqref{e.strip} the points with $r\le|x-y|\le2r$ contribute at most
+\begin{equation*}
+C(\Theta+C's)\,\delta_0^{1+d/2}r^{-d}\cdot s^{-1}\cdot sr^{d-1}\,,
+\end{equation*}
+and we sum over $r=2^{i-1}\delta_0$, $i\ge0$. In the limit $s\to0$ we get
+\begin{equation*}
+\Bigl|\int_\Omega v\cdot h_0\Bigr|\le\int_\Omega|F|\,|\varphi|+C\Theta\delta_0^{d/2}\,.
+\end{equation*}
+
+In $B_{\delta_0/2}(x)$ we have $|F|\le C\Theta\delta_0^{-2}$ and $\|\varphi\|_{L^2}\le C\delta_0^2$ by~\eqref{e.poin}, so this ball contributes at most $C\Theta\delta_0^{d/2}$ to the integral on the right-hand side. For the rest we use that
+\begin{equation}\label{e.mass}
+\int_{\Omega\cap B_r(x)}\frac{\tau\,\delta}{(\tau+\delta)^3}\le Cr^{d-1}\qquad\text{for all }r>0\,.
+\end{equation}
+Indeed, the integrand is at most~$\tau^{-1}$ where $\delta<\tau$, and at most $4^{1-i}\tau^{-1}$ where $2^{i-1}\tau\le\delta<2^i\tau$, $i\ge1$. By~\eqref{e.strip} the parts of these sets in $B_r(x)$ have volume at most $C2^i\tau r^{d-1}$, $i\ge0$, and the sum over~$i$ converges. By~\eqref{e.mass} and Lemma~\ref{l.adj} the points with $r\le|x-y|\le2r$ contribute at most
+\begin{equation*}
+C\Theta\,\delta_0^{1+d/2}r^{-d}\int_{\Omega\cap B_{2r}(x)}\frac{\tau\,\delta}{(\tau+\delta)^3}\le C\Theta\,\delta_0^{1+d/2}r^{-1}\,.
+\end{equation*}
+The sum over $r=2^{i-1}\delta_0$, $i\ge0$, is at most $C\Theta\delta_0^{d/2}$. Here the factor $\delta$ in the bound for~$\varphi$ is essential.
+
+Taking the supremum over~$h_0$ we obtain $\|v\|_{L^2(B_{\delta_0/4}(x))}\le C\Theta\delta_0^{d/2}$. Now~\eqref{e.local} in the ball around $x$ with radius $\min\{\frac14\delta_0,1\}$ gives $|v(x)|\le C\Theta$, because $\delta_0^{2+i}\tau(\tau+\delta_0)^{-3-i}\le1$.
+\end{proof}
+
+\section{Layers}\label{s.layers}
+
+In this section we consider one piece~$\alpha$ and estimate the functions in Step~1 of the recursion. We assume \eqref{e.ad1} and~\eqref{e.ad2}, omit the index~$\alpha$, and write $\nu$, $T$, $\lambda=q^3T$ and $\rho=q/T$. The result is the next proposition. Its constants do not depend on~$T$, and every step gives a factor~$q$.
+
+\begin{proposition}\label{p.column}
+Let $l=l(\alpha)$, and suppose that the boundary values in~\eqref{e.layer} are given by a smooth function $h(p,y)$ with support in~$S_\alpha$ for $j=l$, and by zero for $j>l$. Then the functions $W_j$, $Q_j$, $b_j$ and~$Z_j$ exist for all $j\ge l$. They are smooth, unique and supported in~$S_\alpha$, and $b_j$ is free. For all $j$, $r$ and~$M$ there are $k$ and~$C$ such that
+\begin{equation*}
+|b_j|_r\le Cq^{j-l}|h|_k\,,\qquad|Z_j(t)|_r+(1+t)\bigl(|DZ_j(t)|_r+|Q_j(t)|_r\bigr)\le Cq^{j-l}|h|_k\,\omega_M(t)\,.
+\end{equation*}
+\end{proposition}
+
+The proof has two parts. For $j=l$ the equation is homogeneous, and the decay follows from the bound $(1+t)^{-1}$ for the gradient in~\eqref{e.halfsup} by an iteration, because at each depth one can remove the free part of~$W$ and start again. For $j>l$ the source comes from the previous step. It is smaller by the factor $\rho=q/T$, but it acts over the depth~$T$. The estimate of $DW$ in~(IV) alone would lose powers of~$T$. We use an energy estimate with weights, which is sharp in this respect, and then recover the factor $(1+t)^{-1}$ for the gradient from the interior estimate~\eqref{e.lip}.
+
+It is convenient to use the variable $\theta=y+t\nu$ besides~$y$. For a function $F(y,t)$ let $\widetilde F(\theta,t)=F(\theta-t\nu,t)$. Then
+\begin{equation}\label{e.calD}
+\widetilde{DF}=\D\widetilde F\,,\qquad\D=P_\nu\nabla_\theta-\nu\partial_t\,,
+\end{equation}
+and $\widetilde A(\theta,t)=A(\theta-t\nu)$. In these variables the part of the derivative which is parallel to the boundary is separated from~$\partial_t$. This change of variables is measure preserving for each~$t$, and derivatives of $F$ and~$\widetilde F$ up to a given order are comparable. In the variables $(\theta,t)$ the function $b_j$ in~\eqref{e.tail} is the limit of $\widetilde W_j(\cdot,t)$, and
+\begin{equation}\label{e.dt}
+\partial_t\widetilde W=-\nu\cdot\widetilde{DW}\,,\qquad\partial_tW=\nu\cdot(\nabla_yW-DW)\,,\qquad\nabla_y=D+\nu\partial_t\,.
+\end{equation}
+
+\subsection{The first layer}
+
+\begin{lemma}\label{l.hom}
+Let $W$ be the solution of~\eqref{e.half} with $G=0$ and smooth boundary values $h(p,y)$ with support in~$S_\alpha$. The limit $b$ in~\eqref{e.tail} exists and is free, and for all $r,M$ there are $k$ and~$C$ such that $Z=W-b(p,y+t\nu)$ satisfies
+\begin{equation*}
+|b|_r\le C|h|_k\,,\qquad|Z(t)|_r+(1+t)|DW(t)|_r\le C|h|_k\,\omega_M(t)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By the rule for parameters in Section~\ref{ss.known} the derivatives of $W$ with respect to~$p$ are the solutions with the differentiated boundary values. So it suffices to consider boundary values $h(y)$ which do not depend on~$p$.
+
+\emph{Step 1: Bounds without decay.} We claim that for every $r$ there is $k$ with
+\begin{equation}\label{e.hom1}
+|W(t)|_r+(1+t)|DW(t)|_r\le C\|h\|_{C^k}\,.
+\end{equation}
+For every $i$ the function $\partial_t^iW$ solves the same homogeneous equation, since $A(y)$ does not depend on~$t$. By (IV) all derivatives of $DW$ are bounded for $t\le4$, and from the second identity in~\eqref{e.dt} we get bounds for the boundary values of~$\partial_t^iW$. Now~\eqref{e.halfsup} gives~\eqref{e.hom1} for $\partial_t^iW$ and $D\partial_t^iW$. For $t\le3$ the remaining derivatives are controlled by those of $DW$ and by $h$. For $t\ge3$ we consider~\eqref{e.phys} with $\partial_t^iW$ instead of~$W$ in the unit ball. Its gradient is bounded by $C(1+t)^{-1}\|h\|_{C^k}$, and by~\eqref{e.local}, applied after subtraction of its value at the center, all derivatives of positive order have this bound at the center. These derivatives are the derivatives $D\cdots D\,\partial_t^iW$. By the last identity in~\eqref{e.dt} this proves~\eqref{e.hom1}.
+
+\emph{Step 2: Removing the free part.} For $s\ge0$ let
+\begin{equation*}
+W_s(y,\tau)=W(y,s+\tau)-(\Pi_\nu W(\cdot,s))(y+\tau\nu)\,.
+\end{equation*}
+By~\eqref{e.free} this function solves the homogeneous equation in the variables $(y,\tau)$, and its gradient is $DW(y,s+\tau)$. Its boundary values are $(I-\Pi_\nu)W(\cdot,s)$. By~\eqref{e.ad2} their Fourier coefficients are at most $CT|k|^\sigma$ times those of $P_\nu\nabla_yW(\cdot,s)=P_\nu DW(\cdot,s)$. Hence for every~$i$
+\begin{equation}\label{e.divide}
+\|(I-\Pi_\nu)W(\cdot,s)\|_{C^i}\le CT|DW(s)|_{i+\sigma+d+2}\,.
+\end{equation}
+We claim that for all $a,r\ge0$ there is $k$ such that for all $t\ge0$
+\begin{equation*}
+|DW(t)|_r\le\frac{C\|h\|_{C^k}}{1+t}\Bigl(\frac T{1+t}\Bigr)^a\,.
+\end{equation*}
+For $a=0$ this is~\eqref{e.hom1}. If the claim holds for~$a$ and all~$r$, then by~\eqref{e.divide} with $s=\frac t2$ the boundary values of $W_s$ are bounded by $C\|h\|_{C^k}(T/(1+t))^{a+1}$ in~$C^i$, and Step~1 for $W_s$ at the depth $\tau=\frac t2$ gives the claim for~$a+1$. We use the claim with $a=M+1$ for $t\ge T$ and with $a=0$ for $t\le T$. The result is the estimate for~$DW$ with $\omega_{M+1}$ instead of~$\omega_M$.
+
+\emph{Step 3: The limit.} By the first identity in~\eqref{e.dt}, $\widetilde W(\cdot,t)$ converges in every $C^r$. For $t\ge T$ the difference to the limit~$b$ is at most
+\begin{equation*}
+C\|h\|_{C^k}\int_t^\infty\Bigl(\frac Ts\Bigr)^{M+1}\frac{ds}s\le C\|h\|_{C^k}\Bigl(\frac Tt\Bigr)^{M+1}\,,
+\end{equation*}
+and for $t\le T$ both functions are bounded by~\eqref{e.hom1}. Since $P_\nu\nabla_\theta\widetilde W=P_\nu\widetilde{DW}$ tends to zero, $b$ is free. The derivatives of~$Z$ with respect to~$t$ are estimated by means of~\eqref{e.dt}, which also holds for~$Z$, since $DZ=DW$.
+\end{proof}
+
+\subsection{A weighted energy estimate}
+
+\begin{lemma}\label{l.force}
+Let $G$ be a smooth function on $\T^d\times[0,\infty)$ which decays faster than any power of~$t$, together with all derivatives. Let $W$ be the solution of~\eqref{e.half} with $h=0$. Let $\|\cdot\|$ be the norm in $L^2(\T^d\times(0,\infty))$, and denote by $\nabla^{\le i}$ all derivatives in $y$ and~$t$ up to order~$i$. Then for all $M,i\ge0$
+\begin{equation}\label{e.moment}
+\|t^M\nabla^{\le i}DW\|\le C\sum_{a=0}^MT^{M-a}\,\|t^a\,\nabla^{\le i+(M-a)\sigma}G\|\,.
+\end{equation}
+Moreover, for all $r,M$ there are $k$ and~$C$ such that the following holds. If $\Theta\ge0$ and
+\begin{equation}\label{e.Fn}
+\|t^a\,\nabla^{\le k}G\|\le\Theta\,T^{a-1/2}\qquad\text{for }0\le a\le M+1\,,
+\end{equation}
+then the limit $b$ in~\eqref{e.tail} exists and is free, $|b|_r\le C\Theta$, and $|W(t)-b(\cdot+t\nu)|_r\le C\Theta\,\omega_M(t)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: An inverse of the derivatives along the boundary.} For a function $X(y,t)$ let $\J X=(\J_1X,\ldots,\J_dX)$ be given by the Fourier multiplier in~$y$ with the symbol $(2\pi\sqrt{-1}\,|P_\nu k|^2)^{-1}P_\nu k$ if $P_\nu k\ne0$, and zero for the free modes. The operators $\J_1,\ldots,\J_d$ commute with the derivatives in $y$ and~$t$. Since $\nu\cdot P_\nu k=0$ and $k\cdot P_\nu k=|P_\nu k|^2$,
+\begin{equation}\label{e.inverse}
+\nu\cdot\J X=0\,,\qquad D\cdot\J X=\J\cdot DX=(I-\Pi_\nu)X\,.
+\end{equation}
+By~\eqref{e.ad2} the symbol is at most $CT|k|^\sigma$, and Parseval's identity for each~$t$ gives for all $a,i\ge0$
+\begin{equation}\label{e.inversebound}
+\|(1+t)^a\,\nabla^{\le i}\J X\|\le CT\,\|(1+t)^a\,\nabla^{\le i+\sigma}X\|\,.
+\end{equation}
+
+\emph{Step 2: The normal flux.} Let $F=A\,DW+G$, so that $D\cdot F=0$. The free part of $\nu\cdot F$ vanishes:
+\begin{equation}\label{e.freeflux}
+\Pi_\nu(\nu\cdot F)=0\,.
+\end{equation}
+Indeed, in the variables $(\theta,t)$ the derivative of this function with respect to~$t$ is $\Pi_\nu(P_\nu\nabla_\theta\cdot\widetilde F)=0$. So it does not depend on~$t$, and since it is square integrable, it vanishes. By~\eqref{e.inverse} and~\eqref{e.freeflux} the function $\Psi=\J(\nu\cdot F)$ satisfies $D\cdot\Psi=\nu\cdot F$ and $\nu\cdot\Psi=0$. Moreover, $W^\perp=(I-\Pi_\nu)W$ is equal to $\J\cdot DW$.
+
+\emph{Step 3: Weights.} For $M=0$ the estimate~\eqref{e.moment} is contained in (IV). Let $M\ge1$ and $R_0\ge1$, and let $w(t)=\bigl(R_0(1-e^{-t/R_0})\bigr)^M$. This function is bounded together with all derivatives, it increases to $t^M$ as $R_0\to\infty$, and its derivatives of any order $i\ge1$ are at most $C(1+t)^{M-1}$, uniformly in~$R_0$. Let
+\begin{equation*}
+\mathcal V(y,t)=w(t)W(y,t)-\int_0^tw'(s)\,(\Pi_\nu W)(y+(t-s)\nu,s)\,ds\,.
+\end{equation*}
+By~\eqref{e.free} the operator $D$ applied to the integral gives $-w'\,\Pi_\nu W\otimes\nu$, and therefore
+\begin{equation*}
+\begin{aligned}
+&D\mathcal V=w\,DW-w'\,W^\perp\otimes\nu\,,\\
+&A\,D\mathcal V+G'=wF+w'\Psi\,,\qquad G'=wG+w'\bigl(A(W^\perp\otimes\nu)+\Psi\bigr)\,.
+\end{aligned}
+\end{equation*}
+By Step~2, $D\cdot(wF+w'\Psi)=-w'\,\nu\cdot F+w'\,D\cdot\Psi-w''\,\nu\cdot\Psi=0$. By (IV) for~$W$ and by~\eqref{e.inversebound} all derivatives of $D\mathcal V$ and~$G'$ are square integrable. So $\mathcal V$ is the solution of~\eqref{e.half} with zero boundary values and with $G'$ instead of~$G$. By (IV) we have $\|\nabla^{\le i}D\mathcal V\|\le C\|\nabla^{\le i}G'\|$. The functions $W^\perp$ and~$\Psi$ are estimated by~\eqref{e.inversebound}. In $G'$ and $D\mathcal V$ they are multiplied by~$w'$, and all derivatives of~$w$ are at most $C(1+t)^{M-1}$. This gives
+\begin{equation*}
+\|w\,\nabla^{\le i}DW\|\le C\|(1+t)^M\nabla^{\le i}G\|+CT\Bigl(\|(1+t)^{M-1}\nabla^{\le i+\sigma}DW\|+\|(1+t)^{M-1}\nabla^{\le i+\sigma}G\|\Bigr)\,.
+\end{equation*}
+We let $R_0\to\infty$ and use induction on~$M$, for all orders of derivatives at once. This proves~\eqref{e.moment} with the weights $(1+t)^M$ and $(1+t)^a$, and since $T\ge1$ one can replace them by $t^M$ and~$t^a$. Without removing the free part of~$W$ we would have no bound for the critical term, which contains~$w'W$.
+
+\emph{Step 4: Pointwise bounds.} We pass to the variables $(\theta,t)$ and omit the tildes over $G$ and~$W$. The norms in~\eqref{e.moment} change only by constant factors. Let $E=\D W$. If~\eqref{e.Fn} holds with a sufficiently large~$k$, then~\eqref{e.moment} gives
+\begin{equation*}
+\bigl\|(1+\tfrac tT)^{M+1}\nabla^{\le r+d+3}E\bigr\|\le C\Theta\,T^{-1/2}\,.
+\end{equation*}
+By Sobolev's inequality in~$\theta$, by $\partial_tW=-\nu\cdot E$, and by the Cauchy--Schwarz inequality
+\begin{equation*}
+\int_t^\infty\|\partial_tW(\cdot,s)\|_{C^r(\T^d)}\,ds\le C\Theta\,T^{-1/2}\Bigl(\int_t^\infty(1+\tfrac sT)^{-2M-2}ds\Bigr)^{1/2}\le C\Theta\,\omega_M(t)\,.
+\end{equation*}
+With $t=0$ this shows that the limit~$b$ exists and, since $W=0$ at $t=0$, that it is bounded by~$C\Theta$. With $t>0$ it bounds the difference of $W(\cdot,t)$ and~$b$. The limit is free, because $P_\nu\nabla_\theta W=P_\nu E$ tends to zero along a sequence. The other derivatives of $W-b$ contain at least one derivative in~$t$, and they are bounded by means of Sobolev's inequality on intervals of length one, where the weight is almost constant.
+\end{proof}
+
+Suppose that $G$ also depends smoothly on~$p$, that it decays rapidly as in the rule for parameters in Section~\ref{ss.known}, and that~\eqref{e.Fn} holds uniformly in~$p$ for $(\lambda\partial_p)^iG$, $i\le k$. By this rule the lemma can be applied to the derivatives of~$W$ with respect to~$p$. So the bounds for $b(p,y)$ and $W(p,y,t)-b(p,y+t\nu)$ hold in the norms $|\cdot|_r$, which contain these derivatives.
+
+\subsection{The gradient}
+
+The energy estimate does not give the optimal bound for the gradient. We get it from the bound for the function itself by the following variant of~\eqref{e.lip} for equations with a source. It is important that $X$ enters through its value at the center and through its gradient, and not through its size in the entire ball.
+
+\begin{lemma}\label{l.phys}
+There is an integer~$k$ depending on~$d$ such that the following holds. Let $s\ge4$ and $z\in\R^d$, and let $\Phi$ and $Y$ with values in~$\R^m$ and $X$ with values in~$\R^{m\times d}$ be smooth in the closed ball $\overline{B_s}$ around zero with
+\begin{equation*}
+\dv A(\cdot+z)(\nabla\Phi+X)=-Y\qquad\text{in }B_s\,.
+\end{equation*}
+Then
+\begin{equation*}
+|\nabla\Phi(0)|\le C\Bigl(\frac1s\sup_{B_s}|\Phi|+|X(0)|+s\sup_{B_s}\bigl(|\nabla X|+|Y|\bigr)+\|X\|_{C^k(B_2)}+\|Y\|_{C^k(B_2)}\Bigr)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let $\Psi(x)=\Phi(x)+X(0)x$, so that $\nabla\Psi=\nabla\Phi+X(0)$ and
+\begin{equation*}
+-\dv A(\cdot+z)\nabla\Psi=Y+\dv\bigl(A(\cdot+z)(X-X(0))\bigr)\qquad\text{in }B_s\,.
+\end{equation*}
+For $r=s,\frac s2,\frac s4,\ldots$, as long as $r\ge2$, let $e_r$ be the solution of this equation in~$B_r$ with $e_r=0$ on~$\partial B_r$. Let $\Theta=\sup_{B_s}(|\nabla X|+|Y|)$. Since $|X-X(0)|\le r\Theta$ in~$B_r$, the energy estimate and Poincar\'e's inequality give $r^{-d/2}\|e_r\|_{L^2(B_r)}\le Cr^2\Theta$. The function $\Psi-e_s$ solves the equation without source in~$B_s$, and~\eqref{e.lip} gives
+\begin{equation*}
+|\nabla(\Psi-e_s)(0)|\le\frac Cs\sup_{B_s}|\Phi|+C|X(0)|+Cs\Theta\,.
+\end{equation*}
+If $r\ge4$, then $e_r-e_{r/2}$ solves the equation without source in~$B_{r/2}$, and~\eqref{e.lip} shows that its gradient at zero is at most~$Cr\Theta$. The sum of these terms is at most $Cs\Theta$. For the last radius $r\in[2,4)$ we estimate $\nabla e_r(0)$ by~\eqref{e.local} in~$B_1$. This gives a bound by $C\Theta$ and by the norms of $X$ and~$Y$ in $C^k(B_2)$. Since $\nabla\Phi(0)=\nabla\Psi(0)-X(0)$, the claim follows.
+\end{proof}
+
+\subsection{The next layers}
+
+\begin{proposition}\label{p.step}
+For all $r,M$ there are $k$ and $C$ such that the following holds. Let $Z$ and $Q$ be smooth and supported in~$S_\alpha$, and let all their derivatives decay faster than any power of~$t$, uniformly in~$p$ and~$y$. Let $\Theta\ge0$, and suppose that for all $t\ge0$
+\begin{equation}\label{e.prev}
+|Z(t)|_k+(1+t)\bigl(|DZ(t)|_k+|Q(t)|_k\bigr)\le\Theta\,\omega_{M+4}(t)\,.
+\end{equation}
+Then the problem
+\begin{equation*}
+D\cdot Q'=-R\cdot Q\,,\qquad Q'=A(DW'+RZ)\,,\qquad W'|_{t=0}=0\,,
+\end{equation*}
+with $DW'(p,\cdot)\in L^2(\T^d\times(0,\infty))$ for all~$p$ has a unique solution, and it is smooth. The limit $b'$ in~\eqref{e.tail} exists and is free, and $Z'=W'-b'(p,y+t\nu)$ satisfies
+\begin{equation*}
+|b'|_r\le Cq\Theta\,,\qquad|Z'(t)|_r+(1+t)\bigl(|DZ'(t)|_r+|Q'(t)|_r\bigr)\le Cq\Theta\,\omega_M(t)\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: The source.} Let $X=RZ$ and $Y=R\cdot Q$. By Lemma~\ref{l.chain}, and since $\e\le q\le1/T$ implies $\e(1+t)\le1+\frac tT$, we have
+\begin{equation}\label{e.source}
+\begin{aligned}
+|X(t)|_{k-1}+(1+t)|Y(t)|_{k-1}&\le C\,\frac{q\Theta}T\,\omega_{M+4}(t)\,,\\
+(1+t)|DX(t)|_{k-1}&\le C\,\frac{q\Theta}T\,\omega_{M+3}(t)\,.
+\end{aligned}
+\end{equation}
+In the variables $(\theta,t)$ the equation is $\D\cdot(\widetilde A\D\widetilde W'+\widetilde G)=0$ with
+\begin{equation*}
+\widetilde G(\theta,t)=\widetilde A\widetilde X(\theta,t)+\nu\int_t^\infty\widetilde Y(\theta,s)\,ds\,,
+\end{equation*}
+since the divergence of the last term is~$\widetilde Y$. With $Z$ and~$Q$ also $X$, $Y$ and~$G$ decay faster than any power of~$t$, together with all derivatives. By (IV) and the rule for parameters the solution exists, it is unique and smooth, and its derivatives with respect to~$p$ are the solutions for the differentiated sources. To avoid a logarithm in the integral over~$s$ we use that $(1+\frac sT)^{-1}\le(\frac{1+s}T)^{-1/4}$, and get
+\begin{equation*}
+\int_t^\infty\frac{\omega_{M+4}(s)}{1+s}\,ds\le\omega_{M+3}(t)\,T^{1/4}\int_t^\infty(1+s)^{-5/4}\,ds=4\Bigl(\frac{1+t}T\Bigr)^{-1/4}\omega_{M+3}(t)\,.
+\end{equation*}
+So $G$ and its derivatives $\lambda\partial_p$, $\partial_y$ and~$\partial_t$ up to the order $k-1$ are at most
+\begin{equation*}
+C\,\frac{q\Theta}T\Bigl(\frac{1+t}T\Bigr)^{-1/4}\omega_{M+3}(t)\,.
+\end{equation*}
+
+\emph{Step 2: The functions $b'$ and $Z'$.} For $0\le a\le M+1$ the substitution $t=T\tau$ gives
+\begin{equation*}
+\int_0^\infty t^{2a}\Bigl(\frac{1+t}T\Bigr)^{-1/2}\omega_{M+3}(t)^2\,dt\le T^{2a+1}\int_0^\infty\tau^{2a-1/2}(1+\tau)^{-2M-6}\,d\tau\le C\,T^{2a+1}\,.
+\end{equation*}
+So $G$ and its derivatives $\lambda\partial_p$ satisfy~\eqref{e.Fn} with $Cq\Theta$ instead of~$\Theta$, and Lemma~\ref{l.force} gives the estimates for $b'$ and~$Z'$, for any given number of derivatives if $k$ is large. Since $G$ decays rapidly, \eqref{e.moment} shows that $DW'$ decays faster than any power of~$t$, and by~\eqref{e.dt}
+\begin{equation*}
+Z'(p,y,t)=\int_0^\infty(\nu\cdot DW')(p,y-u\nu,t+u)\,du\,,\qquad b'(p,\theta)=-Z'(p,\theta,0)\,.
+\end{equation*}
+Hence $b'$ and~$Z'$ are smooth, and $Z'$ and~$Q'$ decay rapidly together with all derivatives.
+
+\emph{Step 3: The gradient for bounded depth.} Since $b'$ is free, $DZ'=DW'$, and
+\begin{equation}\label{e.eqZ}
+D\cdot A(DZ'+X)=-Y\,.
+\end{equation}
+For $t\le32$ the bound for $DZ'$ follows from the bound for~$Z'$ with one more derivative. Together with~\eqref{e.source} it gives the bound for $Q'=A(DZ'+X)$.
+
+\emph{Step 4: The gradient at large depth.} Let $t\ge16$. Let $\partial$ be a product of derivatives $\lambda\partial_p$ and~$\partial_t$. It commutes with $D$ and with the multiplication by~$A(y)$, so that~\eqref{e.eqZ} holds for $\partial Z'$, $\partial X$, and $\partial Y$. As in~\eqref{e.phys}, we consider these functions at the points $(y+x,t-\nu\cdot x)$ for $|x|\le\frac t4$ and apply Lemma~\ref{l.phys} with $z=y$ and $s=\frac t4$. In this ball the depth is comparable with~$t$. The gradient of $\partial X$ in~$x$ is $D\,\partial X$. By Step~2 and~\eqref{e.source} we get
+\begin{equation*}
+|D\,\partial Z'(t)|_0\le Cq\Theta\Bigl(\frac1t\,\omega_M(t)+\frac1T\,\omega_{M+3}(t)+t\cdot\frac1{tT}\,\omega_{M+3}(t)\Bigr)\le\frac{Cq\Theta}{1+t}\,\omega_M(t)\,,
+\end{equation*}
+because $\frac tT\omega_{M+3}(t)\le\omega_{M+2}(t)$. For $t\ge32$ this estimate holds at all points of the unit ball in the variable~$x$, and we apply~\eqref{e.local} there to $\partial Z'$ minus its value at the center. By~\eqref{e.source} the source in this equation and its derivatives are at most
+\begin{equation*}
+Cq\Theta\,T^{-1}\omega_{M+3}(t)\le Cq\Theta\,(1+t)^{-1}\omega_M(t)\,,
+\end{equation*}
+and by the estimate of $D\,\partial Z'$ in the ball so is the oscillation of~$\partial Z'$. Hence $D\cdots D\,\partial Z'$ is at most $Cq\Theta(1+t)^{-1}\omega_M(t)$ for any number of factors $D$, at least one, and by $\nabla_y=D+\nu\partial_t$ this gives the bound for $|DZ'(t)|_r$. The bound for $Q'=A(DZ'+X)$ follows from~\eqref{e.source}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.column}]
+For $j=l$ use Lemma~\ref{l.hom} and $Q_l=ADZ_l$. For $j>l$ apply Proposition~\ref{p.step} $j-l$ times, with weights of order $M+4$, $M+8$ and so on in the previous steps. The bounds for all~$M$ imply the rapid decay which is assumed in Proposition~\ref{p.step}. By uniqueness all functions vanish for $p\notin S_\alpha$, and so do their derivatives.
+\end{proof}
+
+\section{Simultaneous estimates}\label{s.induction}
+
+We now estimate all functions in the recursion. The boundary values of the layers which start at step~$j$ contain $K_j$, and hence derivatives of~$v_{j-1}$. The boundary values of $v_{j-1}$ vary on the lengths~$\lambda_\alpha$ which belong to the previous pieces, and these can be as small as~$q^3$. Therefore the derivatives of $v_{j-1}$ are in general bounded only by negative powers of $q^3+\delta$. However, near a piece~$\beta$ which is used later we need a bound with the length~$\lambda_\beta$, and this may be larger. Here we use~\eqref{e.ad3}: all pieces $\alpha$ of the previous steps close to~$S_\beta$ satisfy $\lambda_\alpha\ge\lambda_\beta/H$. We have to show that this information is preserved when the homogenized problem is solved.
+
+Let an admissible family up to order~$L$ be given. The constants may now depend on~$L$. For $x\in\overline\Omega$ and $0\le j\le L$ let $\Lambda_j(x)$ be the set which consists of the length
+\begin{equation*}
+s=q^3+\delta(x)
+\end{equation*}
+and of the lengths $s=\lambda_\beta$ for all $\beta$ with
+\begin{equation}\label{e.lengths}
+l(\beta)>j\qquad\text{and}\qquad\dist(x,S_\beta)\le2^{-j-2}q^2\,.
+\end{equation}
+Then $\Lambda_j(x)\subset\Lambda_{j-1}(x)$ for $j\ge1$, and $q^3\le s\le C$, so that $\e/s\le q$, for all $s\in\Lambda_j(x)$. For a function $h(x,y)$ and $s>0$ let
+\begin{equation*}
+|h|_{r,s}(x)=\max_{i+k\le r}\ \sup_{y\in\T^d}s^i|\partial_x^i\partial_y^kh(x,y)|\,.
+\end{equation*}
+
+\begin{proposition}\label{p.induction}
+All functions in the recursion exist for $0\le j\le L$, they are smooth and unique, and for all~$r,M$ the following estimates hold.
+\begin{enumerate}[label=(\roman*)]
+\item For every $x\in\overline\Omega$ and $s\in\Lambda_j(x)$
+\begin{equation}\label{e.ind}
+|v_j|_{r,s}(x)+s\,|F_j|_{r,s}(x)+\frac s\e\,|K_{j+1}|_{r,s}(x)\le Cq^j\,.
+\end{equation}
+\item For every $\alpha$ with $l(\alpha)\le j$ the function $b_{j\alpha}$ is free, $|b_{j\alpha}|_r\le Cq^j$, and
+\begin{equation}\label{e.indl}
+|Z_{j\alpha}(t)|_r+(1+t)\bigl(|DZ_{j\alpha}(t)|_r+|Q_{j\alpha}(t)|_r\bigr)\le Cq^j\,\omega_M(t)\,.
+\end{equation}
+\item We have
+\begin{equation}\label{e.fluxid}
+\dv_x\overline{F_j}=-\ind_{\{j=0\}}\bar f\,,\qquad\dv_yF_j=-\e\bigl(\dv_xF_{j-1}+\ind_{\{j=1\}}f\bigr)\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{The identities in (iii).} They follow from the equations, for every $j$ for which the functions up to order~$j$ exist. The mean of $A(\nabla v_j+\nabla_y(\chi\nabla v_j))$ over~$y$ is $\ha\nabla v_j$, so that the mean of $F_j$ is $\overline{P_j}+\ha\nabla v_j$, and the first identity is the equation in~\eqref{e.bulk}. The divergence of $A(\nabla v_j+\nabla_y(\chi\nabla v_j))$ in~$y$ is zero, and so the second identity is the first equation in~\eqref{e.cell}.
+
+\emph{Existence and uniqueness.} The estimates (i) and~(ii) are not used here, and $\e\in(0,1)$ is arbitrary. We use induction on~$j$. Suppose that the functions of the smaller orders exist and that they are unique and smooth up to the boundary. In particular $K_j$ and $F_{j-1}$ are known. The layers of order~$j$ exist, and they are smooth and unique by Proposition~\ref{p.column}. If $j=0$, then $c_0=0$ and $P_0=0$. If $j\ge1$, then by the first identity in~\eqref{e.fluxid} for the index~$j-1$ the mean over~$y$ of the right-hand side in~\eqref{e.cell} vanishes for all $x\in\overline\Omega$. Therefore $c_j$ exists and is unique by~(II). It is a smooth function of~$x$ up to the boundary by the rule for parameters. To see this, we extend $K_j$ and the right-hand side smoothly to a neighborhood of~$\overline\Omega$ and subtract the mean of the extended right-hand side. Finally $v_j$ exists, is smooth, and is unique by~(I).
+
+We now prove the estimates (i) and~(ii) by induction on~$j$. We assume that they hold for all smaller indices, for all $r$ and~$M$.
+
+\emph{Step 1: Layers.} Let $l=l(\alpha)\le j$. The boundary values at the order~$l$ are $\phi_\alpha g$ if $l=0$ and $-\phi_\alpha K_l$ if $l>0$. In the second case we use~\eqref{e.ind} for the index $l-1$ at the points of~$S_\alpha$ with $s=\lambda_\alpha$. This gives
+\begin{equation*}
+|\phi_\alpha K_l|_k\le Cq^{l-1}\frac\e{\lambda_\alpha}=Cq^{l-1}\rho_\alpha\le Cq^l\,.
+\end{equation*}
+Now (ii) follows from Proposition~\ref{p.column}.
+
+\emph{Step 2: Boundary values of $v_j$.} Let $g_j(p)=\sum_{l(\alpha)\le j}b_{j\alpha}(p,\frac p\e)$. We claim that for all~$i$ and all $p\in\Sigma$
+\begin{equation}\label{e.trace}
+s^i|\partial_p^ig_j(p)|\le Cq^j\qquad\text{if }s=q^3\,,\text{ or if }s=\lambda_\beta\,,\ l(\beta)>j\,,\ \dist(p,S_\beta)\le\tfrac12q^2\,.
+\end{equation}
+At most $(j+1)H$ terms are different from zero near~$p$. By Lemma~\ref{l.chain}(ii) each of them satisfies the estimate with $s=\lambda_\alpha$, and $\lambda_\alpha\ge q^3$. In the second case we have $\dist(S_\alpha,S_\beta)\le q^2$ for these terms, and so $\lambda_\beta\le H\lambda_\alpha$ by~\eqref{e.ad3}.
+
+\emph{Step 3: Cells.} For $j=0$ the functions $c_0$ and $P_0$ vanish. Let $j\ge1$. By~\eqref{e.ind} for the index $j-1$, the right-hand side and $\nabla_xK_j$ are bounded by $C\e q^{j-1}s^{-2}$ in the norms $|\cdot|_{k,s}$. Here we use that $\e\le C\e s^{-2}$ for the term with~$f$. So (II) gives
+\begin{equation}\label{e.P}
+|c_j|_{r,s}(x)+|P_j|_{r,s}(x)\le C\,\e q^{j-1}s^{-2}\qquad\text{for }s\in\Lambda_{j-1}(x)\,.
+\end{equation}
+
+\emph{Step 4: The bound for $v_j$.} For $j=0$ the source is~$\bar f$, and we apply Proposition~\ref{p.sup} with $\tau=1$. For $j\ge1$ the source is $\dv\overline{P_j}$, and since $\e q^{-1}=q^3$, by~\eqref{e.P} with $s=q^3+\delta$
+\begin{equation*}
+|\nabla^i\dv\overline{P_j}|\le C\e q^{j-1}(q^3+\delta)^{-3-i}=Cq^j\,\frac{q^3}{(q^3+\delta)^{3+i}}\,.
+\end{equation*}
+Proposition~\ref{p.sup} with $\tau=q^3$ and~\eqref{e.trace} give $|v_j|\le Cq^j$ in~$\Omega$.
+
+\emph{Step 5: The derivatives of $v_j$.} Let $x\in\overline\Omega$ and $s\in\Lambda_j(x)$. We apply~\eqref{e.local} in the ball with center~$x$ and radius~$\gamma s$, where $\gamma\le2^{-L-5}$ is a small constant which depends only on $\Omega$ and~$L$, and $\gamma s\le1$. For the boundary values we use the function $g_j\circ\pi$, which is defined in the ball if the ball meets~$\Sigma$, since $\gamma$ is small. Since it is equal to $(g_j\circ\pi)\circ\pi$, its derivatives at a point are bounded by those at the projection of this point to~$\Sigma$. We have to check that the source and the boundary values satisfy the required bounds in this ball with the length~$s$.
+
+If $s=q^3+\delta(x)$, then $q^3+\delta$ is comparable with~$s$ in the ball, and if the ball meets~$\Sigma$, then $s\le2q^3$. So \eqref{e.P} and~\eqref{e.trace} can be used. If $s=\lambda_\beta$, then all points of the ball have distance at most $(2^{-j-2}+\gamma)q^2\le2^{-j-1}q^2$ from~$S_\beta$, because $\lambda_\beta\le q^2$, and therefore $\lambda_\beta$ belongs to $\Lambda_{j-1}$ at these points if $j\ge1$. If the ball meets~$\Sigma$, then the projections of its points to~$\Sigma$ have distance at most $(2^{-j-2}+3\gamma)q^2\le\frac12q^2$ from~$S_\beta$, and~\eqref{e.trace} holds for them. In both cases the derivatives of order~$i$ of the source, multiplied by $s^{2+i}$, are at most $C\e q^{j-1}s^{-1}\le Cq^j$ for $j\ge1$, and at most $C$ for $j=0$. We obtain
+\begin{equation*}
+|v_j|_{r,s}(x)\le Cq^j\qquad\text{for all }r\,.
+\end{equation*}
+
+\emph{Step 6: The functions $K_{j+1}$ and $F_j$.} By~\eqref{e.update}, \eqref{e.P}, and Step~5 with $r+1$ instead of~$r$,
+\begin{equation*}
+\frac s\e|K_{j+1}|_{r,s}+s|F_j|_{r,s}\le C\,\frac{\e q^{j-1}}s+C|v_j|_{r+1,s}\le Cq^j\,,
+\end{equation*}
+where the first term is absent for $j=0$.
+This completes the proof of~(i).
+\end{proof}
+
+\section{Proof of the main theorem}\label{s.proof}
+
+\subsection{The terms}
+
+\begin{lemma}\label{l.term}
+Let an admissible family up to order~$L$ be given. For $0\le j\le L$ and $a\ge0$ we have $[V_j]_a\le Cq^j$ on~$\overline\Omega$, and $V_j(p)=\ind_{\{j=0\}}g(p,\frac p\e)$ for $p\in\Sigma$. The same bound holds for $[K_{j+1}(\cdot,\frac\cdot\e)]_a$ and for $[(1-\eta(\frac\delta\e))K_{j+1}(\cdot,\frac\cdot\e)]_a$.
+\end{lemma}
+
+\begin{proof}
+On $\Sigma$ we have $\eta=\zeta=1$, and by~\eqref{e.tail} and~\eqref{e.layer}
+\begin{equation*}
+Z_{j\alpha}(p,\tfrac p\e,0)=\ind_{\{j=l(\alpha)\}}\phi_\alpha(p)\bigl(\ind_{\{j=0\}}g-K_j\bigr)(p,\tfrac p\e)-b_{j\alpha}(p,\tfrac p\e)\,.
+\end{equation*}
+If we sum over~$\alpha$, then the functions $b_{j\alpha}$ cancel with the boundary values of~$v_j$. Since the functions $\phi_\alpha$ with $l(\alpha)=j$ add up to one, $K_j$ cancels too, and only $\ind_{\{j=0\}}g$ remains.
+
+Let $s=q^3+\delta$ and $t=\frac\delta\e$. By definition $[h]_a$ is comparable with $|h|+(1+t)\sum_{1\le i\le a}|(\e\nabla)^ih|$. For $v_j$ the bound follows from~\eqref{e.ind}, since $\e+\delta\le s$. On a function of $x$ and $\frac x\e$ the operator $\e\nabla$ acts as $\nabla_y+\e\nabla_x$. By~\eqref{e.ind}, $K_{j+1}$ and its derivatives of this form are at most $Cq^j\e/s$, and $(1+t)\e/s\le1$. The derivatives $(\e\nabla)^i\eta(\frac\delta\e)$ of the cutoff function are bounded, and for $i\ge1$ they vanish where $\delta\ge2\e$. This proves the last assertion, and with it the bound for the term with~$1-\eta$ in~$V_j$. In the term with~$\eta$ we have $t\le2$, and $K_j$ and its derivatives $\e\nabla$ are bounded by $Cq^{j-1}\e/s\le Cq^j$ for $j\ge1$.
+
+By~\eqref{e.chain}, $\e\nabla$ acts on the layers as $D+R$. We have $(1+t)|DZ_j|\le Cq^j$, and by Lemma~\ref{l.chain}
+\begin{equation*}
+(1+t)|RZ_j|\le C(1+t)\rho\,q^j\omega_1(t)\le Cq^j\,,
+\end{equation*}
+since $(1+t)\rho\le1+\frac tT$. Further applications of $D+R$ cost one more derivative each, and the bounds remain the same, since~\eqref{e.indl} holds for every~$r$. If one derivative acts on~$\zeta(\delta)$, there is a factor~$\e$, and $\e(1+t)\le C$. At most $(j+1)H$ layers are different from zero at a given point.
+\end{proof}
+
+\subsection{The equation for the expansion}
+
+\begin{lemma}\label{l.res}
+Let an admissible family up to order $L\ge2$ be given, and let
+\begin{equation*}
+w_*(x)=w_L(x)-\bigl(1-\eta(\tfrac\delta\e)\bigr)K_{L+1}(x,\tfrac x\e)\,.
+\end{equation*}
+Then $w_*=u$ on~$\Sigma$, and for every~$r$
+\begin{equation*}
+\sum_{i\le r}\e^i\Bigl|\nabla^i\Bigl(\e^2\dv A(\tfrac x\e)\nabla w_*+\e^2f(x,\tfrac x\e)\Bigr)\Bigr|\le Cq^{L+1}\qquad\text{in }\Omega\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The two terms with $K_j$ in $V_{j-1}$ and~$V_j$ add up to~$K_j$. Hence $w_*=w_{\mathrm{in}}+w_{\mathrm{la}}$ with
+\begin{equation*}
+w_{\mathrm{in}}=\sum_{j=0}^L(v_j+K_j)(x,\tfrac x\e)\,,\qquad w_{\mathrm{la}}=\zeta(\delta)\sum_{j=0}^L\sum_{l(\alpha)\le j}Z_{j\alpha}(\pi(x),\tfrac x\e,\tfrac\delta\e)\,.
+\end{equation*}
+
+\emph{Step 1: The interior.} By~\eqref{e.update} and the definition of~$P_j$ we have
+\begin{equation*}
+F_j=A\bigl(\nabla_x(v_j+K_j)+\e^{-1}\nabla_yK_{j+1}\bigr)\,.
+\end{equation*}
+The flux of $w_{\mathrm{in}}$ is therefore
+\begin{equation*}
+A(\tfrac x\e)\nabla w_{\mathrm{in}}=\sum_{j=0}^{L-1}F_j+A\nabla_x(v_L+K_L)\,,
+\end{equation*}
+evaluated at $y=\frac x\e$. Since $\e\nabla$ acts as $\nabla_y+\e\nabla_x$, the sum telescopes by~\eqref{e.fluxid}, and
+\begin{equation*}
+\e^2\dv A(\tfrac x\e)\nabla w_{\mathrm{in}}+\e^2f=\e^2\dv_xF_{L-1}+\e(\nabla_y+\e\nabla_x)\cdot A\nabla_x(v_L+K_L)\,.
+\end{equation*}
+With $s=q^3+\delta$ and $\e/s\le q$, the first term is at most $C(\e/s)^2q^{L-1}$ by~\eqref{e.ind}, and the second one at most $C(\e/s)q^L$. The same bounds hold for the derivatives $\e\nabla$.
+
+\emph{Step 2: The layers.} Consider one piece~$\alpha$ with $l=l(\alpha)$. Since $DW_j=DZ_j$, by~\eqref{e.layer}
+\begin{equation*}
+A(y)(D+R)\sum_{j=l}^LZ_j=\sum_{j=l}^LQ_j+A(y)RZ_L\,.
+\end{equation*}
+We take the divergence with respect to $D+R$. By~\eqref{e.layer} the sum telescopes again, and there remains
+\begin{equation*}
+R\cdot Q_L+(D+R)\cdot A(y)RZ_L\,.
+\end{equation*}
+By Lemma~\ref{l.chain} and~\eqref{e.indl} this is at most $C\rho q^L\le Cq^{L+1}$ in every norm $|\cdot|_r$, and by~\eqref{e.chain} the same holds for the derivatives $\e\nabla$ of the corresponding function of~$x$. If a derivative acts on the cutoff function~$\zeta(\delta)$, then $\delta\ge\frac14r_0$ and $t/T\ge r_0/(4\e T)\ge\tfrac14r_0q^{-3}$, since $\e T\le q^3$. There all layers are bounded by $Cq^{3M}$ for any~$M$. The number of pieces which contribute at a given point is bounded, and this proves the estimate. By Lemma~\ref{l.term}, $w_L=u$ on~$\Sigma$, and $1-\eta=0$ there.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{t.main}]
+By Proposition~\ref{p.exist} we can extend the given admissible family to one up to the order
+\begin{equation*}
+L=J+2d+16\,.
+\end{equation*}
+The new constant~$H$ depends only on the given one and on $J$, $d$ and~$\Omega$, and the new constant~$H_i$ only on the given one with the same index and on $i$, $d$ and~$\Omega$. So the constants below depend only on the quantities which are listed in the theorem. The functions in the recursion up to order~$J$ do not depend on this extension. They exist by Proposition~\ref{p.induction}, and Lemma~\ref{l.term} gives~\eqref{e.mainV} and the boundary values of~$w_J$.
+
+Let $w_*$ be as in Lemma~\ref{l.res} and $e=u-w_*$. This function vanishes on~$\Sigma$. By the energy estimate, Poincar\'e's inequality and Lemma~\ref{l.res} we have $\|e\|_{L^2(\Omega)}\le C\e^{-2}q^{L+1}$. In balls of radius~$\e$ the coefficients $A(\frac x\e)$ vary on the length of the radius, and~\eqref{e.local} gives
+\begin{equation*}
+\sum_{i\le a}\e^i|\nabla^ie|\le C\bigl(\e^{-d/2}\|e\|_{L^2(\Omega)}+q^{L+1}\bigr)\le C\e^{-2-d/2}q^{L+1}\,.
+\end{equation*}
+In $[e]_a$ there is an additional factor of at most $(\e+\delta)/\e\le C\e^{-1}$, and thus
+\begin{equation*}
+[e]_a\le C\e^{-3-d/2}q^{L+1}=Cq^{L+1-12-2d}=Cq^{J+5}\,.
+\end{equation*}
+This crude estimate suffices because $L$ is large. Finally,
+\begin{equation*}
+u-w_J=e+\sum_{j=J+1}^LV_j-(1-\eta(\tfrac\delta\e))K_{L+1}(x,\tfrac x\e)\,,
+\end{equation*}
+and by Lemma~\ref{l.term} the terms on the right-hand side are at most $Cq^{J+1}$ in the sense of~$[\cdot]_a$. This proves the first estimate in~\eqref{e.mainu}. For the second one let $\delta(x)\le\e$. By the first estimate with $\max\{a,1\}$ instead of~$a$ the gradient of $u-w_J$ is at most $Cq^{J+1}\e^{-1}$, and $u-w_J$ vanishes at the point of~$\Sigma$ closest to~$x$. We integrate along the segment between the two points, which is contained in~$\overline\Omega$.
+\end{proof}
+
+\section{Norms of the gradient}\label{s.lr}
+
+\begin{proof}[Proof of Corollary~\ref{c.lr}]
+Let $h=\e/(\e+\delta)$. By~\eqref{e.introg}, $|\nabla^i(u-w_J)|\le C\e^{(J+1)/4}\e^{-i}h$, and it suffices to show that $\|h\|_{L^r(\Omega)}\le C\ell_r\e^{1/r}$ with $C$ independent of~$r$. For $r=\infty$ this is $h\le1$. By~\eqref{e.strip} the set $\{\delta<s\}$ has measure at most $Cs$, and so for $0<\tau<1$
+\begin{equation*}
+|\{h>\tau\}|\le\min\bigl\{|\Omega|,C\e(\tau^{-1}-1)\bigr\}\,.
+\end{equation*}
+Integration over~$\tau$ gives $\int_\Omega h\le C\e(1+\log\frac1\e)$, and for $1<r<\infty$ we have $\int_\Omega h^r\le\int_\Omega h$ and
+\begin{equation*}
+\int_\Omega h^r=\int_0^1r\tau^{r-1}|\{h>\tau\}|\,d\tau\le C\e r\int_0^1\tau^{r-2}(1-\tau)\,d\tau=\frac{C\e}{r-1}\,.
+\end{equation*}
+The estimate of $u-w_J$ itself follows from~\eqref{e.introv}.
+\end{proof}
+
+The logarithm for $r=1$ comes from the region behind the layer. If one more term of the expansion is computed, then the logarithm can be omitted: since $q(1+\log\frac1\e)$ is bounded, the norm of $\nabla^i(u-w_{J+1})$ in $L^1(\Omega)$ is at most $C\e^{(J+1)/4+1-i}$.
+
+\begin{proof}[Proof of Proposition~\ref{p.rel}]
+Here the constants may also depend on $f$, $g$ and~$p_0$. Let $\mathcal P$ be the plane $\{v:v\cdot n(p_0)=0\}$.
+
+\emph{Step 1: Points with a large gradient.} For every $y\in\R^d$ there are $s,w\in\mathcal P$ with $\partial_yg(p_0,y+s)w\ne0$, since otherwise the function in the assumption would be constant for this~$y$. By periodicity and compactness there are $\beta>0$ and~$C$ such that for every~$y$ they can be chosen with
+\begin{equation*}
+|s|\le C\,,\qquad|w|\le1\,,\qquad|\partial_yg(p_0,y+s)w|\ge\beta\,.
+\end{equation*}
+On $\mathcal P$ the derivative $d\pi(p_0)$ is the identity. For small $\gamma>0$ we therefore have
+\begin{equation}\label{e.foot}
+|\pi(x)-\pi(x')-(x-x')|\le C\gamma|x-x'|\qquad\text{if }x,x'\in B_\gamma(p_0)\text{ and }x-x'\in\mathcal P\,.
+\end{equation}
+Let $z\in\mathcal P$ with $|z|\le\frac\gamma2$. We choose $s$ and~$w$ for $y=\frac1\e\pi(p_0+z)$, and let $x=p_0+z+\e s$ and $p=\pi(x)$. If $\e$ is small, depending on~$\gamma$, then $x\in B_\gamma(p_0)$, and by~\eqref{e.foot}
+\begin{equation*}
+|p-\pi(p_0+z)|\le C\e\,,\qquad\frac p\e=y+s+O(\gamma)\,.
+\end{equation*}
+Near~$x$ we have $u\circ\pi=g(\pi,\frac\pi\e)$, and we differentiate this identity at~$x$ in the direction~$w$. Since $p=p_0+O(\gamma)$ and $d\pi(x)w=w+O(\gamma)$, we get
+\begin{equation*}
+\e\nabla u(p)\,d\pi(x)w=\partial_yg(p,\tfrac p\e)\,d\pi(x)w+O(\e)=\partial_yg(p_0,y+s)w+O(\gamma+\e)\,.
+\end{equation*}
+We fix $\gamma$ so small that $C\gamma\le\frac12$ in~\eqref{e.foot}, that $|d\pi(x)w|\le2$, and that for small~$\e$ the error is at most~$\frac\beta2$. Then $\e|\nabla u(p)|\ge b_0$ with $b_0=\frac\beta4$.
+
+\emph{Step 2: A set of measure of order $\e$.} We apply Theorem~\ref{t.main} with $J=0$ and $a=2$ to a family from Proposition~\ref{p.exist}. The bounds for $V_0$ and for $u-w_0$ show that $\e^2|\nabla^2u|\le C_2$ on~$\overline\Omega$. Let $c_2=b_0/(2C_2)$. Let $C_3$ be a large constant, and consider the points $z$ with $|z|\le\frac\gamma2$ of a cubic lattice in~$\mathcal P$ with mesh size~$C_3\e$. For small~$\e$ their number is at least $c_3\e^{1-d}$ with a constant $c_3>0$. For each of them let $p_z\in\Sigma$ be the point~$p$ from Step~1. By~\eqref{e.foot} and the choice of~$\gamma$ the distance between two of the points $\pi(p_0+z)$ is at least $\frac12C_3\e$. So the distance between two of the points~$p_z$ is at least $\frac12C_3\e-C\e\ge2c_2\e$, if $C_3$ is large. Consider the balls with radius $\frac12c_2\e$ which touch $\Sigma$ at the points~$p_z$ from inside. They are disjoint, and for small~$\e$ they are contained in~$\Omega$. Every point of such a ball has distance at most $c_2\e$ from~$p_z$, and hence
+\begin{equation*}
+\e|\nabla u|\ge b_0-\e\cdot C_2\e^{-2}\cdot c_2\e=\tfrac12b_0
+\end{equation*}
+in these balls. Their union has measure at least $c_1\e$ for some $c_1>0$, and it follows that
+\begin{equation*}
+\|\nabla u\|_{L^r(\Omega)}\ge\tfrac12b_0\e^{-1}(c_1\e)^{1/r}\ge\tfrac12b_0\min\{1,c_1\}\,\e^{1/r-1}\,.
+\end{equation*}
+The second estimate of the proposition follows from this and from Corollary~\ref{c.lr} with $i=1$.
+\end{proof}
+
+\section{Two examples with a flat piece}\label{s.flat}
+
+\begin{proof}[Proof of Proposition~\ref{p.flat}]
+Let $\Omega\subset\R^2$ be a smooth bounded convex domain whose boundary contains a segment, let $n$ be the normal of the segment, and let $e$ be a unit vector orthogonal to~$n$. Let $\xi$ be a smooth function on~$\R^2$ with $0\le\xi\le1$. On~$\Sigma$ it vanishes outside of the interior of the segment, and it is not identically zero there. Let $x_0\in\Omega$. For $\tau\ge0$ let $w_\tau$ be the harmonic function in~$\Omega$ with the boundary values $\xi(p)\cos(\tau\,p\cdot e)$, and let $\psi(\tau)=w_\tau(x_0)$. By the maximum principle
+\begin{equation*}
+\psi(0)>0\,,\qquad|\psi(\tau)|\le1\,,\qquad|\psi(\tau)-\psi(0)|\le C\tau\,.
+\end{equation*}
+
+\emph{(i)} Let $n=e_1$, let the segment be contained in the line $\{x_1=1\}$, and let $g(p,y)=\xi(p)\cos(2\pi y_1)$. Then $u_\e(p)=\xi(p)\cos\frac{2\pi}\e$ on~$\Sigma$, and therefore $u_\e(x_0)=\cos(\frac{2\pi}\e)\,\psi(0)$. This has no limit.
+
+\emph{(ii)} Let $N_j=10^{j!}$ and $\vartheta=\sum_{i\ge2}10^{-i!}$, and let $n$ be the unit vector in the direction $(1,\vartheta)$. Let the segment be contained in the line $\{x\cdot n=0\}$, so that $x\cdot n<0$ in~$\Omega$. The number~$\vartheta$ is irrational.
+
+We claim that $|\psi(\tau)|\le C/\tau$ for $\tau\ge1$. The function $z(x)=\xi(x)\,e^{\tau x\cdot n}\cos(\tau x\cdot e)$ has the same boundary values as~$w_\tau$. The product of the last two factors is harmonic, and hence $|\Delta z|\le C\tau e^{\tau x\cdot n}$. The function $b(x)=\tau^{-1}(1-e^{\tau x\cdot n})$ is nonnegative on~$\overline\Omega$, and $-\Delta b=\tau e^{\tau x\cdot n}$. By the maximum principle $|w_\tau-z|\le Cb\le C/\tau$ in~$\Omega$. Since $|z(x_0)|\le e^{\tau x_0\cdot n}\le C/\tau$, this proves the claim.
+
+For $j\ge2$ consider the integer vectors
+\begin{equation*}
+k_j=N_j\Bigl(1,\sum_{i=2}^j10^{-i!}\Bigr)\,,\qquad\mu_j=|k_j\cdot e|\,.
+\end{equation*}
+Then $|k_j|\le2N_j$, and since $N_j10^{-(j+1)!}=N_j^{-j}$ we have $\frac12N_j^{-j}\le\mu_j\le2N_j^{-j}$. Let
+\begin{equation*}
+g(p,y)=\xi(p)\sum_{j\ge2}a_j\cos(2\pi k_j\cdot y)\,,\qquad a_j=N_j^{-\sqrt j}\,.
+\end{equation*}
+This series converges together with all derivatives. On the segment $p=(p\cdot e)e$ and $k_j\cdot\frac p\e=\pm\frac{\mu_j}\e\,p\cdot e$. The boundary values of the sum of the first terms differ from those of~$u_\e$ by at most the sum of the remaining~$a_j$, and so the maximum principle gives
+\begin{equation*}
+u_\e(x_0)=\sum_{j\ge2}a_j\,\psi\Bigl(\frac{2\pi\mu_j}\e\Bigr)\,.
+\end{equation*}
+As $\e\to0$ every term tends to zero, and since $\sum_ja_j<\infty$ we get $u_\e(x_0)\to0$.
+
+Now let $\e_j=N_j^{-j/2}$. For the term with index~$j$ we have $\mu_j/\e_j\to0$, and so it is $a_j(\psi(0)+o(1))$. For $2\le i<j$ we have $\mu_i^{-1}\le2N_i^i\le2N_{j-1}^{j-1}\le2N_j$, and hence $|\psi(2\pi\mu_i/\e_j)|\le CN_j^{1-j/2}$. The sum of the terms with $i>j$ is at most $2a_{j+1}$, and $a_{j+1}=N_j^{-(j+1)^{3/2}}$. Both contributions are $o(a_j)$. It follows that $u_{\e_j}(x_0)/a_j\to\psi(0)>0$, whereas $a_j\e_j^{-\gamma}=N_j^{\gamma j/2-\sqrt j}\to\infty$ for every $\gamma>0$.
+\end{proof}
+
+In both examples the expansion applies, with a fixed order and with fixed constants $H,H_i,\sigma$ as $\e\to0$. Since $\chi=0$ and $f=0$, all functions $K_i$ are zero. In the first example let $\alpha$ be a piece which meets the support of~$\xi$. Then $T_\alpha|P_{\nu_\alpha}e_1|\le Hq$ by~\eqref{e.ad1}, and for small~$\e$ this contradicts~\eqref{e.ad2} unless $P_{\nu_\alpha}e_1=0$. So $e_1$ is a free mode, all functions $Z_{i\alpha}$ and $Q_{i\alpha}$ are zero, $v_0$ is equal to~$u_\e$, and all further terms vanish. In the second one let $\e=\e_j$, so that $q=N_j^{-j/8}$ and $T_\alpha\le N_j^{j/8}$. For a piece which meets the support of~$\xi$
+\begin{equation*}
+T_\alpha|P_{\nu_\alpha}k_j|\le T_\alpha|P_nk_j|+2T_\alpha|k_j|\,|n-\nu_\alpha|\le2N_j^{j/8-j}+4H\,N_j^{1-j/8}\,,
+\end{equation*}
+and if $j$ is large, then this is smaller than $H^{-1}|k_j|^{-\sigma}$. By~\eqref{e.ad2} the mode $k_j$ is free, although it is not orthogonal to the segment. The function $a_j\xi(p)\cos(2\pi k_j\cdot\frac p\e)$, which varies slowly along the boundary, is then a part of the boundary values of~$v_0$.
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.15em}
+\bibitem{ADN} S.~Agmon, A.~Douglis and L.~Nirenberg, \emph{Estimates near the boundary for solutions of elliptic partial differential equations satisfying general boundary conditions II}, Comm.\ Pure Appl.\ Math.\ 17 (1964), 35--92.
+\bibitem{A} H.~Aleksanyan, \emph{Regularity of boundary data in periodic homogenization of elliptic systems in layered media}, Manuscripta Math.\ 154 (2017), 225--256.
+\bibitem{ASS} H.~Aleksanyan, H.~Shahgholian and P.~Sj\"olin, \emph{Applications of Fourier analysis in homogenization of Dirichlet problem II. $L^p$ estimates}, Arch.\ Ration.\ Mech.\ Anal.\ 215 (2015), 65--87.
+\bibitem{AA} G.~Allaire and M.~Amar, \emph{Boundary layer tails in periodic homogenization}, ESAIM Control Optim.\ Calc.\ Var.\ 4 (1999), 209--243.
+\bibitem{BL} S.~Armstrong, \emph{boundary-layers: a Lean 4 formalization of boundary layers in periodic homogenization}, 2026, \url{https://github.com/scottnarmstrong/boundary-layers}.
+\bibitem{AKMP} S.~Armstrong, T.~Kuusi, J.-C.~Mourrat and C.~Prange, \emph{Quantitative analysis of boundary layers in periodic homogenization}, Arch.\ Ration.\ Mech.\ Anal.\ 226 (2017), 695--741.
+\bibitem{AL} M.~Avellaneda and F.-H.~Lin, \emph{Compactness methods in the theory of homogenization}, Comm.\ Pure Appl.\ Math.\ 40 (1987), 803--847.
+\bibitem{F} W.~M.~Feldman, \emph{Homogenization of the oscillating Dirichlet boundary condition in general domains}, J.\ Math.\ Pures Appl.\ 101 (2014), 599--622.
+\bibitem{GVM1} D.~G\'erard-Varet and N.~Masmoudi, \emph{Homogenization in polygonal domains}, J.\ Eur.\ Math.\ Soc.\ 13 (2011), 1477--1503.
+\bibitem{GVM2} D.~G\'erard-Varet and N.~Masmoudi, \emph{Homogenization and boundary layers}, Acta Math.\ 209 (2012), 133--178.
+\bibitem{MV} S.~Moskow and M.~Vogelius, \emph{First-order corrections to the homogenised eigenvalues of a periodic composite medium. A convergence proof}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A 127 (1997), 1263--1299.
+\bibitem{P} C.~Prange, \emph{Asymptotic analysis of boundary layer correctors in periodic homogenization}, SIAM J.\ Math.\ Anal.\ 45 (2013), 345--387.
+\bibitem{SZ1} Z.~Shen and J.~Zhuge, \emph{Boundary layers in periodic homogenization of Neumann problems}, Comm.\ Pure Appl.\ Math.\ 71 (2018), 2163--2219.
+\bibitem{SZ2} Z.~Shen and J.~Zhuge, \emph{Regularity of homogenized boundary data in periodic homogenization of elliptic systems}, J.\ Eur.\ Math.\ Soc.\ 22 (2020), 2751--2776.
+\bibitem{Z} J.~Zhuge, \emph{Homogenization and boundary layers in domains of finite type}, Comm.\ Partial Differential Equations 43 (2018), 549--584.
+\end{thebibliography}}
+\end{document}

@@ -6,7 +6,7 @@ The correspondence below was made by reading the mathematical texts and the Lean
 
 ## By paper
 
-The numbers are those of the arXiv versions listed in [Sources](sources.md). The Lean setting uses smooth periodic coefficients and smooth bounded uniformly convex domains, with a quantitative supporting-plane inequality in place of ordinary strict convexity. The outward normal and inward depth conventions apply throughout. Some entries give only the part of a paper result needed in the proof. Section references refer to [the proof](proof.md).
+This section concerns AKMP, SZ16 and SZ17; the note and the expansion have their own sections at the end. The numbers are those of the arXiv versions listed in [Sources](sources.md). The Lean setting uses smooth periodic coefficients and smooth bounded uniformly convex domains, with a quantitative supporting-plane inequality in place of ordinary strict convexity. The outward normal and inward depth conventions apply throughout. Some entries give only the part of a paper result needed in the proof. Section references refer to [the proof](proof.md).
 
 | Paper and result | Lean statement | Comparison |
 |---|---|---|
@@ -79,7 +79,7 @@ The numbers are those of the arXiv versions listed in [Sources](sources.md). The
 
 ## By section of the proof
 
-The 273 background statements for the three papers occur once in this table. Shared ingredients are listed under one subsection. Main theorems are listed above, and the statements for the note below. Section numbers follow [the proof](proof.md).
+The 273 background statements for the three papers occur once in this table. Shared ingredients are listed under one subsection. Main theorems are listed above, and the statements for the note and for the expansion below. Section numbers follow [the proof](proof.md).
 
 | Section | Lean statement | Role |
 |---|---|---|
@@ -440,3 +440,68 @@ The three Lean main results correspond to the two theorems of the note. They use
 | §7, (7.2) | [`KinkNeumannDataBounds.Stmt`](../BoundaryLayers/Statements/Kink/DataBounds.lean) | At good normals with $`n_i\ge 3/4`$, the negative selected entry is nonnegative and at most $`\rho/25`$, and is at least $`\rho/1000`$ when the absolute value of $`n_j`$ is at least $`\rho/2`$. |
 | §7 | [`KinkBallNormal.Stmt`](../BoundaryLayers/Statements/Kink/Geometry.lean) | The boundary and outward normal for every domain with unit ball interior. |
 | §7 | [`KinkSphereNoDerivative.Stmt`](../BoundaryLayers/Statements/Kink/Geometry.lean) | Opposite tangential cones exclude a derivative for any surface-almost-everywhere equal representative. |
+
+## The expansion paper
+
+The numbers are those of [Boundary layers to all orders in periodic homogenization](../../paper/boundary-layers-to-all-orders.pdf). The Lean setting uses smooth bounded domains without convexity. The comparison of this section was made by reading the paper and the Lean statements, as above. See [the main theorems](theorems.md) and [the differences](differences.md).
+
+| Paper and result | Lean statement | Comparison |
+|---|---|---|
+| Theorem 1.1 | [`Expansion.AllOrders.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | The whole theorem for given coefficients and data. The dependence of the constants is in `Expansion.Bounds.Stmt`. |
+| Section 2.1, normal coordinates | [`Expansion.CollarExists.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | Normal coordinates and cutoffs exist for every smooth domain with $`d\ge2`$. |
+| Section 2.1, cell correctors | [`Expansion.CorrectorExists.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | Existence and uniqueness of the smooth periodic correctors with mean zero. |
+| The problem (1.2) | [`Expansion.SolutionExists.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | Existence and uniqueness of the classical solution for every $`\varepsilon\gt0`$. |
+| Proposition 2.2, existence | [`Expansion.AdmissibleExists.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | Constants independent of $`\varepsilon`$, $`\sigma=1`$, nonnegative weights, rational vectors. |
+| Proposition 2.2, extension | [`Expansion.AdmissibleExtend.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | Every admissible family is the restriction of one of higher order, with the bounds $`\max\{H_i,C_i\}`$. |
+| Theorem 2.3, existence and uniqueness | [`Expansion.Solvable.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | The recursion has a solution, its functions are smooth, the layers decay rapidly, and the choice of the pieces determines all functions. This holds for every $`\varepsilon\in(0,1)`$. |
+| Theorem 1.1; Theorem 2.3, estimates | [`Expansion.Bounds.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | All derivatives up to a given order, in the open domain, for every admissible choice. Bounds for the data enter through a factor $`N`$. |
+| Corollary 1.2 | [`Expansion.LrBounds.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | All $`r\in[1,\infty]`$ with a constant independent of $`r`$. |
+| Proposition 1.3, lower bound | [`Expansion.GradientLower.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | Gradient of the solution in $`L^r`$ for oscillating data. |
+| Proposition 1.3, relative error | [`Expansion.RelativeError.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | With the constant $`CN/c_0`$, for every constant $`c_0`$ in a lower bound for the gradient. |
+| Proposition 1.4 (i) | [`Expansion.FlatNoLimit.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | No limit at a flat piece with normal $`e_1`$. |
+| Proposition 1.4 (ii) | [`Expansion.FlatNoRate.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean) | Limit zero and no algebraic rate at a flat piece with an irrational direction. |
+
+### By section of the expansion paper
+
+The 36 background statements of the expansion occur once in this table. The main statements are listed above. Section numbers are those of the expansion paper.
+
+Some of the known facts in Section 4.3 were already part of the library: in (I) the local estimates in balls are [`LocalSmoothEstimate.Stmt`](../BoundaryLayers/Statements/Found/Estimates.lean), fact (II) consists of [`TorusPeriodicSolve.Stmt`, `TorusPeriodicUnique.Stmt` and `TorusPeriodicBounds.Stmt`](../BoundaryLayers/Statements/Cell/Solve.lean), and fact (III) is [`LipPatchLipschitz.Stmt`](../BoundaryLayers/Statements/Lip/Iteration.lean), which holds for balls and for half-spaces, with no upper bound for the radius.
+
+| Section | Lean statement | Role |
+|---|---|---|
+| §2, (2.6) | [`Expansion.LayerChain.Stmt`](../BoundaryLayers/Statements/Expansion/Layers.lean) | The physical gradient acts on a layer as $`D+R`$. |
+| §2.3, Step 1 | [`Expansion.LayerUnique.Stmt`](../BoundaryLayers/Statements/Expansion/Layers.lean) | One step of the recursion on a piece has at most one solution. |
+| §3, Lemma 3.1 | [`Expansion.Rounding.Stmt`](../BoundaryLayers/Statements/Expansion/Choices.lean) | A rational direction near a given one with lower bounds for the projected lattice vectors. |
+| §3, Proposition 2.2 | [`Expansion.BoundaryPartition.Stmt`](../BoundaryLayers/Statements/Expansion/Choices.lean) | Partitions of unity on the boundary at every length, with bounded overlap. |
+| §3, Proposition 2.2 | [`Expansion.Extension.Stmt`](../BoundaryLayers/Statements/Expansion/Choices.lean) | Extension of an admissible family, with the new bounds $`\max\{H_i,C_i\}`$. |
+| §4.2, Lemma 4.1 (i) | [`Expansion.DefectBound.Stmt`](../BoundaryLayers/Statements/Expansion/Layers.lean) | The operator $`R`$ gains the factor $`q/T`$. |
+| §4.2, Lemma 4.1 | [`Expansion.DefectRapid.Stmt`](../BoundaryLayers/Statements/Expansion/Layers.lean) | $`D`$ and $`R`$ preserve rapid decay. |
+| §4.2, Lemma 4.1 (ii) | [`Expansion.FreeTrace.Stmt`](../BoundaryLayers/Statements/Expansion/Layers.lean) | A free function on the curved boundary varies on the length $`q^3T`$. |
+| §4.3, (I) | [`Expansion.DomainSolve.Stmt`](../BoundaryLayers/Statements/Expansion/Domain.lean) | Classical solvability of the Dirichlet problem. |
+| §4.3, (I) | [`Expansion.DomainPoincare.Stmt`](../BoundaryLayers/Statements/Expansion/Domain.lean) | Poincaré inequality in balls centered on the boundary. |
+| §4.3, (I) | [`Expansion.DomainLocal.Stmt`](../BoundaryLayers/Statements/Expansion/Domain.lean) | Local estimates of all derivatives up to the boundary. |
+| §4.3, (II) | [`Expansion.CellParameter.Stmt`](../BoundaryLayers/Statements/Expansion/HalfSpace.lean) | Cell problems with data which depend smoothly on a parameter. |
+| §4.3, (IV) | [`Expansion.HalfSolve.Stmt`](../BoundaryLayers/Statements/Expansion/HalfSpace.lean) | Half-space solutions for every normal, with bounds independent of it. |
+| §4.3, (IV) | [`Expansion.HalfUnique.Stmt`](../BoundaryLayers/Statements/Expansion/HalfSpace.lean) | Uniqueness in the energy class. |
+| §4.3, (IV) | [`Expansion.HalfSup.Stmt`](../BoundaryLayers/Statements/Expansion/HalfSpace.lean) | Bounds for the values and the gradient of homogeneous solutions. |
+| §4.3, parameters | [`Expansion.HalfParameter.Stmt`](../BoundaryLayers/Statements/Expansion/HalfSpace.lean) | Smooth dependence of half-space solutions on a parameter. |
+| §5, Lemma 5.1 | [`Expansion.AdjointBound.Stmt`](../BoundaryLayers/Statements/Expansion/Domain.lean) | The solution for a source near one point, away from this point. |
+| §5, Proposition 5.2 | [`Expansion.StripVolume.Stmt`](../BoundaryLayers/Statements/Expansion/Domain.lean) | Volume of thin boundary strips in balls. |
+| §5, Proposition 5.2 | [`Expansion.BulkSup.Stmt`](../BoundaryLayers/Statements/Expansion/Domain.lean) | A supremum bound for a source which is large near the boundary. |
+| §6, Proposition 6.1 | [`Expansion.LayerColumn.Stmt`](../BoundaryLayers/Statements/Expansion/Layers.lean) | All layers of one piece, of size $`q^n`$. |
+| §6.1, Lemma 6.2 | [`Expansion.HalfDecay.Stmt`](../BoundaryLayers/Statements/Expansion/HalfSpace.lean) | Free limit and decay on the depth $`T`$, without parameter. |
+| §6.1, Lemma 6.2 | [`Expansion.LayerFirst.Stmt`](../BoundaryLayers/Statements/Expansion/Layers.lean) | The first layer on a piece. |
+| §6.2, Lemma 6.3 | [`Expansion.WeightedEnergy.Stmt`](../BoundaryLayers/Statements/Expansion/HalfSpace.lean) | Weighted energy estimate, one factor $`T`$ per power of the depth. |
+| §6.2, Lemma 6.3 | [`Expansion.ForcedDecay.Stmt`](../BoundaryLayers/Statements/Expansion/HalfSpace.lean) | Limit and decay for a source of depth $`T`$. |
+| §6.3, Lemma 6.4 | [`Expansion.CenterGradient.Stmt`](../BoundaryLayers/Statements/Expansion/HalfSpace.lean) | Gradient at the center of a ball for an equation with a source. |
+| §6.4, Proposition 6.5 | [`Expansion.LayerNext.Stmt`](../BoundaryLayers/Statements/Expansion/Layers.lean) | The next layer is smaller by the factor $`q`$. |
+| §7, Proposition 7.1 | [`Expansion.StageLayers.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | The induction step for the layers. |
+| §7, (boundary values) | [`Expansion.StageTrace.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | The boundary values of $`v_j`$. |
+| §7, (cells) | [`Expansion.StageCells.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | The cell functions of order $`j\ge1`$. |
+| §7, Proposition 7.1 | [`Expansion.StageInterior.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | The induction step for the functions in the domain. |
+| §7, Proposition 7.1 | [`Expansion.FluxFacts.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | The two identities for the fluxes. |
+| §7, Proposition 7.1 | [`Expansion.RecursionBounds.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | All estimates of the recursion. |
+| §8.1, Lemma 8.1 | [`Expansion.TermBounds.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | Estimates and boundary values of the terms. |
+| §8.2, Lemma 8.2 | [`Expansion.Residual.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | The equation for the expansion without its last cell function. |
+| §8.3 | [`Expansion.DomainEnergy.Stmt`](../BoundaryLayers/Statements/Expansion/Domain.lean) | Energy inequality for functions with zero boundary values, and the estimates which follow from it. |
+| §8.3 | [`Expansion.Restriction.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | The functions up to order $`J`$ do not depend on the pieces of higher order. |

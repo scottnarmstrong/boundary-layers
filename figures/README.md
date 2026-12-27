@@ -12,6 +12,8 @@ In the film of the half-plane which turns, the point on the right is the value a
 
 **The disk** ([`disk.py`](src/disk.py)). The equation in the unit disk is solved with finite volumes in polar coordinates, with 16 cells on the length $\varepsilon$ in the direction of the radius, and a similar resolution along the circles. The limit is the harmonic function whose boundary values are the homogenized data, computed from the layers for 1024 directions.
 
+**The expansion** ([`expansion.py`](src/expansion.py)). For the picture of the last paper the coefficients are constant, $A=I$, and the boundary values on the unit circle are $a(p) e^{2\pi iy_1}$ with $a=1+0.3\cos\varphi+0.2\sin2\varphi$ at the angle $\varphi$. Then the equations for the layers are ordinary differential equations in $t$, and the other terms are harmonic functions in the disk, which are computed with the fast Fourier transform.
+
 | Picture | Program | |
 |---|---|---|
 | `convergence.gif` | [`convergence.py`](src/convergence.py) | the solution in the disk and its limit |
@@ -24,13 +26,14 @@ In the film of the half-plane which turns, the point on the right is the value a
 | `two-normals.png` | [`two_normals.py`](src/two_normals.py) | two half-planes in one medium |
 | `flares.png` | [`flares.py`](src/flares.py) | the difference between the solution and its limit |
 | `cover.png` | [`cover.py`](src/cover.py) | an illustration of the cover of the boundary |
+| `layer.png` | [`layer.py`](src/layer.py) | the gradient in the layer and the error of the expansion |
 | `proof-map.svg` | [`tikz/proof-map.tex`](src/tikz/proof-map.tex) | drawn with TikZ |
 
 The programs need Python with numpy, scipy, matplotlib and Pillow. The films need some minutes on a machine with many cores. The proof map needs LaTeX and dvisvgm. Computed data are kept in `src/cache`; delete this folder if you change a program. The environment variable `WORKERS` limits the number of processes.
 
 ```bash
 cd src
-for p in halfplanes torus density cover flares; do python3 $p.py ../$p.png; done
+for p in halfplanes torus density cover flares layer; do python3 $p.py ../$p.png; done
 for p in data depth; do python3 $p.py ../$p.svg; done
 python3 two_normals.py ../two-normals.png
 python3 turning.py ../turning.gif

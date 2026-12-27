@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Comparator.Expansion.Challenge",
+  "solution_module": "Comparator.Expansion.Solution",
+  "theorem_names": [
+    "BoundaryLayersComparator.Expansion.AllOrders.proof",
+    "BoundaryLayersComparator.Expansion.CollarExists.proof",
+    "BoundaryLayersComparator.Expansion.CorrectorExists.proof",
+    "BoundaryLayersComparator.Expansion.SolutionExists.proof",
+    "BoundaryLayersComparator.Expansion.AdmissibleExists.proof",
+    "BoundaryLayersComparator.Expansion.AdmissibleExtend.proof",
+    "BoundaryLayersComparator.Expansion.Solvable.proof",
+    "BoundaryLayersComparator.Expansion.Bounds.proof",
+    "BoundaryLayersComparator.Expansion.LrBounds.proof",
+    "BoundaryLayersComparator.Expansion.GradientLower.proof",
+    "BoundaryLayersComparator.Expansion.RelativeError.proof",
+    "BoundaryLayersComparator.Expansion.FlatNoLimit.proof",
+    "BoundaryLayersComparator.Expansion.FlatNoRate.proof"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

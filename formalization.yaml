@@ -4,12 +4,13 @@ version: "v0.4"
 project:
   name: "Boundary layers in periodic homogenization"
   description: >-
-    A Lean 4 / Mathlib formalization of the main theorems of four papers on elliptic systems with periodic
-    coefficients and oscillating boundary data, in smooth uniformly convex domains of dimension d >= 2: Armstrong,
+    A Lean 4 / Mathlib formalization of the main theorems of five papers on elliptic systems with periodic
+    coefficients and oscillating boundary data in dimension d >= 2, in smooth uniformly convex domains or, for the fifth paper, in smooth bounded domains: Armstrong,
     Kuusi, Mourrat and Prange (AKMP, arXiv:1607.06716), and Shen and Zhuge (SZ16, arXiv:1610.05273, and SZ17,
     arXiv:1707.03160). It proves the homogenization of the Dirichlet and Neumann problems with convergence rates, a
     higher-order rate for the Neumann problem, and the W^{1,p} regularity of the homogenized boundary data and Hoelder regularity of their representatives.
     The fourth paper is a short note in this repository, Homogenized boundary data are Lipschitz: the data are in W^{1,infinity}, and an example shows that in general they are not C^1.
+    The fifth paper is in this repository as well, Boundary layers to all orders in periodic homogenization: an expansion of the solution of the Dirichlet problem and of its derivatives, up to the boundary and to every order.
   authors:
     - "Scott Armstrong"
   responsible_maintainers:
@@ -58,6 +59,13 @@ sources:
     relationship: "formalizes"
     note: "The note has no author line. See the statement on the use of AI. Independent AI reviewers examined the mathematical argument."
     license: "all rights reserved; not covered by the Apache-2.0 license of the code"
+  - title: "Boundary layers to all orders in periodic homogenization"
+    authors: ["not listed; see the statement on the use of AI"]
+    type: "article"
+    location: "paper/boundary-layers-to-all-orders.pdf, Theorems 1.1 and 2.3, Corollary 1.2, Propositions 1.3, 1.4 and 2.2"
+    relationship: "formalizes"
+    note: "The paper has no author line. See the statement on the use of AI. The differences between the formal statements and those of the paper are listed in lean/docs/differences.md. Independent AI reviewers examined the text."
+    license: "all rights reserved; not covered by the Apache-2.0 license of the code"
 
 related_formalizations:
   - id: "https://github.com/scottnarmstrong/KAM-dev"
@@ -66,8 +74,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete for the fourteen library theorems and their fourteen comparator solution wrappers. The counts exclude
-    fourteen intentional sorry declarations in the Challenge files. The background results used are proved as well.
+    Complete for the twenty-seven library theorems and their twenty-seven comparator solution wrappers. The counts exclude
+    twenty-seven intentional sorry declarations in the Challenge files. The background results used are proved as well.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -156,6 +164,84 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/Comparator/Lipschitz/comparator.json"
       literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.AllOrders.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.CollarExists.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Collar/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.CorrectorExists.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Flat/Corrector.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.SolutionExists.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.AdmissibleExists.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Admissible/Exists.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.AdmissibleExtend.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.Solvable.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.Bounds.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.LrBounds.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.GradientLower.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.RelativeError.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.FlatNoLimit.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Flat/NoLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Expansion.FlatNoRate.proof"
+      file: "lean/BoundaryLayers/Proofs/Expansion/Assembly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
     - declaration: "BoundaryLayersComparator.AKMP.Theorem11.proof"
       file: "lean/Comparator/AKMP/Solution.lean"
       sorry_count: 0
@@ -240,6 +326,84 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/Comparator/Lipschitz/comparator.json"
       literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.AllOrders.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.CollarExists.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.CorrectorExists.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.SolutionExists.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.AdmissibleExists.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.AdmissibleExtend.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.Solvable.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.Bounds.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.LrBounds.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.GradientLower.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.RelativeError.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.FlatNoLimit.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Expansion.FlatNoRate.proof"
+      file: "lean/Comparator/Expansion/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Expansion/comparator.json"
+      literature_dependencies: []
 
 automation:
   methods:
@@ -248,19 +412,20 @@ automation:
         - "gpt-6.2-sol"
         - "claude-opus-5-6"
         - "gpt-6.3-astra"
+        - "claude-sonnet-5-6"
       framework: "Codex and Claude Code, directed by Scott Armstrong."
       tool_setup: >-
         Lean 4.35.0-rc2 and Mathlib. The statements of the main theorems and their definitions were fixed first, and
-        kept fixed while the proofs were written. For the 347 background theorems, stating, checking and proving
-        were assigned to separate agents.
+        kept fixed while the proofs were written. For the 383 background theorems, stating, checking and proving
+        were assigned to separate agents. Three main statements of the expansion were made stronger after their first proof, and one, Theorem 1.1 in a single statement, was added.
       cost:
         spend_usd: "not separately tracked (subscription-based usage)"
   notes: >-
-    The formalization was directed by Scott Armstrong, an author of AKMP. GPT-6.2 Sol wrote the Lean proofs. GPT-6.3 Astra found both theorems of the note, and their first proof. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note. Claude Opus 5.6 organized the work and wrote the note and the texts. The other authors of the three papers were not involved. Every library and comparator solution proof is checked by the Lean kernel.
+    The formalization was directed by Scott Armstrong, an author of AKMP. GPT-6.2 Sol wrote the Lean proofs for the first four papers, and Claude Sonnet 5.6 and Claude Opus 5.6 those for the expansion. GPT-6.3 Astra found both theorems of the note, and their first proof. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note. GPT-6.3 Astra also found the expansion and its proof. Claude Opus 5.6 organized the work and wrote the note, the paper on the expansion and the texts. The other authors of the first three papers were not involved. Every library and comparator solution proof is checked by the Lean kernel.
 
 fidelity:
   divergences: >-
-    See lean/docs/differences.md. In the main results: the tangent half-space lies on the inner side of the tangent
+    See lean/docs/differences.md, which has a separate section for the expansion. In the other main results: the tangent half-space lies on the inner side of the tangent
     plane; ellipticity is assumed for the tensor of the operator; the matrix factors in the formulas for the homogenized
     data stand in the order which the derivation gives; the domain has positive curvature; the constants may depend on
     the domain; the Neumann loads without derivatives have their mean subtracted or satisfy the compatibility condition; for d = 2 the
@@ -270,7 +435,7 @@ fidelity:
 review:
   status: "ai-reviewed"
   notes: >-
-    The kernel checks the formal proofs. AI agents who had not written the formal statements compared them clause by clause with the mathematical statements. Independent AI reviewers also examined the mathematical argument in the note.
+    The kernel checks the formal proofs. AI agents who had not written the formal statements compared them clause by clause with the mathematical statements. Independent AI reviewers also examined the mathematical argument in the note and the paper on the expansion.
 
 alignment:
   namespace: "BoundaryLayers"
@@ -331,6 +496,58 @@ alignment:
     - source: "Note, Theorem 2 (an example in which the homogenized data are not differentiable)"
       lean: "BoundaryLayers.Lipschitz.Sharp.Stmt"
       module: "BoundaryLayers.Statements.Main.Lipschitz"
+      status: "proved"
+    - source: "Expansion paper, Theorem 1.1 (the expansion in one statement)"
+      lean: "BoundaryLayers.Expansion.AllOrders.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Section 2.1 (normal coordinates)"
+      lean: "BoundaryLayers.Expansion.CollarExists.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Section 2.1 (cell correctors)"
+      lean: "BoundaryLayers.Expansion.CorrectorExists.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, the Dirichlet problem (1.2) (existence and uniqueness)"
+      lean: "BoundaryLayers.Expansion.SolutionExists.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Proposition 2.2 (admissible choices exist)"
+      lean: "BoundaryLayers.Expansion.AdmissibleExists.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Proposition 2.2 (extension to higher orders)"
+      lean: "BoundaryLayers.Expansion.AdmissibleExtend.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Theorem 2.3 (existence and uniqueness for the recursion)"
+      lean: "BoundaryLayers.Expansion.Solvable.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Theorems 1.1 and 2.3 (the estimates)"
+      lean: "BoundaryLayers.Expansion.Bounds.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Corollary 1.2 (all L^r norms)"
+      lean: "BoundaryLayers.Expansion.LrBounds.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Proposition 1.3 (the gradient from below)"
+      lean: "BoundaryLayers.Expansion.GradientLower.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Proposition 1.3 (the relative error)"
+      lean: "BoundaryLayers.Expansion.RelativeError.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Proposition 1.4 (i) (no limit)"
+      lean: "BoundaryLayers.Expansion.FlatNoLimit.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Expansion paper, Proposition 1.4 (ii) (no rate)"
+      lean: "BoundaryLayers.Expansion.FlatNoRate.Stmt"
+      module: "BoundaryLayers.Statements.Main.Expansion"
       status: "proved"
 
 acknowledgements: >-

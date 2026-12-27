@@ -4,7 +4,7 @@
 
 This record concerns the main theorems and the definitions of the problems and homogenized data in AKMP (arXiv:1607.06716v2), SZ16 (arXiv:1610.05273v2) and SZ17 (arXiv:1707.03160v1). Errata are defects in the printed text, including editorial misprints. Deviations are choices of convention, interpretations, reformulations and additional conclusions in the formalization. A missing argument for a true assertion is a proof deviation. Locations use the printed numbers and pages of the specified arXiv versions. The published versions were not compared, and may differ. The table counts entries, including editorial misprints, and groups repeated occurrences of the same defect. Common conventions and results involving more than one paper are counted where they are first discussed. The separate section on proofs is outside these counts. No erratum changes a rate or a regularity exponent in a main theorem. The examples below are mathematical checks outside Lean. The linked Lean declarations state the corrected formulas and their consequences.
 
-The note with the Lipschitz theorem and its example is not a printed source and is not part of this record.
+The note with the Lipschitz theorem and its example is not a printed source and is not part of this record. The [expansion paper](#the-expansion-paper) has a section of its own at the end, which is not counted either.
 
 | Source | Errata | Deviations |
 |---|---:|---:|
@@ -261,10 +261,40 @@ The main changes to the proofs concern the rate estimates in AKMP §§3–7 and 
 
 ## Scope and references
 
-The formal proofs do not follow the papers' auxiliary statements. Apart from the formulas for the homogenized data and the fractional-integral display noted above, this record does not assess those statements or individual proof steps. The domain class is the smooth bounded uniformly convex one. Other domain classes, the additional pointwise boundary-layer estimates in the papers, convergence rates in other volume norms for the Neumann problem, and separate results about physical boundary layer tails on the sphere are outside the main statements covered here.
+The formal proofs do not follow the papers' auxiliary statements. Apart from the formulas for the homogenized data and the fractional-integral display noted above, this record does not assess those statements or individual proof steps. For the three papers the domain class is the smooth bounded uniformly convex one. Other domain classes, the additional pointwise boundary-layer estimates in the papers, convergence rates in other volume norms for the Neumann problem, and separate results about physical boundary layer tails on the sphere are outside the main statements covered here.
 
 Three further arXiv texts serve as background references for the analysis.
 
 - Z. Shen, *Lectures on periodic homogenization of elliptic systems*, arXiv:1710.11257 (SLN).
 - C. Kenig, F. Lin and Z. Shen, *Periodic homogenization of Green and Neumann functions*, arXiv:1201.1440 (KLS).
 - C. Prange, *Asymptotic analysis of boundary layer correctors in periodic homogenization*, arXiv:1205.1472 (PRA).
+
+## The expansion paper
+
+This section lists the differences between [Boundary layers to all orders in periodic homogenization](../../paper/boundary-layers-to-all-orders.pdf) and the statements in [Statements/Main/Expansion.lean](../BoundaryLayers/Statements/Main/Expansion.lean). It is not part of the record of errata and deviations above, and its entries are not counted in the table. The paper was revised after the formalization, and its proofs follow the formal ones. What remains are conventions and formulations.
+
+1. **Normal coordinates and cutoffs.** The paper fixes $`r_0\in(0,1]`$ and the cutoffs once for the domain. In Lean they are a structure `Collar`, which is an argument of the statements, and `Expansion.CollarExists.Stmt` asserts that there is one. No upper bound on $`r_0`$ is imposed.
+
+2. **Ellipticity.** `Expansion.AllOrders.Stmt` assumes the lower bound $`A E\cdot E\ge c\vert E\vert^2`$, as the paper does. The other statements use `Elliptic ell A`, which asks for the lower bound $`\ell`$ and the upper bound $`\ell^{-1}`$. For a smooth periodic coefficient with the lower bound $`c`$ there is such an $`\ell`$, which depends on $`c`$ and a bound for $`A`$.
+
+3. **Domain of the data.** In the paper $`f`$ is defined on $`\overline\Omega\times\mathbb R^d`$ and $`g`$ on $`\Sigma\times\mathbb R^d`$. In Lean both are smooth on $`\mathbb R^d\times\mathbb R^d`$ and periodic in the second variable (`SmoothDatum`). No extension theorem is part of the statements.
+
+4. **Size of the data.** The paper assumes that $`C^N`$ norms of $`f,g`$ are at most one. The Lean estimates have a factor $`N`$ with `DataBound` and `BoundaryDataBound` of order $`k`$. The second one bounds the derivatives of $`(x,y)\mapsto g(\pi(x),y)`$ on the neighborhood of $`\Sigma`$ of radius $`r_0`$.
+
+5. **Estimates in the open domain.** The paper states the estimates on $`\overline\Omega`$. `Expansion.Bounds.Stmt` states them at points of $`\Omega`$. It also states that each $`V_j`$ is smooth up to the boundary; with the smoothness of $`u`$, the estimates extend to $`\overline\Omega`$ by continuity, which is not a clause of the statement. The $`L^r`$ estimates are over $`\Omega`$.
+
+6. **Theorems 1.1 and 2.3 in several statements.** `Expansion.AllOrders.Stmt` is Theorem 1.1 for given coefficients and data. Its constant depends on them. That it depends only on bounds for finitely many derivatives is part of `Expansion.Bounds.Stmt`, which holds for every admissible family, every solution of the recursion and every solution $`u`$. The existence, smoothness and uniqueness in Theorem 2.3 are `Expansion.Solvable.Stmt`.
+
+7. **Dependence of the constants.** The paper fixes $`r_0`$ and the cutoff functions once for the given domain. In Lean they are part of the normal coordinates `col`, so a constant which depends on $`\Omega`$ in the paper depends on $`\Omega`$ and `col` in Lean. In the other direction, the recursion is solved for every $`\varepsilon\in(0,1)`$ in `Expansion.Solvable.Stmt`, and Theorem 2.3 states this for small $`\varepsilon`$.
+
+8. **Norms of derivatives.** $`\nabla^i`$ is measured by the operator norm of the $`i`$th Fréchet derivative. This changes constants by factors depending on $`d`$ and $`i`$.
+
+9. **Relative error.** The two estimates of Proposition 1.3 are two statements. `Expansion.GradientLower.Stmt` gives the constant $`c_0`$. `Expansion.RelativeError.Stmt` holds for every $`c_0`$ for which the lower bound is true. The constant is written as $`CN/c_0`$, where $`C`$ does not depend on $`c_0`$, and the estimate as a product, without division by $`\Vert\nabla u\Vert_{L^r}`$.
+
+10. **Constants of an admissible family.** The paper assumes $`H\ge1`$. `Admissible` has no such clause, but its conditions imply it, because every boundary point belongs to at least one support.
+
+11. **Layers off the boundary.** The paper defines the layers for $`p\in\Sigma`$ and extends them along the normals. In Lean the slow variable runs through the neighborhood of radius $`r_0`$, the data of each layer problem are taken at $`\pi(p)`$, and the recursion constrains its functions only on the sets named in `IsExpansion`. Uniqueness in `Expansion.Solvable.Stmt` is stated on those sets.
+
+12. **Background facts.** Some known facts are proved in the form in which they are used. `Expansion.DomainEnergy.Stmt` is the energy inequality for functions with zero boundary values, with the estimates which follow from it; the version for sources in divergence form is not part of it. No surface measure occurs: the estimates of Section 5 use the volume of thin boundary strips (`Expansion.StripVolume.Stmt`).
+
+13. **Not formalized.** The numerical example of the figure, the remark that one more term removes the logarithm for $`r=1`$, and the discussion of the expansion in the two examples at the end of the paper have no Lean statement. The domains in Proposition 1.4 are connected by construction, but the formal statement does not say so.

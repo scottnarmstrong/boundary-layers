@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [← Step 6](6-rates.md)
 
-This page summarizes the theorems which are proved in Lean, in the usual notation. The page [Theorems](../lean/docs/theorems.md) contains the complete statements, with links to the fourteen formal statements and their proofs.
+This page summarizes the theorems which are proved in Lean, in the usual notation. The page [Theorems](../lean/docs/theorems.md) contains the complete statements, with links to the twenty-seven formal statements. The page [Lean formalization](../lean/README.md) also links to their proofs. The expansion in the layer is not treated in this guide. Its theorem is on the [front page](../README.md#the-expansion-in-the-layer), and the proof is in the [paper](../paper/boundary-layers-to-all-orders.pdf).
 
 ## The setting
 

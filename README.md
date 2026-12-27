@@ -3,7 +3,7 @@
 [![Build and verify](https://github.com/scottnarmstrong/boundary-layers/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/scottnarmstrong/boundary-layers/actions/workflows/build.yml)
 [![Comparator](https://github.com/scottnarmstrong/boundary-layers/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/scottnarmstrong/boundary-layers/actions/workflows/comparator.yml)
 
-This repository contains a [formalization in Lean 4](lean/README.md) of the main theorems of four papers on elliptic systems with oscillating coefficients and oscillating boundary data:
+This repository contains a [formalization in Lean 4](lean/README.md) of the main theorems of five papers on elliptic systems with oscillating coefficients and oscillating boundary data:
 
 | | |
 |---|---|
@@ -11,6 +11,7 @@ This repository contains a [formalization in Lean 4](lean/README.md) of the main
 | Z. Shen and J. Zhuge, [*Boundary layers in periodic homogenization of Neumann problems*](https://doi.org/10.1002/cpa.21740), 2018 | the Neumann problem in dimension three and higher, with a first-order expansion, and the optimal rates for the Dirichlet problem in dimensions two and three |
 | Z. Shen and J. Zhuge, [*Regularity of homogenized boundary data in periodic homogenization of elliptic systems*](https://doi.org/10.4171/jems/976), 2020 | the regularity of the boundary data of the limit: they are in $W^{1,p}$ for every finite $p$ |
 | [*Homogenized boundary data are Lipschitz*](paper/homogenized-boundary-data.pdf), 2026, a short note in this repository | the boundary data of the limit are in $W^{1,\infty}$, and an example shows that this is sharp: in general they are not $C^1$ |
+| [*Boundary layers to all orders in periodic homogenization*](paper/boundary-layers-to-all-orders.pdf), 2026, a paper in this repository | an expansion of the solution of the Dirichlet problem and of its derivatives, up to the boundary and to every order in $\varepsilon$, in smooth bounded domains |
 
 Everything which the theorems use is proved in Lean too. This page describes the problem, the theorems and the ideas of the proofs, and a [guide](story) explains the proofs step by step.
 
@@ -36,7 +37,7 @@ Call the direction $n$ rational if it is the direction of a vector of the lattic
 
 ## The theorems
 
-The convergence and regularity theorems hold for elliptic systems of any size, with smooth periodic coefficients and data, and without any symmetry. The domain is smooth, bounded and uniformly convex. Besides the Dirichlet problem above, they cover the Neumann problem in which the flux through the boundary is a sum of tangential derivatives of oscillating functions $g_{ij}(x,\frac x\varepsilon)$. For this problem $\bar g$ is the array of the homogenized functions $\bar g_{ij}$.
+The convergence and regularity theorems hold for elliptic systems of any size, with smooth periodic coefficients and data, and without any symmetry. The domain is smooth, bounded and uniformly convex; only the expansion at the end of this section does not need convexity. Besides the Dirichlet problem above, they cover the Neumann problem in which the flux through the boundary is a sum of tangential derivatives of oscillating functions $g_{ij}(x,\frac x\varepsilon)$. For this problem $\bar g$ is the array of the homogenized functions $\bar g_{ij}$.
 
 ### Convergence
 
@@ -74,9 +75,23 @@ This is sharp: in general $\bar g$ is not $C^1$. For the coefficient $1+\frac1{5
 
 The proof is written up in the [note](paper/homogenized-boundary-data.pdf). It was found by an AI model in the course of this work; see [Use of AI](#use-of-ai). Kinks at rational directions were observed in computations by [Moskow 2026](https://arxiv.org/abs/2610.17026). The theorems of the first three papers do not depend on this result.
 
+### The expansion in the layer
+
+The convergence theorems compare the values of $u_\varepsilon$ and $\bar u$, but not their gradients. In a layer near the boundary the gradient of $u_\varepsilon$ is of size $1/\varepsilon$ if the boundary values oscillate. The last paper describes the solution there. Let $\delta(x)$ be the distance of $x$ to the boundary.
+
+**Theorem** (*Boundary layers to all orders in periodic homogenization*, 2026). Let $\Omega$ be a smooth bounded domain, $d\geq2$, and let the coefficients and the data be smooth. For every $J\geq0$ and every small $\varepsilon$ there is a sum $w_J$ of $J+1$ terms, computed from solutions of problems in half-spaces, of periodic cell problems, and of problems with constant coefficients in $\Omega$, such that $w_J=u_\varepsilon$ on $\partial\Omega$ and in $\Omega$
+
+$$\vert u_\varepsilon-w_J\vert\leq C\varepsilon^{(J+1)/4} ,\qquad \vert\nabla(u_\varepsilon-w_J)\vert\leq C\frac{\varepsilon^{(J+1)/4}}{\varepsilon+\delta} .$$
+
+There are similar bounds for all higher derivatives, and bounds in $L^r(\Omega)$ for every $1\leq r\leq\infty$ follow by integration. The domain need not be convex, and its boundary may contain flat pieces. For such domains $u_\varepsilon$ does not have a limit in general. This is no contradiction, because the problems with constant coefficients also depend on $\varepsilon$. The proof is in the [paper](paper/boundary-layers-to-all-orders.pdf). Like the proof of the endpoint, it was found by an AI model.
+
+![The gradient near the boundary, and the error of the expansion](figures/layer.png)
+
+*The unit disk with $A=I$ and the boundary values $a(p) e^{2\pi iy_1}$, where $a$ is a smooth function. Left: the size of $\varepsilon\nabla u$ for $\varepsilon=1/300$, at the distance $\delta$ from a boundary point with the normal vector $n$. The curve is the depth of the layer in the half-space with the same normal. Near the lattice direction $e_1$ the layer is much deeper. Right: the largest error of the gradient after $J+1$ terms, multiplied by $\varepsilon+\delta$, for thirteen values of $\varepsilon$. The dashed lines show the powers of $\varepsilon$ in the theorem.*
+
 ## The ideas of the proofs
 
-This section and the guide explain the proofs of the first three papers. The proof of the endpoint is in the note.
+This section and the guide explain the proofs of the first three papers. The proofs of the endpoint and of the expansion are in the last two papers.
 
 **1. Only the boundary matters.** In the Dirichlet problem the solution at a point $x_0$ is an integral of the boundary values against the Poisson kernel. If $x_0$ is not too close to the boundary point $x$, then the kernel of the oscillating equation is close to the kernel $\bar P$ of the limit, times an oscillating factor. Near each boundary point this factor is close to that of a half-space:
 
@@ -126,9 +141,9 @@ If two half-spaces are compared, starting from the same position in the periodic
 
 ## The formalization
 
-The library has about 148,000 lines in 600 files. It contains no `sorry` and uses only the three standard axioms of Lean. Nothing is assumed from the theory of elliptic systems: what is not in [Mathlib](https://github.com/leanprover-community/mathlib4) is proved here, for instance the solvability of the boundary value problems, the smoothness of the solutions, the uniform Lipschitz estimates of [Avellaneda and Lin](https://doi.org/10.1002/cpa.3160400607) in the form needed here, and the theory of the layers in half-spaces.
+The library has about 188,000 lines in 742 files. It contains no `sorry` and uses only the three standard axioms of Lean. Nothing is assumed from the theory of elliptic systems: what is not in [Mathlib](https://github.com/leanprover-community/mathlib4) is proved here, for instance the solvability of the boundary value problems, the smoothness of the solutions, the uniform Lipschitz estimates of [Avellaneda and Lin](https://doi.org/10.1002/cpa.3160400607) in the form needed here, and the theory of the layers in half-spaces.
 
-One does not have to read the library to know what is proved. Five files, called `Challenge.lean`, use nothing but Mathlib and state the theorems with all definitions. A separate program checks that the library proves exactly these statements. There are fourteen of them: eleven for the theorems of the first three papers and their consequences, and three for the endpoint.
+One does not have to read the library to know what is proved. Six files, called `Challenge.lean`, use nothing but Mathlib and state the theorems with all definitions. A separate program checks that the library proves exactly these statements. There are twenty-seven of them: eleven for the theorems of the first three papers and their consequences, three for the endpoint, and thirteen for the expansion.
 
 The page [**Lean formalization**](lean/README.md) contains the statements, the correspondence with the papers, and the instructions for checking. The [differences](lean/docs/differences.md) between the formal statements and the printed ones are listed and explained, together with seven errors and misprints in the arXiv versions of the papers. None of them changes a rate or a regularity exponent.
 
@@ -139,15 +154,17 @@ The page [**Lean formalization**](lean/README.md) contains the statements, the c
 | [`lean/`](lean) | the formalization |
 | [`story/`](story) | the guide to the proofs |
 | [`figures/`](figures) | the figures, and the programs which compute them |
-| [`paper/`](paper) | the note *Homogenized boundary data are Lipschitz*, as PDF and LaTeX |
+| [`paper/`](paper) | the note *Homogenized boundary data are Lipschitz* and the paper *Boundary layers to all orders in periodic homogenization*, as PDF and LaTeX, with checksums and time stamps for the second one |
 | [`formalization.yaml`](formalization.yaml) | data about the formalization in a standard format |
 
 ## Use of AI
 
-The formalization was directed by Scott Armstrong, an author of the first paper. The other authors of the first three papers were not involved. Agents based on GPT-6.2 Sol wrote the Lean proofs. Claude Opus 5.6 organized the work, and wrote the texts and the programs for the figures. Every formal statement and every formal proof was checked by an agent which had not written it, and Lean checks the proofs.
+The formalization was directed by Scott Armstrong, an author of the first paper. The other authors of the first three papers were not involved. Agents based on GPT-6.2 Sol wrote the Lean proofs for the first four papers, and agents based on Claude Sonnet 5.6 and Claude Opus 5.6 those for the expansion. Claude Opus 5.6 organized the work, and wrote the texts and the programs for the figures. Every formal statement was checked by an agent which had not written it, and so was every formal proof for the first four papers. Lean checks all proofs.
 
 The two theorems of the note were found, and first proved, by GPT-6.3 Astra. It had been asked whether the regularity theorem of Shen and Zhuge can be improved. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note, which Claude Opus 5.6 wrote. Independent AI reviewers examined the argument.
 
+The expansion and its proof were found by GPT-6.3 Astra as well. It had been asked for an expansion of the gradient in the boundary layer. Some steps were changed in the formalization, and the paper, which Claude Opus 5.6 wrote, follows the formal proof.
+
 ## Citation and license
 
-Please cite the papers for the theorems, and [`CITATION.cff`](CITATION.cff) for the formalization. The Lean code and the programs are licensed under the [Apache License 2.0](LICENSE). The note, the texts and the figures are not covered by this license; all rights to them are reserved.
+Please cite the papers for the theorems, and [`CITATION.cff`](CITATION.cff) for the formalization. The Lean code and the programs are licensed under the [Apache License 2.0](LICENSE). The two papers in `paper/`, the texts and the figures are not covered by this license; all rights to them are reserved.

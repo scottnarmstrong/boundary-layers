@@ -6,8 +6,9 @@ The statements below are in the namespace `BoundaryLayers`. Each displayed
 `def X.Stmt : Prop` is a proposition. The proved theorem is
 `BoundaryLayers.X.proof : BoundaryLayers.X.Stmt`. Importing `BoundaryLayers`
 makes all proofs available. Theorems 1 to 11 are those of the papers and their
-consequences. The last three are those of the note
-[Homogenized boundary data are Lipschitz](../../paper/homogenized-boundary-data.pdf). The paper keys AKMP, SZ16 and SZ17 refer
+consequences. Theorems 12 to 14 are those of the note
+[Homogenized boundary data are Lipschitz](../../paper/homogenized-boundary-data.pdf), and theorems 15 to 27 are those of the paper
+[Boundary layers to all orders in periodic homogenization](../../paper/boundary-layers-to-all-orders.pdf). The paper keys AKMP, SZ16 and SZ17 refer
 to the versions in [sources.md](sources.md). In the pinned AKMP version the
 main result is called Theorem 1.
 
@@ -47,9 +48,9 @@ All matrix products below act on column vectors of system components.
 | All finite Sobolev exponents | [`SZ17SobolevEstimate`](../BoundaryLayers/Defs/Main/Convergence.lean) | Uniform $`W^{1,p}`$ bound with the fast root mean square of the slow $`C^1`$ norm. |
 | Hölder consequence | [`HolderRepresentative`](../BoundaryLayers/Defs/Main/BoundaryNorms.lean) | A single surface-almost-everywhere representative obeying every Hölder estimate of order strictly between zero and one. |
 
-## Conventions shared by the statements
+## Conventions of theorems 1 to 14
 
-All theorems use $`m\ge1`$ and the geometry in `Domain`. The sharpness example has $`m=1`$. In particular, the
+These theorems use $`m\ge1`$ and the geometry in `Domain`. The sharpness example has $`m=1`$. In particular, the
 normal $`n`$ satisfies, for some $`c\gt0`$,
 
 ```math
@@ -72,7 +73,7 @@ $`L_\varepsilon u=-\sum_{ij}\partial_i(A_{ij}(x/\varepsilon)\partial_j u)`$
 and $`\partial_{\nu_\varepsilon}u=\sum_{ij}n_i A_{ij}(x/\varepsilon)\partial_j u`$.
 Write $`L_0=-\mathrm{div}(H\nabla)`$.
 
-In every statement, the asserted cell objects satisfy `HasCells`.
+In these statements, the asserted cell objects satisfy `HasCells`.
 The column $`\chi_k^\beta`$ is smooth, periodic, has zero cell mean, and
 $`L_1(y_k e_\beta+\chi_k^\beta)=0`$.
 The adjoint correctors satisfy the analogous equations for $`A^*`$.
@@ -927,3 +928,432 @@ Lipschitz estimates apply to its data. Sharpness is failure of
 differentiability at the specified point. The theorem does not describe
 the full set of points of nondifferentiability or the shape of the
 singularity.
+
+## The expansion: glossary
+
+The statements of the expansion have their own class of domains and their own conventions. We write $`q=\varepsilon^{1/4}`$, $`\delta(x)=\mathrm{dist}(x,\partial\Omega)`$ and $`\Sigma=\partial\Omega`$.
+
+| Paper notion | Lean name | Meaning |
+| --- | --- | --- |
+| Smooth bounded domain | [`SmoothDomain`, `boundary`, `dist`](../BoundaryLayers/Defs/Expansion/Domain.lean) | Nonempty bounded open set with a smooth defining function and outward unit normal. No convexity, no connectedness. |
+| Normal coordinates and cutoffs | [`Collar`, `region`](../BoundaryLayers/Defs/Expansion/Domain.lean) | Radius $`r_0`$, foot point $`\pi`$, signed depth, and the cutoffs $`\eta,\zeta,\kappa`$. `region` is the neighborhood of $`\Sigma`$ of radius $`r_0`$. |
+| Pieces of the boundary | [`Patches`, `support`](../BoundaryLayers/Defs/Expansion/Patches.lean) | Finitely many pieces, each with its order `birth`, weight $`\phi_\alpha`$, unit vector $`\nu_\alpha`$ (`ref`) and depth $`T_\alpha`$ (`scale`). |
+| Admissible family | [`Admissible`, `AdmissibleTo`, `Extends`](../BoundaryLayers/Defs/Expansion/Patches.lean) | The conditions of Definition 2.1; the same with derivative bounds only up to order $`k`$; restriction of a family to lower orders. |
+| Data, solution | [`TwoScale`](../BoundaryLayers/Defs/Expansion/Recursion.lean), [`Solves`, `DataBound`, `BoundaryDataBound`](../BoundaryLayers/Defs/Expansion/Data.lean) | Functions $`f(x,y)`$, the classical solution of the oscillating problem, and $`C^k`$ bounds for the data. |
+| One layer problem | [`LayerStep`, `frozenD`, `defect`](../BoundaryLayers/Defs/Expansion/LayerStep.lean) | The half-space problem with the vector $`\nu`$, and the operators $`D`$ and $`R`$. |
+| Recursion and terms | [`Fields`, `IsExpansion`, `term`, `approximation`](../BoundaryLayers/Defs/Expansion/Recursion.lean) | All functions $`W,Z,Q,b,K,c,P,F,v`$ of the recursion, the terms $`V_j`$ and the sum $`w_J`$. |
+| Norm factor, oscillation, examples | [`loss`, `Oscillates`, `identityCoeff`, `FlatPiece`](../BoundaryLayers/Defs/Expansion/Data.lean) | The factor $`\ell_r`$, a datum which oscillates along the boundary, the Laplacian, a boundary with constant normal near a point. |
+| Bounds used in the proof | [`JetBound`, `FrozenPiece`, `LayerBound`, `StepBounds`](../BoundaryLayers/Defs/Expansion/Estimates.lean), [`IsLength`, `InteriorBounds`, `PieceBounds`, `FluxIdentities`](../BoundaryLayers/Defs/Expansion/Stages.lean) | Scaled derivative bounds and the hypotheses of the induction. They occur in the lemmas, not in the main theorems. |
+
+## Conventions of theorems 15 to 27
+
+Theorems 15 to 27 are those of the expansion paper [Boundary layers to all orders in periodic homogenization](../../paper/boundary-layers-to-all-orders.pdf). The numbers of results below are those of this paper. Their statements are in [Statements/Main/Expansion.lean](../BoundaryLayers/Statements/Main/Expansion.lean). The conventions of this section apply to them, and not the conventions of theorems 1 to 14.
+
+**Domain.** A `SmoothDomain d` is a nonempty bounded open set $`\Omega=\{\rho\lt0\}`$, with $`\rho`$ smooth on $`\mathbb R^d`$, such that at every point of $`\Sigma`$ one has $`\rho=0`$, $`\Vert n\Vert=1`$, and the derivative of $`\rho`$ is a positive multiple of $`v\mapsto n\cdot v`$. It need not be convex or connected, and its boundary may contain flat pieces.
+
+**Normal coordinates.** A `Collar Ω` consists of a radius $`r_0\gt0`$, smooth functions `foot` and `depth` on the set of points at distance less than $`2r_0`$ from $`\Sigma`$, with $`x=\pi(x)-s(x)\,n(\pi(x))`$, $`\pi(x)\in\Sigma`$, $`\vert s(x)\vert\lt2r_0`$, inverse to $`(p,s)\mapsto p-s\,n(p)`$, and with $`x\in\Omega`$ exactly if $`s(x)\gt0`$. It also contains the smooth cutoffs: $`\zeta(s)=1`$ for $`\vert s\vert\le r_0/4`$ and $`0`$ for $`\vert s\vert\ge r_0/2`$; $`\kappa(s)=1`$ for $`\vert s\vert\le5r_0/8`$ and $`0`$ for $`\vert s\vert\ge7r_0/8`$; $`\eta(t)=1`$ for $`t\le1`$ and $`0`$ for $`t\ge2`$. No upper bound on $`r_0`$ is imposed. The statements hold for every `Collar`, and theorem 16 says that there is one.
+
+**Coefficients and data.** The coefficients satisfy `Elliptic ell A` (lower bound $`\ell`$ and upper bound $`\ell^{-1}`$ for the quadratic form, no symmetry) and `SmoothCoefficients A`. The data $`f,g`$ are smooth on $`\mathbb R^d\times\mathbb R^d`$ and periodic in the second variable. Only the values of $`g`$ with $`x\in\Sigma`$ are used. `DataBound Ω k N f` bounds all derivatives of $`f`$ in $`(x,y)`$ up to order $`k`$ by $`N`$ for $`x\in\overline\Omega`$. `BoundaryDataBound col k N g` bounds those of $`(x,y)\mapsto g(\pi(x),y)`$ for $`x`$ in `col.region`. A solution is smooth near $`\overline\Omega`$, solves the equation in $`\Omega`$ and takes the boundary values:
+
+```lean
+structure Solves (Ω : SmoothDomain d) (A : Coeff d m) (f g : TwoScale d m) (ε : ℝ) (u : Field d m) :
+    Prop where
+  smooth : SmoothNear (closure Ω.interior) u
+  equation : ∀ x ∈ Ω.interior,
+    -∑ i, derivCoord i (fun x => act (A (ε⁻¹ • x)) (fun k => derivCoord k u x) i) x = f (x, ε⁻¹ • x)
+  trace : ∀ p ∈ Ω.boundary, u p = g (p, ε⁻¹ • p)
+```
+
+**Pieces of the boundary.** The choice of the pieces is an argument of the recursion. For each order $`l\le J`$ the weights with `birth` equal to $`l`$ form a partition of unity on $`\Sigma`$.
+
+```lean
+structure Admissible {Ω : SmoothDomain d} (col : Collar Ω) (q : ℝ) (J : ℕ)
+    (H : ℝ) (Hs : ℕ → ℝ) (σ : ℕ) (P : Patches d) : Prop where
+  birth_le : ∀ α, P.birth α ≤ J
+  partition : ∀ l ≤ J, ∀ p ∈ Ω.boundary, ∑ α with P.birth α = l, P.weight α p = 1
+  overlap : ∀ l ≤ J, ∀ p,
+    (Set.ncard {α | P.birth α = l ∧ p ∈ P.support Ω α} : ℝ) ≤ H
+  ref_unit : ∀ α, ‖P.ref α‖ = 1
+  scale_mem : ∀ α, 1 ≤ P.scale α ∧ P.scale α ≤ q⁻¹
+  ref_close : ∀ α, ∀ p ∈ P.support Ω α, ‖Ω.normal p - P.ref α‖ ≤ H * q / P.scale α
+  weight_smooth : ∀ α, ContDiffOn ℝ ∞ (P.weight α ∘ col.foot) col.region
+  weight_bound : ∀ α (i : ℕ), ∀ p ∈ col.region,
+    (q ^ 3 * P.scale α) ^ i * ‖iteratedFDeriv ℝ i (P.weight α ∘ col.foot) p‖ ≤ Hs i
+  gap : ∀ α (k : Fin d → ℤ), project (P.ref α) (lattice k) ≠ 0 →
+    (H * P.scale α * ‖lattice k‖ ^ σ)⁻¹ ≤ ‖project (P.ref α) (lattice k)‖
+  later_shorter : ∀ α β, P.birth α < P.birth β →
+    (∃ p ∈ P.support Ω α, ∃ p' ∈ P.support Ω β, Dist.dist p p' ≤ q ^ 2) →
+    P.scale β ≤ H * P.scale α
+```
+
+```lean
+def Extends (J : ℕ) (P P' : Patches d) : Prop :=
+  ∃ e : Fin P.card ↪ Fin P'.card, (∀ α, P'.birth (e α) = P.birth α ∧ P'.weight (e α) = P.weight α ∧
+    P'.ref (e α) = P.ref α ∧ P'.scale (e α) = P.scale α) ∧ ∀ β, P'.birth β ≤ J → β ∈ Set.range e
+
+def AdmissibleTo {Ω : SmoothDomain d} (col : Collar Ω) (q : ℝ) (J k : ℕ) (H : ℝ) (Hs : ℕ → ℝ) (σ : ℕ)
+    (P : Patches d) : Prop :=
+  ∃ Hs' : ℕ → ℝ, (∀ i ≤ k, Hs' i ≤ Hs i) ∧ Admissible col q J H Hs' σ P
+```
+
+In words: at most $`H`$ supports of one order contain a given point; $`1\le T_\alpha\le q^{-1}`$; $`\Vert n-\nu_\alpha\Vert\le Hq/T_\alpha`$ on the support $`S_\alpha`$; $`(q^3T_\alpha)^i\Vert\nabla^i(\phi_\alpha\circ\pi)\Vert\le H_i`$ on `col.region`; $`\Vert P_{\nu_\alpha}k\Vert\ge(HT_\alpha\vert k\vert^\sigma)^{-1}`$ for $`k\in\mathbb Z^d`$ with $`P_{\nu_\alpha}k\ne0`$; and $`T_\beta\le HT_\alpha`$ if $`\beta`$ has a higher order than $`\alpha`$ and two points of $`S_\alpha`$, $`S_\beta`$ have distance at most $`q^2`$. `AdmissibleTo ... k` asks for the bounds $`H_i`$ only for $`i\le k`$.
+
+**The recursion.** `IsExpansion col A χ f g ε J P E` says that the functions in `E` satisfy the three steps of Section 2.3 for $`j=0,\dots,J`$. Here $`\chi`$ is the cell corrector, $`D=\nabla_y-\nu_\alpha\partial_t`$ (`frozenD`), and $`R=-(n(p)-\nu_\alpha)\partial_t+\varepsilon\kappa(\varepsilon t)\,d\pi(p-\varepsilon t\,n(p))^{\mathsf T}\nabla_p`$ (`defect`). The slow variable $`p`$ of the layers runs through `col.region`, and the layers are determined by the values at $`\pi(p)`$.
+
+1. For every piece $`\alpha`$ with `birth` $`l\le j`$, `LayerStep` gives a smooth $`W_j`$, periodic in $`y`$, with $`DW_j\in L^2`$, which solves $`D\cdot Q_j=-R\cdot Q_{j-1}`$ with $`Q_j=A(y)(DW_j+RZ_{j-1})`$ for $`t\gt0`$, with the boundary values $`\phi_\alpha(\mathbf 1_{j=0}\,g-K_j)`$ if $`j=l`$ and zero if $`j\gt l`$. The functions of order $`j-1`$ are zero if $`j=l`$. The limit $`b_j(p,\theta)`$ of $`W_j(p,\theta-t\nu_\alpha,t)`$ exists, and $`Z_j=W_j-b_j(p,y+t\nu_\alpha)`$.
+2. $`K_0=0`$, and $`c_j(x,\cdot)`$ is periodic with mean zero with $`\mathrm{div}_yP_j=-\varepsilon(\mathrm{div}_xF_{j-1}+\mathbf 1_{j=1}f)`$, where $`P_j=A(\nabla_xK_j+\nabla_yc_j)`$ and $`F_{-1}=0`$.
+3. $`v_j`$ solves $`-\mathrm{div}(\widehat A\nabla v_j+\overline{P_j})=\mathbf 1_{j=0}\bar f`$ in $`\Omega`$ with $`v_j(p)=\sum_{\mathrm{birth}\le j}b_{j\alpha}(p,p/\varepsilon)`$ on $`\Sigma`$. Then $`K_{j+1}=\varepsilon(c_j+\chi\nabla v_j)`$ and $`F_j=P_j+A(\nabla v_j+\nabla_y(\chi\nabla v_j))`$.
+
+The term $`V_j`$ is `term`, the sum $`w_J`$ is `approximation`:
+
+```math
+V_j=v_j+\eta(\tfrac\delta\varepsilon)K_j+(1-\eta(\tfrac\delta\varepsilon))K_{j+1}
++\zeta(\delta)\sum_{\mathrm{birth}\le j}Z_{j\alpha}\big(\pi(x),\tfrac x\varepsilon,\tfrac\delta\varepsilon\big),
+\qquad w_J=\sum_{j=0}^JV_j ,
+```
+
+where $`K_j,K_{j+1}`$ are evaluated at $`(x,x/\varepsilon)`$.
+
+**Total functions.** Lean functions are defined everywhere, and the following values carry no information.
+
+- `Ω.normal` away from $`\Sigma`$, `foot` and `depth` away from the neighborhood of radius $`2r_0`$, and the functions of `E` outside the sets on which `IsExpansion` constrains them. In `term` the layers are multiplied by $`\zeta(\delta)`$, which vanishes where $`\delta\ge r_0/2`$, so the foot point is used only near $`\Sigma`$.
+- The derivative of a function which is not differentiable is zero, and the integral of a function which is not integrable is zero. The statements require smoothness of solutions and of the functions of the recursion, and integrability of the correctors. In theorem 22 every term agrees on $`\overline\Omega`$ with a function smooth near $`\overline\Omega`$, so the derivatives in the estimates at interior points are the true ones.
+- The inverse of zero is zero. So the lower bound for $`\Vert P_\nu k\Vert`$ in `Admissible` would be empty for $`H=0`$. The structure has no clause $`H\ge1`$, but its conditions imply it: at every point of $`\Sigma`$ some weight of order $`0`$ is not zero, so the point belongs to at least one support, and `overlap` gives $`1\le H`$.
+- If $`r=\infty`$ then `r.toReal` and its inverse are zero, so that $`\varepsilon^{1/r-i}=\varepsilon^{-i}`$.
+
+## 15. The expansion to all orders
+
+[`Expansion.AllOrders.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Theorem 1.1).
+
+Let $`\Omega`$ be a smooth bounded domain in dimension $`d\ge2`$, and let $`A,f,g`$ be smooth, and periodic in the fast variable. The only assumption of ellipticity is the lower bound with a constant $`c\gt0`$. Then there are normal coordinates, the cell correctors, and for every order $`J`$ and all small $`\varepsilon`$ an admissible choice of the pieces of the boundary with rational $`\nu_\alpha`$, with $`\sigma=1`$ and with constants $`H,H_i`$ which do not depend on $`\varepsilon`$, a solution of the recursion and the solution $`u_\varepsilon`$ of the oscillating problem, with the following property. None of them depends on $`a`$. For every $`a`$ there are $`C\gt0`$ and $`\varepsilon_0\gt0`$ such that for all $`\varepsilon\in(0,\varepsilon_0)`$ the sum $`w_J`$ equals $`u_\varepsilon`$ on $`\Sigma`$, and for all $`x\in\Omega`$ and $`1\le i\le a`$,
+
+```math
+\Vert u_\varepsilon-w_J\Vert\le C\varepsilon^{(J+1)/4}\min\{1,\tfrac\delta\varepsilon\},
+\qquad \Vert\nabla^i(u_\varepsilon-w_J)\Vert\le C\varepsilon^{(J+1)/4}\,\frac{\varepsilon^{1-i}}{\varepsilon+\delta} .
+```
+
+This is the whole theorem in one statement, for given coefficients and data. Theorems 16 to 23 say more: which choices are allowed, on what the constants depend, and that the functions are unique.
+
+```lean
+def Expansion.AllOrders.Stmt : Prop :=
+  ∀ {d m : ℕ} (Ω : SmoothDomain d) (A : Coeff d m) (c : ℝ),
+    2 ≤ d → SmoothCoefficients A → 0 < c → (∀ y ξ, c * gradientNormSq ξ ≤ energyForm A y ξ) →
+    ∀ (f g : TwoScale d m), SmoothDatum f → SmoothDatum g →
+    ∃ (col : Collar Ω) (χ : Corrector d m), IsCorrector A χ ∧
+    ∀ (J : ℕ),
+    ∃ (H : ℝ) (Hs : ℕ → ℝ) (P : ℝ → Patches d) (E : ∀ ε, Fields d m (P ε)) (u : ℝ → Field d m),
+    ∃ ε₁ > 0,
+      (∀ ε ∈ Ioo 0 ε₁, Admissible col (ε ^ (1 / 4 : ℝ)) J H Hs 1 (P ε) ∧
+        (∀ α, ∃ (k : Fin d → ℤ) (r : ℝ), (P ε).ref α = r • lattice k) ∧
+        IsExpansion col A χ f g ε J (P ε) (E ε) ∧ Solves Ω A f g ε (u ε)) ∧
+      ∀ (a : ℕ), ∃ C > 0, ∃ ε₀ ∈ Ioc 0 ε₁, ∀ ε ∈ Ioo 0 ε₀,
+        let w := approximation col ε J (P ε) (E ε)
+        (∀ p ∈ Ω.boundary, w p = u ε p) ∧
+        ∀ x ∈ Ω.interior,
+          ‖u ε x - w x‖ ≤ C * ε ^ ((J + 1) / 4 : ℝ) * min 1 (Ω.dist x / ε) ∧
+          ∀ i : ℕ, 1 ≤ i → i ≤ a → ‖iteratedFDeriv ℝ i (fun x => u ε x - w x) x‖ ≤
+            C * ε ^ ((J + 1) / 4 : ℝ) * (ε ^ (1 - i : ℝ) / (ε + Ω.dist x))
+```
+
+## 16. Normal coordinates
+
+[`Expansion.CollarExists.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Section 2.1).
+
+Every `SmoothDomain d` with $`d\ge2`$ has a `Collar`: a radius, normal coordinates and cutoffs with the properties listed above. The paper fixes these once for the given domain.
+
+```lean
+def Expansion.CollarExists.Stmt : Prop :=
+  ∀ {d : ℕ} (Ω : SmoothDomain d),
+    2 ≤ d →
+    Nonempty (Collar Ω)
+```
+
+## 17. Cell correctors
+
+[`Expansion.CorrectorExists.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Section 2.1).
+
+For elliptic smooth periodic coefficients there is exactly one family $`\chi`$ of smooth periodic correctors with mean zero. No condition on $`d`$ is made.
+
+```lean
+def Expansion.CorrectorExists.Stmt : Prop :=
+  ∀ {d m : ℕ} (ell : ℝ) (A : Coeff d m),
+    Elliptic ell A → SmoothCoefficients A →
+    ∃! χ : Corrector d m, IsCorrector A χ
+```
+
+## 18. The oscillating problem
+
+[`Expansion.SolutionExists.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, the problem (1.2)).
+
+For every smooth domain with $`d\ge2`$, coefficients, data $`f,g`$ and every $`\varepsilon\gt0`$ there is a solution of $`-\mathrm{div}(A(x/\varepsilon)\nabla u)=f(x,x/\varepsilon)`$ in $`\Omega`$, $`u=g(x,x/\varepsilon)`$ on $`\Sigma`$, smooth near $`\overline\Omega`$. Every other such solution agrees with it on $`\overline\Omega`$.
+
+```lean
+def Expansion.SolutionExists.Stmt : Prop :=
+  ∀ {d m : ℕ} (Ω : SmoothDomain d) (ell : ℝ) (A : Coeff d m),
+    2 ≤ d → Elliptic ell A → SmoothCoefficients A →
+    ∀ (f g : TwoScale d m),
+    SmoothDatum f → SmoothDatum g →
+    ∀ (ε : ℝ),
+    0 < ε →
+    ∃ u, Solves Ω A f g ε u ∧ ∀ u', Solves Ω A f g ε u' → EqOn u' u (closure Ω.interior)
+```
+
+## 19. Admissible choices of the pieces
+
+[`Expansion.AdmissibleExists.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Proposition 2.2, first part).
+
+Given $`\Omega`$, its normal coordinates and an order $`J`$, there are constants $`H`$, $`H_i`$ and $`\varepsilon_0\gt0`$, chosen before $`\varepsilon`$, such that for every $`\varepsilon\in(0,\varepsilon_0)`$ there is an admissible family up to order $`J`$ with $`\sigma=1`$ at $`q=\varepsilon^{1/4}`$. Its weights are nonnegative on $`\Sigma`$, and every $`\nu_\alpha`$ is a multiple of a vector of $`\mathbb Z^d`$. The family depends on $`\varepsilon`$, the constants do not. They do not depend on coefficients or data.
+
+```lean
+def Expansion.AdmissibleExists.Stmt : Prop :=
+  ∀ {d : ℕ} (Ω : SmoothDomain d) (col : Collar Ω),
+    2 ≤ d →
+    ∀ (J : ℕ),
+    ∃ (H : ℝ) (Hs : ℕ → ℝ) (ε₀ : ℝ), 0 < ε₀ ∧ ∀ ε ∈ Ioo 0 ε₀, ∃ P : Patches d,
+      Admissible col (ε ^ (1 / 4 : ℝ)) J H Hs 1 P ∧
+      ∀ α, (∀ p ∈ Ω.boundary, 0 ≤ P.weight α p) ∧ ∃ (k : Fin d → ℤ) (r : ℝ), P.ref α = r • lattice k
+```
+
+## 20. Extension of the choice to higher orders
+
+[`Expansion.AdmissibleExtend.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Proposition 2.2, second part).
+
+Given $`\Omega`$ and its normal coordinates, there is a sequence $`C_i`$, and for all orders $`J\le B`$ and every constant $`H`$ there is a constant $`H'`$ with the following property. For every $`\varepsilon\in(0,1]`$, every sequence $`H_i`$, every $`\sigma`$ and every family which is admissible up to order $`J`$ with the constants $`H,H_i,\sigma`$, there is a family which is admissible up to order $`B`$ with the constants $`H'`$, $`\max\{H_i,C_i\}`$ and the same $`\sigma`$, and whose pieces of order at most $`J`$ are those of the given family. So $`C_i`$ depends only on $`i`$ and the domain with its normal coordinates, and $`H'`$ in addition on $`J,B,H`$.
+
+```lean
+def Expansion.AdmissibleExtend.Stmt : Prop :=
+  ∀ {d : ℕ} (Ω : SmoothDomain d) (col : Collar Ω),
+    2 ≤ d →
+    ∃ Cs : ℕ → ℝ, ∀ (J B : ℕ), J ≤ B → ∀ H : ℝ, ∃ H' : ℝ,
+    ∀ ε ∈ Ioc (0 : ℝ) 1, ∀ (Hs : ℕ → ℝ) (σ : ℕ) (P : Patches d),
+      Admissible col (ε ^ (1 / 4 : ℝ)) J H Hs σ P →
+      ∃ P', Admissible col (ε ^ (1 / 4 : ℝ)) B H' (fun i => max (Hs i) (Cs i)) σ P' ∧ Extends J P P'
+```
+
+## 21. The recursion is solvable and determined by the choice
+
+[`Expansion.Solvable.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Theorem 2.3, existence and uniqueness).
+
+For every $`\varepsilon\in(0,1)`$, all smooth elliptic coefficients with their correctors, every admissible family up to order $`J`$ and all smooth data, there are functions `E` satisfying the recursion. For every order $`j\le J`$ and every piece born at an order $`\le j`$ the layer $`Z_j`$, the flux $`Q_j`$ and the limit $`b_j`$ are smooth, and every derivative of $`Z_j`$ decays faster than every power of $`t`$. For any other such `E'` and every $`j\le J`$, the functions $`V_j`$, $`v_j`$ and $`K_{j+1}`$ agree on $`\overline\Omega`$ (times $`\mathbb R^d`$ for $`K_{j+1}`$), and for every piece born at an order $`\le j`$ the functions $`W_{j}`$ agree for $`p`$ in `col.region` and $`t\ge0`$, and $`b_j`$ for $`p`$ in `col.region`.
+
+```lean
+def Expansion.Solvable.Stmt : Prop :=
+  ∀ {d m : ℕ} (Ω : SmoothDomain d) (col : Collar Ω) (ell : ℝ) (A : Coeff d m) (χ : Corrector d m),
+    2 ≤ d → Elliptic ell A → SmoothCoefficients A → IsCorrector A χ →
+    ∀ (J : ℕ) (H : ℝ) (Hs : ℕ → ℝ) (σ : ℕ),
+    ∀ ε ∈ Ioo (0 : ℝ) 1, ∀ P, Admissible col (ε ^ (1 / 4 : ℝ)) J H Hs σ P →
+    ∀ f g, SmoothDatum f → SmoothDatum g →
+      ∃ E, IsExpansion col A χ f g ε J P E ∧
+        (∀ j ≤ J, ∀ α, P.birth α ≤ j →
+          SmoothNear (layerSet col) (E.Z α j) ∧ (∀ i, SmoothNear (layerSet col) (E.Q α j i)) ∧
+          SmoothNear (col.region ×ˢ univ) (E.b α j) ∧
+          ∀ i M : ℕ, ∃ B : ℝ, ∀ z ∈ layerSet col, ‖iteratedFDeriv ℝ i (E.Z α j) z‖ ≤ B * ((1 + z.2.2) ^ M)⁻¹) ∧
+        ∀ E', IsExpansion col A χ f g ε J P E' → ∀ j ≤ J,
+          EqOn (term col ε P E' j) (term col ε P E j) (closure Ω.interior) ∧
+          EqOn (E'.v j) (E.v j) (closure Ω.interior) ∧
+          EqOn (E'.K (j + 1)) (E.K (j + 1)) (closure Ω.interior ×ˢ univ) ∧
+          ∀ α, P.birth α ≤ j →
+            EqOn (E'.W α j) (E.W α j) (layerSet col) ∧ EqOn (E'.b α j) (E.b α j) (col.region ×ˢ univ)
+```
+
+## 22. The estimates, with uniform constants
+
+[`Expansion.Bounds.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Theorems 1.1 and 2.3).
+
+Fix $`\Omega`$ with $`d\ge2`$, its normal coordinates, $`\ell`$, the order $`J`$, the number $`a`$ of derivatives in the estimates and $`\sigma`$. There is $`k`$, chosen before the bounds $`M,H,H_i`$, and then there are $`C\gt0`$ and $`\varepsilon_0\gt0`$. They work for all coefficients with `CoefficientBound k M A`, all smooth data with `DataBound` and `BoundaryDataBound` of order $`k`$ and size $`N`$, all $`\varepsilon\in(0,\varepsilon_0)`$, every family which is admissible up to order $`J`$ with derivative bounds $`H_i`$ for $`i\le k`$, every solution `E` of the recursion and every solution $`u`$. Then:
+
+- $`w_J=g(p,p/\varepsilon)`$ on $`\Sigma`$, so $`u-w_J`$ vanishes there;
+- every $`V_j`$, $`j\le J`$, agrees on $`\overline\Omega`$ with a function which is smooth near $`\overline\Omega`$;
+- at every $`x\in\Omega`$, with $`\delta=\delta(x)`$,
+
+```math
+\Vert u-w_J\Vert\le CN\varepsilon^{(J+1)/4}\min\{1,\tfrac\delta\varepsilon\},
+\qquad (\varepsilon+\delta)\,\varepsilon^{i-1}\Vert\nabla^i(u-w_J)\Vert\le CN\varepsilon^{(J+1)/4}
+\quad(1\le i\le a),
+```
+
+```math
+\Vert V_j\Vert\le CN\varepsilon^{j/4},\qquad (\varepsilon+\delta)\,\varepsilon^{i-1}\Vert\nabla^iV_j\Vert\le CN\varepsilon^{j/4}
+\quad(j\le J,\ 1\le i\le a).
+```
+
+$`\nabla^i`$ is the $`i`$th Fréchet derivative with its operator norm. The estimates are stated in the open domain. Since $`u`$ and the $`V_j`$ are smooth up to the boundary, they extend to $`\overline\Omega`$ by continuity; this step is not part of the statement.
+
+The statement does not assert that a family, functions `E` or a solution exist. These are theorems 19, 21 and 18. Theorem 15 follows from theorems 16 to 19, 21 and 22 together: theorem 19 gives constants $`H,H_i`$ and rational $`\nu_\alpha`$, and theorem 22 applies to them.
+
+```lean
+def Expansion.Bounds.Stmt : Prop :=
+  ∀ {d m : ℕ} (Ω : SmoothDomain d) (col : Collar Ω) (ell : ℝ),
+    2 ≤ d →
+    ∀ (J a σ : ℕ),
+    ∃ k : ℕ, ∀ (M H : ℝ) (Hs : ℕ → ℝ),
+    ∃ (C ε₀ : ℝ), 0 < C ∧ 0 < ε₀ ∧
+    ∀ (A : Coeff d m) (χ : Corrector d m),
+    Elliptic ell A → SmoothCoefficients A → CoefficientBound k M A → IsCorrector A χ →
+    ∀ f g (N : ℝ), SmoothDatum f → SmoothDatum g → DataBound Ω k N f → BoundaryDataBound col k N g →
+    ∀ ε ∈ Ioo 0 ε₀, ∀ P, AdmissibleTo col (ε ^ (1 / 4 : ℝ)) J k H Hs σ P →
+    ∀ E, IsExpansion col A χ f g ε J P E → ∀ u, Solves Ω A f g ε u →
+      let w := approximation col ε J P E
+      let error := C * N * ε ^ ((J + 1) / 4 : ℝ)
+      (∀ p ∈ Ω.boundary, w p = g (p, ε⁻¹ • p)) ∧
+      (∀ j ≤ J, ∃ V : Field d m, SmoothNear (closure Ω.interior) V ∧
+        EqOn V (term col ε P E j) (closure Ω.interior)) ∧
+      ∀ x ∈ Ω.interior,
+        ‖u x - w x‖ ≤ error * min 1 (Ω.dist x / ε) ∧
+        (∀ i, 1 ≤ i → i ≤ a →
+          (ε + Ω.dist x) * ε ^ (i - 1) * ‖iteratedFDeriv ℝ i (fun x => u x - w x) x‖ ≤ error) ∧
+        ∀ j ≤ J, ‖term col ε P E j x‖ ≤ C * N * ε ^ (j / 4 : ℝ) ∧
+          ∀ i, 1 ≤ i → i ≤ a →
+            (ε + Ω.dist x) * ε ^ (i - 1) * ‖iteratedFDeriv ℝ i (term col ε P E j) x‖ ≤
+              C * N * ε ^ (j / 4 : ℝ)
+```
+
+## 23. The error in all $`L^r`$ norms
+
+[`Expansion.LrBounds.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Corollary 1.2).
+
+The hypotheses and the order of the choices are those of theorem 22, and $`r\in[1,\infty]`$ is chosen last, so $`C`$ does not depend on $`r`$. In the norms of $`L^r(\Omega)`$,
+
+```math
+\Vert u-w_J\Vert_{L^r}\le CN\varepsilon^{(J+1)/4},\qquad
+\Vert\nabla^i(u-w_J)\Vert_{L^r}\le CN\ell_r\,\varepsilon^{(J+1)/4}\,\varepsilon^{1/r-i}\quad(1\le i\le a),
+```
+
+where $`\ell_\infty=1`$, $`\ell_1=1+\log\frac1\varepsilon`$ and $`\ell_r=\min\{1+\log\frac1\varepsilon,(r-1)^{-1}\}^{1/r}`$ otherwise (`loss`).
+
+```lean
+def loss (ε : ℝ) (r : ℝ≥0∞) : ℝ :=
+  if r = ⊤ then 1 else if r = 1 then 1 + Real.log ε⁻¹
+    else min (1 + Real.log ε⁻¹) (r.toReal - 1)⁻¹ ^ r.toReal⁻¹
+```
+
+```lean
+def Expansion.LrBounds.Stmt : Prop :=
+  ∀ {d m : ℕ} (Ω : SmoothDomain d) (col : Collar Ω) (ell : ℝ),
+    2 ≤ d →
+    ∀ (J a σ : ℕ),
+    ∃ k : ℕ, ∀ (M H : ℝ) (Hs : ℕ → ℝ),
+    ∃ (C ε₀ : ℝ), 0 < C ∧ 0 < ε₀ ∧
+    ∀ (A : Coeff d m) (χ : Corrector d m),
+    Elliptic ell A → SmoothCoefficients A → CoefficientBound k M A → IsCorrector A χ →
+    ∀ f g (N : ℝ), SmoothDatum f → SmoothDatum g → DataBound Ω k N f → BoundaryDataBound col k N g →
+    ∀ ε ∈ Ioo 0 ε₀, ∀ P, AdmissibleTo col (ε ^ (1 / 4 : ℝ)) J k H Hs σ P →
+    ∀ E, IsExpansion col A χ f g ε J P E → ∀ u, Solves Ω A f g ε u → ∀ r : ℝ≥0∞, 1 ≤ r →
+      let error := fun x => u x - approximation col ε J P E x
+      let μ := volume.restrict Ω.interior
+      eLpNorm error r μ ≤ ENNReal.ofReal (C * N * ε ^ ((J + 1) / 4 : ℝ)) ∧
+      ∀ i, 1 ≤ i → i ≤ a → eLpNorm (iteratedFDeriv ℝ i error) r μ ≤
+        ENNReal.ofReal (C * N * loss ε r * ε ^ ((J + 1) / 4 : ℝ) * ε ^ (r.toReal⁻¹ - i : ℝ))
+```
+
+## 24. The size of the gradient from below
+
+[`Expansion.GradientLower.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Proposition 1.3, first estimate).
+
+The datum $`g`$ oscillates along the boundary if at one point $`p_0\in\Sigma`$, for every $`y`$, the function $`v\mapsto g(p_0,y+v)`$ is not constant on the plane orthogonal to $`n(p_0)`$:
+
+```lean
+def Oscillates (Ω : SmoothDomain d) (g : TwoScale d m) : Prop :=
+  ∃ p₀ ∈ Ω.boundary, ∀ y, ∃ v, inner ℝ (Ω.normal p₀) v = 0 ∧ g (p₀, y + v) ≠ g (p₀, y)
+```
+
+Then there are $`c_0\gt0`$ and $`\varepsilon_0\gt0`$, chosen after the domain, $`A`$, $`f`$ and $`g`$, such that for $`\varepsilon\in(0,\varepsilon_0)`$, every solution $`u`$ and every $`r\in[1,\infty]`$,
+
+```math
+c_0\,\varepsilon^{1/r-1}\le\Vert\nabla u\Vert_{L^r(\Omega)} .
+```
+
+The statement involves neither normal coordinates nor pieces of the boundary.
+
+```lean
+def Expansion.GradientLower.Stmt : Prop :=
+  ∀ {d m : ℕ} (Ω : SmoothDomain d) (ell : ℝ) (A : Coeff d m),
+    2 ≤ d → Elliptic ell A → SmoothCoefficients A →
+    ∀ (f g : TwoScale d m),
+    SmoothDatum f → SmoothDatum g → Oscillates Ω g →
+    ∃ c₀ > 0, ∃ ε₀ > 0, ∀ ε ∈ Ioo 0 ε₀, ∀ u, Solves Ω A f g ε u → ∀ r : ℝ≥0∞, 1 ≤ r →
+      ENNReal.ofReal (c₀ * ε ^ (r.toReal⁻¹ - 1 : ℝ)) ≤
+        eLpNorm (fderiv ℝ u) r (volume.restrict Ω.interior)
+```
+
+## 25. The relative error of the gradient
+
+[`Expansion.RelativeError.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Proposition 1.3, second estimate).
+
+The hypotheses are those of theorem 22. The constants $`C`$ and $`\varepsilon_0`$ are chosen before the coefficients and the data. They depend on the coefficients only through $`\ell`$ and the bound $`M`$ of order $`k`$, and not on the data, whose size enters through the factor $`N`$. For every $`\varepsilon\in(0,\varepsilon_0)`$, every admissible family with these constants, every `E`, every solution $`u`$, every $`r\in[1,\infty]`$ and every $`c_0\gt0`$,
+
+```math
+\Vert\nabla u\Vert_{L^r(\Omega)}\ge c_0\,\varepsilon^{1/r-1}\qquad\text{implies}\qquad
+\Vert\nabla(u-w_J)\Vert_{L^r(\Omega)}\le \frac{CN}{c_0}\,\ell_r\,\varepsilon^{(J+1)/4}\,\Vert\nabla u\Vert_{L^r(\Omega)} .
+```
+
+If $`g`$ oscillates along the boundary, then theorem 24 gives a constant $`c_0`$ for all small $`\varepsilon`$ and all $`r`$. Only the first derivative occurs.
+
+```lean
+def Expansion.RelativeError.Stmt : Prop :=
+  ∀ {d m : ℕ} (Ω : SmoothDomain d) (col : Collar Ω) (ell : ℝ),
+    2 ≤ d →
+    ∀ (J σ : ℕ),
+    ∃ k : ℕ, ∀ (M H : ℝ) (Hs : ℕ → ℝ),
+    ∃ (C ε₀ : ℝ), 0 < C ∧ 0 < ε₀ ∧
+    ∀ (A : Coeff d m) (χ : Corrector d m),
+    Elliptic ell A → SmoothCoefficients A → CoefficientBound k M A → IsCorrector A χ →
+    ∀ f g (N : ℝ), SmoothDatum f → SmoothDatum g → DataBound Ω k N f → BoundaryDataBound col k N g →
+    ∀ ε ∈ Ioo 0 ε₀, ∀ P, AdmissibleTo col (ε ^ (1 / 4 : ℝ)) J k H Hs σ P →
+    ∀ E, IsExpansion col A χ f g ε J P E → ∀ u, Solves Ω A f g ε u → ∀ r : ℝ≥0∞, 1 ≤ r →
+    ∀ c₀ > 0,
+      ENNReal.ofReal (c₀ * ε ^ (r.toReal⁻¹ - 1 : ℝ)) ≤ eLpNorm (fderiv ℝ u) r (volume.restrict Ω.interior) →
+      eLpNorm (fderiv ℝ fun x => u x - approximation col ε J P E x) r (volume.restrict Ω.interior) ≤
+        ENNReal.ofReal (C * N / c₀ * loss ε r * ε ^ ((J + 1) / 4 : ℝ)) *
+          eLpNorm (fderiv ℝ u) r (volume.restrict Ω.interior)
+```
+
+## 26. A flat piece with a rational normal: no limit
+
+[`Expansion.FlatNoLimit.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Proposition 1.4 (i)).
+
+There are a smooth domain in the plane whose normal is $`e_1`$ near one boundary point, a smooth scalar datum $`g`$ and a point $`x_0\in\Omega`$, such that for every family of solutions $`u_\varepsilon`$, $`\varepsilon\gt0`$, of $`-\Delta u_\varepsilon=0`$ in $`\Omega`$, $`u_\varepsilon=g(x,x/\varepsilon)`$ on $`\Sigma`$, the value $`u_\varepsilon(x_0)`$ has no limit as $`\varepsilon\to0`$. Such families exist by theorem 18. In Lean $`e_1`$ is `basis 0`.
+
+```lean
+def FlatPiece (Ω : SmoothDomain d) (ν : Point d) : Prop :=
+  ∃ p₀ ∈ Ω.boundary, ∃ s > 0, ∀ p ∈ Ω.boundary, Dist.dist p p₀ < s → Ω.normal p = ν
+
+def identityCoeff (d m : ℕ) : Coeff d m := fun _ i j => if i = j then 1 else 0
+```
+
+```lean
+def Expansion.FlatNoLimit.Stmt : Prop :=
+  ∃ (Ω : SmoothDomain 2) (g : TwoScale 2 1) (x₀ : Point 2),
+    FlatPiece Ω (basis 0) ∧ SmoothDatum g ∧ x₀ ∈ Ω.interior ∧
+    ∀ u : ℝ → Field 2 1, (∀ ε > 0, Solves Ω (identityCoeff 2 1) 0 g ε (u ε)) →
+      ¬ ∃ L, Tendsto (fun ε => u ε x₀) (𝓝[>] 0) (𝓝 L)
+```
+
+## 27. A flat piece with an irrational normal: no rate
+
+[`Expansion.FlatNoRate.Stmt`](../BoundaryLayers/Statements/Main/Expansion.lean)
+(expansion paper, Proposition 1.4 (ii)).
+
+There are a smooth domain in the plane with normal $`\nu`$ near one boundary point, where no nonzero $`k\in\mathbb Z^2`$ is parallel to $`\nu`$, a smooth datum $`g`$ and $`x_0\in\Omega`$, such that for every family of solutions $`u_\varepsilon(x_0)\to0`$, and for every $`\gamma\gt0`$ and every number $`M`$ there are arbitrarily small $`\varepsilon`$ with $`\varepsilon^{-\gamma}\vert u_\varepsilon(x_0)\vert\ge M`$.
+
+```lean
+def Expansion.FlatNoRate.Stmt : Prop :=
+  ∃ (Ω : SmoothDomain 2) (ν : Point 2) (g : TwoScale 2 1) (x₀ : Point 2),
+    FlatPiece Ω ν ∧ (∀ k : Fin 2 → ℤ, k ≠ 0 → project ν (lattice k) ≠ 0) ∧
+    SmoothDatum g ∧ x₀ ∈ Ω.interior ∧
+    ∀ u : ℝ → Field 2 1, (∀ ε > 0, Solves Ω (identityCoeff 2 1) 0 g ε (u ε)) →
+      Tendsto (fun ε => u ε x₀) (𝓝[>] 0) (𝓝 0) ∧
+      ∀ γ > 0, ∀ M : ℝ, ∃ᶠ ε in 𝓝[>] 0, M ≤ ε ^ (-γ : ℝ) * ‖u ε x₀‖
+```

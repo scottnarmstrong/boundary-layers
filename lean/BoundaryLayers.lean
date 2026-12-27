@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import BoundaryLayers.Proofs.Expansion.Assembly
 public import BoundaryLayers.Proofs.Main.Data.Assembly
 public import BoundaryLayers.Proofs.Main.Higher.Assembly
 public import BoundaryLayers.Proofs.Main.Holder.Assembly
@@ -13,4 +14,4 @@ public import BoundaryLayers.Proofs.Main.Rates.Assembly
 public import BoundaryLayers.Proofs.Main.Sharp.Assembly
 
 /-! Lean formalization of boundary layers in periodic homogenization. See `README.md`.
-This module imports the fourteen main theorems. -/
+This module imports the twenty-seven main theorems. -/
