@@ -87,7 +87,7 @@ There are similar bounds for all higher derivatives, and bounds in $L^r(\Omega)$
 
 ![The gradient near the boundary, and the error of the expansion](figures/layer.png)
 
-*The unit disk with $A=I$ and the boundary values $a(p) e^{2\pi iy_1}$, where $a$ is a smooth function. Left: the size of $\varepsilon\nabla u$ for $\varepsilon=1/300$, at the distance $\delta$ from a boundary point with the normal vector $n$. The curve is the depth of the layer in the half-space with the same normal. Near the lattice direction $e_1$ the layer is much deeper. Right: the largest error of the gradient after $J+1$ terms, multiplied by $\varepsilon+\delta$, for thirteen values of $\varepsilon$. The dashed lines show the powers of $\varepsilon$ in the theorem.*
+The unit disk with $A=I$ and the boundary values $a(p) e^{2\pi iy_1}$, where $a$ is a smooth function. Left: the size of $\varepsilon\nabla u$ for $\varepsilon=1/300$, at the distance $\delta$ from a boundary point with the normal vector $n$. The curve is the depth of the layer in the half-space with the same normal. Near the lattice direction $e_1$ the layer is much deeper. Right: the largest error of the gradient after $J+1$ terms, multiplied by $\varepsilon+\delta$, for thirteen values of $\varepsilon$. The dashed lines show the powers of $\varepsilon$ in the theorem.
 
 ## The ideas of the proofs
 
