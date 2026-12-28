@@ -7,7 +7,7 @@ This repository contains a [formalization in Lean 4](lean/README.md) of the main
 
 <p align="center"><img src="figures/sphere.webp" width="640" alt="A turning sphere with a relief: cones of different heights sit at the directions of the lattice vectors"></p>
 
-*Homogenized boundary data on the unit sphere in dimension three (computed). The height of the relief above the direction $n$ is the value at the boundary point with the normal vector $n$; negative values are blue and positive values orange. The function has cones at the directions of the lattice vectors, and they become smaller very fast when the vector gets longer.*
+*Homogenized boundary data on the unit sphere in dimension three (computed). The height of the relief above the direction n is the value at the boundary point with the normal vector n; negative values are blue and positive values orange. The function has cones at the directions of the lattice vectors, and they become smaller very fast when the vector gets longer.*
 
 | | |
 |---|---|
@@ -61,7 +61,7 @@ Each term of the series is a cone with its vertex at $\nu$, up to terms of highe
 
 <p align="center"><img src="figures/decomposition.svg" width="820" alt="The homogenized datum in the plane as the sum of a smooth function and of cones, and its derivative"></p>
 
-*An example in the plane, as a function of the angle of $n$ (computed). At the top $\bar g$ and its smooth part, in the middle the cones, whose slopes are computed from the formula below. At the bottom the derivatives. The derivative of $\bar g$ jumps at the lattice directions, and that of the smooth part has no visible jumps.*
+*An example in the plane, as a function of the angle of n (computed). At the top ḡ and its smooth part, in the middle the cones, whose slopes are computed from the formula below. At the bottom the derivatives. The derivative of ḡ jumps at the lattice directions, and that of the smooth part has no visible jumps.*
 
 ### Why a rational direction makes a cone
 
@@ -69,7 +69,7 @@ Take a half-space whose normal is close to the rational direction $\nu$. In a fi
 
 ![Solutions in three half-planes whose normal vectors tend to a lattice direction](figures/two-layers.png)
 
-*First row: solutions in half-planes, with the boundary at the bottom, for three normal vectors at the distance $\rho$ from $\nu=(1,0)$. Second row: the solutions of the homogenized equation whose boundary values are the limits for $n=\nu$, as a function of the position of the boundary. Above the first layer the two agree better and better when $\rho$ becomes small. Far from the boundary the solutions in the first row tend to $0.24$, $0.13$ and $0.06$. This is $\bar g$, and it is nearly proportional to $\rho$.*
+*First row: solutions in half-planes, with the boundary at the bottom, for three normal vectors at the distance ρ from ν = (1, 0). Second row: the solutions of the homogenized equation whose boundary values are the limits for n = ν, as a function of the position of the boundary. Above the first layer the two agree better and better when ρ becomes small. Far from the boundary the solutions in the first row tend to 0.24, 0.13 and 0.06. This is ḡ, and it is nearly proportional to ρ.*
 
 That the second problem determines the value of $\bar g$ at $\nu$ was shown by [Feldman and Zhang 2019](https://doi.org/10.2140/apde.2019.12.1963). It also determines the slope of the cone:
 
@@ -95,7 +95,7 @@ If there is a single point at which $\bar g$ is not differentiable, then this is
 
 <p align="center"><img src="figures/spaces.svg" width="560" alt="The range of the spaces in dimension three"></p>
 
-*The spaces $W^{s,p}(\partial\Omega)$ in dimension three. The homogenized data belong to all spaces below the orange line, for finite $p$. Above the line all functions are $C^1$, and in general $\bar g$ is not.*
+*The spaces W<sup>s,p</sup>(∂Ω) in dimension three. The homogenized data belong to all spaces below the orange line, for finite p. Above the line all functions are C<sup>1</sup>, and in general ḡ is not.*
 
 In particular $\bar g$ is Lipschitz. A short [note](paper/homogenized-boundary-data.pdf) in this repository has a direct proof of this fact, and an explicit example in which $\bar g$ is not differentiable; both are formalized as well.
 
@@ -133,7 +133,7 @@ There are similar bounds for all higher derivatives, and bounds in $L^r(\Omega)$
 
 ![The gradient near the boundary, and the error of the expansion](figures/layer.png)
 
-*The unit disk with $A=I$ and the boundary values $a(p) e^{2\pi iy_1}$, where $a$ is a smooth function. Left: the size of $\varepsilon\nabla u$ for $\varepsilon=1/300$, at the distance $\delta$ from a boundary point with the normal vector $n$. The curve is the depth of the layer in the half-space with the same normal. Near the lattice direction $e_1$ the layer is much deeper. Right: the largest error of the gradient after $J+1$ terms, multiplied by $\varepsilon+\delta$, for thirteen values of $\varepsilon$. The dashed lines show the powers of $\varepsilon$ in the theorem.*
+*The unit disk with A = I and the boundary values a(p) e<sup>2πiy₁</sup>, where a is a smooth function. Left: the size of ε∇u for ε = 1/300, at the distance δ from a boundary point with the normal vector n. The curve is the depth of the layer in the half-space with the same normal. Near the lattice direction e₁ the layer is much deeper. Right: the largest error of the gradient after J + 1 terms, multiplied by ε + δ, for thirteen values of ε. The dashed lines show the powers of ε in the theorem.*
 
 ## The ideas of the proofs of convergence
 

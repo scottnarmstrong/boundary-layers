@@ -6,7 +6,7 @@ The regularity theorem of [Step 4](4-two-directions.md) compares two directions 
 
 ![Solutions in three half-planes whose normal vectors tend to a lattice direction](../figures/two-layers.png)
 
-*First row: solutions in half-planes, with the boundary at the bottom. The normal vector is at the distance $\rho$ from the lattice direction $e_1$. Second row: the solutions of the homogenized equation whose boundary values are the limits for $n=e_1$.*
+*First row: solutions in half-planes, with the boundary at the bottom. The normal vector is at the distance ρ from the lattice direction e₁. Second row: the solutions of the homogenized equation whose boundary values are the limits for n = e₁.*
 
 ## What is hard
 
