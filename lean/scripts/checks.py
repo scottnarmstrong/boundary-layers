@@ -107,6 +107,12 @@ NOTATIONS = {
     'local notation "adj" => (ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := E) (F := F))',
 }
 
+# The kernel and the comparator check what a proof file proves, whatever its names and notations stand for. So a proof
+# file may open any namespace locally and abbreviate any term. The scan then covers the term.
+PROOFS = "BoundaryLayers/Proofs/"
+LOCAL_OPEN = re.compile(rf"open (?:scoped )?{NAME}(?: {NAME})* in(?: .*)?")
+LOCAL_NOTATION = re.compile(r"""(?m)^local notation(?: (?:"[\w'(), ]+"|\w+))+ => """)
+
 # The Lake file is executable Lean. Permit this package declaration and its two
 # library targets, with the Mathlib revision allowed to change.
 LAKEFILE = """
@@ -144,7 +150,7 @@ def check_opens(name, text):
         require(not text[start:word.start()].strip(), f"{name}: unexpected open syntax")
         command = OPEN_COMMAND.match(text, start)
         first = command[0].splitlines()[0].strip()
-        if first in LOCAL_OPENS:
+        if first in LOCAL_OPENS or name.startswith(PROOFS) and LOCAL_OPEN.fullmatch(first):
             continue
         decl = " ".join(command[0].split())
         require(OPEN_DECL.fullmatch(decl) and not {"in", "hiding", "renaming"} & set(decl.split())
@@ -166,6 +172,8 @@ def scan(name, text, groups):
     # Only these complete lines may introduce notation or change options.
     checked = "\n".join(line for line in text.splitlines()
                         if line.strip() not in NOTATIONS | {OPTION})
+    if name.startswith(PROOFS):
+        checked = LOCAL_NOTATION.sub("", checked)
     require('"' not in checked, f"{name}: unexpected string literal")
     require(not re.search(r"(?<![\w'])set_option(?![\w'])", checked),
             f"{name}: unexpected set_option")
@@ -236,13 +244,44 @@ def sources(root, groups):
 DECL = re.compile(rf"(?m)^(?:def|abbrev|structure) ({NAME})(?=\s|$)")
 
 
-def declarations(body):
-    matches = list(DECL.finditer(body))
-    require(matches, "expected definitions")
-    context = body[:matches[0].start()].strip("\n")
-    decls = [(m[1], body[m.start():end].rstrip())
-             for m, end in zip(matches, [m.start() for m in matches[1:]] + [len(body)])]
-    return context, decls
+def items(body):
+    """The commands and the declarations of a module, as pairs (name, text). The name of a command is None, and the name
+    of a declaration contains the namespaces inside of the module."""
+    found, scopes = [], []
+    for row in body.splitlines():
+        if row[0].isspace():
+            require(found, "unexpected indentation")
+            found[-1] = (found[-1][0], found[-1][1] + "\n" + row)
+        elif match := DECL.match(row):
+            found.append((".".join([n for word, n in scopes if word == "namespace"] + [match[1]]), row))
+        else:
+            word, _, name = row.partition(" ")
+            require(word in ("open", "variable", "namespace", "section", "end"), f"unexpected command: {row}")
+            if word in ("namespace", "section"):
+                require(re.fullmatch(NAME, name), f"unexpected command: {row}")
+                scopes.append((word, name))
+            elif word == "end":
+                require(scopes and scopes.pop()[1] == name, f"unexpected command: {row}")
+            found.append((None, row))
+    require(not scopes, "missing end")
+    return found
+
+
+def select(module, names):
+    """The text of a module without its other declarations, and without the inner namespaces and sections which then
+    contain no declaration."""
+    kept, scopes = [], []
+    for name, text in module:
+        if name is not None and name not in names:
+            continue
+        if name is None and text.startswith(("namespace ", "section ")):
+            scopes.append(len(kept))
+        kept.append((name, text))
+        if name is None and text.startswith("end "):
+            start = scopes.pop()
+            if all(n is None for n, _ in kept[start:]):
+                del kept[start:]
+    return "\n".join(text for _, text in kept)
 
 
 # The comparator files write the proofs of these two bounds for indices as terms. The tactic `omega` leaves an auxiliary
@@ -261,39 +300,50 @@ def comparator_form(text):
 
 MAIN_DEFS = "BoundaryLayers/Defs/Main/"
 MAIN_STATEMENTS = "BoundaryLayers/Statements/Main/"
+# The files of Statements/Main which belong to a group, if it is not the single file with the name of the group.
+STATEMENTS = {"Structure": ("Structure", "Principal", "Cones", "Points")}
 # Groups whose statements also use definitions outside of Defs/Main, with the modules which they may copy from. The other
-# modules of Defs/Expansion are interfaces of the proof and must not enter a statement.
+# modules of these folders are interfaces of the proof and must not enter a statement.
 EXTRA_DEFS = {
-    "Expansion": tuple(f"BoundaryLayers/Defs/Expansion/{m}.lean"
-                       for m in ("Domain", "Patches", "LayerStep", "Recursion", "Data")),
+    group: tuple(f"BoundaryLayers/Defs/{m}.lean" for m in modules) for group, modules in {
+        "Expansion": ("Expansion/Domain", "Expansion/Patches", "Expansion/LayerStep", "Expansion/Recursion",
+                      "Expansion/Data"),
+        "Structure": ("Cell/Torus", "Data/Comparison", "Kink/Scalar", "Lift/Boundary", "Phase/Spectrum",
+                      "Regularity/Abstract", "Regularity/Ball", "Regularity/Kernel", "Regularity/Layer",
+                      "Regularity/Principal", "Regularity/Spaces", "Regularity/Sphere", "Regularity/Tail",
+                      "Trace/Faces"),
+    }.items()
 }
 
 
-def library_sections(code, extra=()):
-    sections = []
+def statement_files(group):
+    return [f"{MAIN_STATEMENTS}{m}.lean" for m in STATEMENTS.get(group, (group,))]
+
+
+def library_modules(code, extra=()):
+    modules = {}
     for name, text in code.items():
         if not (name.startswith((MAIN_DEFS, MAIN_STATEMENTS)) or name in extra):
             continue
         _, body = header(text)
-        match = re.fullmatch(r"@\[expose\] public section\n(.*?)\nnoncomputable section\n"
-                             r"namespace BoundaryLayers\n(.*?)\nend BoundaryLayers", body, re.S)
-        require(match, f"{name}: unexpected definition module format")
-        context, decls = declarations(match[2])
-        sections.append((name, match[1] + ("\n" + context if context else ""), decls))
-    return sections
+        match = re.fullmatch(rf"@\[expose\] public section\n(.*?)noncomputable section\n"
+                             rf"namespace BoundaryLayers(?:\.({NAME}))?\n(.*)\nend BoundaryLayers(?:\.({NAME}))?",
+                             body, re.S)
+        require(match and match[2] == match[4], f"{name}: unexpected definition module format")
+        inner = f"namespace {match[2]}\n{match[3]}\nend {match[2]}" if match[2] else match[3]
+        modules[name] = items(match[1] + inner)
+    return modules
 
 
 def needed_definitions(group, names, definitions):
     """Follow the names used by the statements and their definitions, including dotted prefixes (such as a structure
-    name in a field projection). In a group of EXTRA_DEFS, read identifiers with all letters, so that `Ω.f` is not the
-    bare name `f`, and follow field access instead: `x.f` uses a definition `S.f` of a structure `S` of the library."""
+    name in a field projection) and names relative to the namespace of the definition. Field access `x.f` uses a
+    definition `S.f` of a structure `S` of the library, and not a definition `f`."""
     members = {}
-    word = UNICODE_NAME if group in EXTRA_DEFS else NAME
-    if group in EXTRA_DEFS:
-        for n in definitions:
-            structure, dot, member = n.rpartition(".")
-            if dot and structure in definitions:
-                members.setdefault(member, []).append(n)
+    for n in definitions:
+        structure, dot, member = n.rpartition(".")
+        if dot and structure in definitions:
+            members.setdefault(member, []).append(n)
     needed = set()
     pending = [n.removesuffix(".proof") + ".Stmt" for n in names]
     while pending:
@@ -302,13 +352,14 @@ def needed_definitions(group, names, definitions):
             continue
         require(n in definitions, f"{group}: missing library declaration {n}")
         needed.add(n)
-        for match in re.finditer(word, definitions[n]):
+        scopes = [""] + [n[:dot.end()] for dot in re.finditer(r"\.", n)]
+        for match in re.finditer(UNICODE_NAME, definitions[n]):
             parts = match[0].split(".")
-            pending.extend(p for i in range(1, len(parts) + 1)
-                           if (p := ".".join(parts[:i])) in definitions and p not in needed)
             dotted = definitions[n][:match.start()].endswith(".")
-            pending.extend(p for part in parts[0 if dotted else 1:] for p in members.get(part, [])
-                           if p not in needed)
+            if not dotted:
+                pending.extend(p for i in range(1, len(parts) + 1) for scope in scopes
+                               if (p := scope + ".".join(parts[:i])) in definitions)
+            pending.extend(p for part in parts[0 if dotted else 1:] for p in members.get(part, []))
     return needed
 
 
@@ -321,27 +372,27 @@ def validate_comparators(root, groups, code):
     """Validate every group and return the exact configuration objects to use."""
     folder = root / "Comparator"
     require({p.name for p in folder.iterdir()} == set(groups), "comparator groups differ from manifest")
-    # The manifest must cover every main statement, in its defining module's order.
-    stated = {}
-    for name, text in code.items():
-        if name.startswith("BoundaryLayers/Statements/Main/"):
-            _, body = header(text)
-            names = [m[1].removesuffix(".Stmt") + ".proof" for m in DECL.finditer(body)
-                     if m[1].endswith(".Stmt")]
-            stated[Path(name).stem] = names
-    require(stated == groups, "theorem manifest differs from main statements")
+    # The manifest must cover every main statement.
+    main = library_modules(code)
+    require({name for name in main if name.startswith(MAIN_STATEMENTS)}
+            == {name for group in groups for name in statement_files(group)}, "statement files differ from manifest")
+    for group, names in groups.items():
+        stated = [n.removesuffix(".Stmt") + ".proof" for file in statement_files(group) for n, _ in main[file]
+                  if n is not None and n.endswith(".Stmt")]
+        require(sorted(names) == sorted(stated), f"{group}: theorem manifest differs from main statements")
     configs = {}
     for group, names in groups.items():
         base = f"Comparator/{group}/"
         extra = EXTRA_DEFS.get(group, ())
-        library = library_sections(code, extra)
-        definitions = {n: d for _, _, ds in library for n, d in ds}
-        require(len(definitions) == sum(len(ds) for _, _, ds in library), "duplicate library definitions")
+        library = library_modules(code, extra)
+        declared = [d for module in library.values() for d in module if d[0] is not None]
+        definitions = dict(declared)
+        require(len(definitions) == len(declared), "duplicate library definitions")
         needed = needed_definitions(group, names, definitions)
         # All of Defs/Main, and those further modules which supply a definition.
         imports_from_library = mathlib_imports(code, [
             name for name in code if name.startswith(MAIN_DEFS)
-            or name in extra and any(n in needed for n, _ in next(ds for m, _, ds in library if m == name))])
+            or name in extra and any(n in needed for n, _ in library[name])])
         config = read_json(root / base / "comparator.json")
         require(isinstance(config, dict), f"{group}: invalid comparator configuration")
         expected = {"challenge_module": f"Comparator.{group}.Challenge",
@@ -372,13 +423,14 @@ def validate_comparators(root, groups, code):
                 f"{group}: unexpected code outside definition sections")
         copied = []
         for section in sections:
-            context, decls = declarations(section)
-            # Each section is an ordered selection of one library module's declarations,
-            # with the same opens and variables. Compare whole declarations, including Stmt.
-            selected = {n for n, _ in decls}
-            require(any(context == ctx and decls == [(n, comparator_form(d)) for n, d in ds if n in selected]
-                        for _, ctx, ds in library), f"{group}: definitions or context differ from library")
-            copied.extend(n for n, _ in decls)
+            # Each section is an ordered selection of one library module's declarations, with the same opens, variables
+            # and namespaces. Compare the whole text, including Stmt; only the lines may be broken differently, since
+            # comparator_form makes some of them longer.
+            selected = [n for n, _ in items(section) if n is not None]
+            require(selected and any(section.split() == comparator_form(select(module, selected)).split()
+                                     for module in library.values()),
+                    f"{group}: definitions or context differ from library")
+            copied.extend(selected)
         require(set(copied) == needed, f"{group}: missing or extra copied definitions")
         require(len(copied) == len(set(copied)) and
                 {n for n in copied if n.endswith(".Stmt")} == {n.removesuffix(".proof") + ".Stmt" for n in names},

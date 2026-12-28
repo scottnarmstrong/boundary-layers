@@ -1,0 +1,961 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{layerblue}{HTML}{2A6FC9}
+\definecolor{layerred}{HTML}{C9562A}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,pdftitle={The structure of homogenized boundary data}}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small The structure of homogenized boundary data}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ha}{\widehat A}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\wt}{\widetilde}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pv}{\operatorname{p.v.}}
+\title{The structure of homogenized boundary data}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We consider elliptic systems with smooth periodic coefficients in a smooth uniformly convex domain in $\R^d$, with Dirichlet or Neumann data which oscillate at the scale of the coefficients. We show that the homogenized boundary data are the sum of a smooth function and of a series of cones. The vertices are the boundary points with a rational normal vector, and the sizes of the cones decrease faster than every power of the height of the normal. Therefore the data are as regular as a single cone. They belong to $W^{s,p}$ for all $p<\infty$ and $s<1+\frac{d-1}p$, which is the full range below the embedding into $C^1$. If they fail to be differentiable at a single point, then they do not belong to $W^{s,p}$ with $s=1+\frac{d-1}p$ for any $p<\infty$. If they are differentiable everywhere, then they are of class $C^{1,1}$. At every point with a Diophantine normal vector, and so at almost every point, the data have a Taylor expansion of every order. Up to a linear function, the slope of a cone is an energy for the homogenized operator in a half-space, with boundary values which come from the boundary layers at the rational direction. We use this formula to give an example in which the data are not differentiable at any point with a rational normal vector.
+\end{abstract}
+
+\section{Introduction}\label{s.intro}
+
+\subsection{Homogenized boundary data}
+
+Let $d\ge2$, $m\ge1$, and let $A$ be a smooth $\Z^d$-periodic function whose values are linear maps on $\R^{d\times m}$, with
+\begin{equation}\label{e.ell}
+ A(y)\Xi\cdot\Xi\ge\lambda|\Xi|^2,\qquad |A(y)\Xi|\le M|\Xi|\qquad\text{for all }y\in\R^d,\ \Xi\in\R^{d\times m},
+\end{equation}
+where $\lambda>0$. No symmetry is assumed. Let $\Omega\subset\R^d$ be a smooth bounded convex domain whose boundary has positive curvature, with outer normal $n=n(x)$. Consider the Dirichlet problem
+\begin{equation}\label{e.D}
+ -\nabla\cdot\bigl(A(\tfrac x\varepsilon)\nabla u_\varepsilon\bigr)=0\ \text{ in }\Omega,\qquad u_\varepsilon(x)=g(x,\tfrac x\varepsilon)\ \text{ on }\partial\Omega,
+\end{equation}
+and the Neumann problem, with $\int_\Omega u_\varepsilon=0$,
+\begin{equation}\label{e.N}
+ -\nabla\cdot\bigl(A(\tfrac x\varepsilon)\nabla u_\varepsilon\bigr)=0\ \text{ in }\Omega,\qquad n\cdot A(\tfrac x\varepsilon)\nabla u_\varepsilon=\sum_{i,l}T_{il}\cdot\nabla\bigl(g_{il}(x,\tfrac x\varepsilon)\bigr)\ \text{ on }\partial\Omega,
+\end{equation}
+where $T_{il}=n_ie_l-n_le_i$. The data $g(x,y)$ are real, smooth, and $\Z^d$-periodic in~$y$. As $\varepsilon\to0$ the solutions converge in $L^2(\Omega)$ to the solutions of the same problems for the homogenized operator $-\nabla\cdot\ha\nabla$, with Dirichlet data $\bar g$ and Neumann data $\sum T_{il}\cdot\nabla\bar g_{il}$ which do not oscillate \cite{GVM,SZ1}; for the Neumann problem in dimension $d=2$ see~\cite{L}. We call $\bar g$ the \emph{homogenized data}. In the Neumann problem this is the array $(\bar g_{il})$, before the tangential differentiation.
+
+For almost every $x\in\partial\Omega$ the value $\bar g(x)$ is given by a boundary layer, that is, by the solution of a problem in the half-space tangent to $\partial\Omega$ at~$x$. In the Dirichlet problem the layer has the boundary values $g(x,\cdot)$, and $\bar g(x)$ is the constant to which it converges far from the boundary. The layers depend on the arithmetic of the normal vector, and the rational directions are dense. So it is not clear that $\bar g$ has any regularity. A sequence of papers \cite{GVM,AKMP,SZ1} led to the theorem of Shen and Zhuge~\cite{SZ2} that $\bar g\in W^{1,p}(\partial\Omega)$ for every $p<\infty$. The endpoint $p=\infty$ was reached in~\cite{L}, where it was also shown by an example that $\bar g$ need not be differentiable. This leaves open whether $\bar g$ has more than one derivative in $L^p$ for finite~$p$. A function with isolated conical points does, and a general Lipschitz function does not.
+
+In this paper we describe the structure of the homogenized data. They are the sum of a smooth function and of a series of cones, whose vertices are the points with rational normal. The series converges so fast that the data are as regular as a single cone.
+
+Throughout the paper $D=d-1$ is the dimension of~$\partial\Omega$. The letter $C$ denotes constants which depend only on $d$, $m$, $\lambda$, $M$, on bounds for finitely many derivatives of~$A$, and on the orders and exponents in the respective formula. In estimates for functions on $\partial\Omega$ they depend also on~$\Omega$.
+
+\subsection{The structure}
+
+Let $\cR\subset\Sph^{d-1}$ be the set of rational directions $\nu=k/|k|$ with $k\in\Z^d$ primitive, and call $N_\nu=|k|$ the \emph{height} of~$\nu$. Near $\nu$ we use polar coordinates on the sphere,
+\begin{equation}\label{e.polar}
+ n=\sqrt{1-\rho^2}\,\nu+\rho\,\omega,\qquad 0\le\rho<1,\quad\omega\perp\nu,\ |\omega|=1 .
+\end{equation}
+If several directions $\nu$ occur, then we denote these coordinates of $n$ by $\rho_\nu$ and~$\omega_\nu$. A \emph{conical term} at~$\nu$ is a function $\rho_\nu B(\rho_\nu,\omega_\nu)$, where $B$ is smooth for $0\le\rho\le\frac12$ and vanishes near $\rho=\frac12$, and which is continued by zero to the whole sphere. Its part of first order, $\rho_\nu B(0,\omega_\nu)$, is a cone with vertex~$\nu$.
+
+\begin{theorem}[Structure]\label{t.structure}
+In each of the two problems the homogenized data are given by
+\begin{equation}\label{e.kernel}
+ \bar g(x)=\int_{\T^d}K(n(x),y)\,g(x,y)\,dy ,
+\end{equation}
+with a kernel~$K$ which depends only on~$A$, and which is the sum of a smooth function and of one conical term at each rational direction,
+\begin{equation}\label{e.series}
+ K(n)=K_0(n)+\sum_{\nu\in\cR}\rho_\nu B_\nu(\rho_\nu,\omega_\nu) .
+\end{equation}
+For all integers $j,s,q\ge0$
+\begin{equation}\label{e.norms}
+ \|K_0\|_{C^j(H^s(\T^d))}+\sum_{\nu\in\cR}N_\nu^q\,\|B_\nu\|_{C^j(H^s(\T^d))}\le C .
+\end{equation}
+\end{theorem}
+
+Here $K(n)$ is the function $K(n,\cdot)$ on the torus. The norm of $K_0$ is taken over the sphere, and that of $B_\nu$ over all $\omega$ and $0\le\rho\le\frac12$. The boundary layers determine $\bar g(x)$ only for almost every~$x$, and there \eqref{e.kernel} holds (Section~\ref{s.layers}). The right side is continuous, and from now on $\bar g$ denotes the continuous representative.
+
+So the cones are dense, but most of them are tiny. Since $\partial\Omega$ has positive curvature, the Gauss map $x\mapsto n(x)$ is a diffeomorphism onto the sphere. So $\bar g$ itself is a smooth function plus a series of conical terms, with vertices at the points with rational normal, and with bounds which are linear in~$g$. In particular $\bar g$ is differentiable at every point with irrational normal. The results of the next two subsections follow from Theorem~\ref{t.structure} alone.
+
+\subsection{Regularity}
+
+For $j\ge0$ let
+\[
+ \|g\|_{C^jL^2}=\sum_{i\le j}\sup_{x\in\partial\Omega}\Bigl(\int_{\T^d}|\nabla_x^ig(x,y)|^2\,dy\Bigr)^{1/2}
+\]
+with tangential derivatives in~$x$, and for $1\le p\le\infty$ let
+\[
+ s_p=1+\frac Dp .
+\]
+This is the critical exponent for the embedding into~$C^1$: if $p<\infty$ and $s>s_p$, then $W^{s,p}(\partial\Omega)\subset C^1(\partial\Omega)$. For $p<\infty$, a cone which is not linear belongs to $W^{s,p}$ near its vertex if and only if $s<s_p$. The homogenized data are as regular as such a cone.
+
+\begin{theorem}[Regularity]\label{t.regularity}
+The homogenized data of both problems satisfy
+\begin{align}
+ \|\bar g\|_{B^{s_p}_{p,\infty}(\partial\Omega)}&\le C\|g\|_{C^JL^2}&&\text{for }1\le p\le\infty\text{ and integers }J>s_p,\label{e.besov}\\
+ \|\bar g\|_{W^{s,p}(\partial\Omega)}&\le C\|g\|_{C^{\lceil s\rceil}L^2}&&\text{for }1\le p<\infty\text{ and }0<s<s_p.\label{e.sobolev}
+\end{align}
+\end{theorem}
+
+For instance, $\bar g\in W^{2,p}(\partial\Omega)$ for all $p<d-1$ if $d\ge3$, and in every dimension there is for each finite~$p$ an $s>1$ with $\bar g\in W^{s,p}(\partial\Omega)$. Since $\bar g$ is not of class $C^1$ in general, no estimate is possible for $s>s_p$, and \eqref{e.sobolev} covers the full range $s<s_p$. The estimate~\eqref{e.besov} is on the critical line. For $p=\infty$ it is the Zygmund class; the Lipschitz estimate of~\cite{L}, which also follows from Theorem~\ref{t.structure}, is stronger.
+
+The individual derivatives satisfy an estimate at the endpoint: for integers $2\le j\le D$ the weak derivatives of order $j$ belong to $L^{D/(j-1),\infty}(\partial\Omega)$, with norm at most $C\|g\|_{C^jL^2}$. If $d=2$, then the derivative $\bar g'$ is of bounded variation, and $\bar g''$ is the sum of a bounded function and of an absolutely convergent series of point masses at the points with rational normal.
+
+We say that $\bar g$ has a \emph{kink} at a point of $\partial\Omega$ if it is not differentiable there.
+
+\begin{theorem}[The effect of one kink]\label{t.sharp}
+If $\bar g$ has a kink, then
+\[
+ \bar g\notin W^{s_p,p}(\partial\Omega)\qquad\text{for every }1\le p<\infty .
+\]
+If $\bar g$ has no kink, then $\bar g\in C^{1,1}(\partial\Omega)$, and
+\[
+ \bar g\in W^{s,p}(\partial\Omega)\qquad\text{for all }1\le p<\infty\text{ and }0<s<s_p+1 .
+\]
+\end{theorem}
+
+So one kink excludes $\bar g$ from all critical Sobolev spaces with $p<\infty$, and without a kink $\bar g$ has one more derivative.
+
+On the scale of Besov spaces the dichotomy is the same for a finite third index. If there is a kink, then $\bar g$ does not belong to $B^{s_p}_{p,q}(\partial\Omega)$ for any $1\le p\le\infty$ and $0<q<\infty$. So the index~$\infty$ in~\eqref{e.besov} cannot be replaced by a finite one. If there is no kink, then \eqref{e.besov} and~\eqref{e.sobolev} hold with $s_p+1$ in place of $s_p$, if one more derivative of $g$ is used:
+\begin{align*}
+ \|\bar g\|_{B^{s_p+1}_{p,\infty}(\partial\Omega)}&\le C\|g\|_{C^{J+1}L^2}&&\text{for }1\le p\le\infty\text{ and integers }J>s_p+1,\\
+ \|\bar g\|_{W^{s,p}(\partial\Omega)}&\le C\|g\|_{C^{\lceil s\rceil+1}L^2}&&\text{for }1\le p<\infty\text{ and }0<s<s_p+1 .
+\end{align*}
+For $d\ge3$ the dichotomy can also be seen in the derivatives of order~$d$. They are integrable functions if there is no kink, and otherwise they are not all measures (Proposition~\ref{p.measure}).
+
+\subsection{Expansions}
+
+The height of a rational direction which is close to a Diophantine normal is large, and the cones of large height are very small. Therefore they cannot be seen from such a point, to any order. For $0<\kappa\le1$ and $\sigma>0$ let
+\begin{equation}\label{e.dio}
+ \mathcal E_{\kappa,\sigma}=\bigl\{x_0\in\partial\Omega:\ |n(x_0)-\nu|\ge\kappa N_\nu^{-\sigma}\ \text{ for all }\nu\in\cR\bigr\} .
+\end{equation}
+A normal $n(x_0)$ is called \emph{Diophantine} if $x_0$ belongs to one of these sets. This is the usual condition: the distance of every $k\in\Z^d\setminus\{0\}$ from the line $\R n(x_0)$ is at least $\kappa'|k|^{1-\sigma}$, with a constant $\kappa'$ comparable to~$\kappa$. The sets are empty if $\sigma<\frac dD$, by Dirichlet's theorem on Diophantine approximation. If $\sigma>\frac dD$, then the measure of $\partial\Omega\setminus\mathcal E_{\kappa,\sigma}$ is at most $C\kappa^D$. So almost every point of $\partial\Omega$ has a Diophantine normal.
+
+\begin{theorem}[Expansion at Diophantine normals]\label{t.diophantine}
+At every point with Diophantine normal the homogenized data have a Taylor expansion of every order. More precisely, for all $0<\kappa\le1$ and $\sigma>0$ there is a function $G\in C^\infty(\partial\Omega)$ such that
+\begin{equation}\label{e.flat}
+ |\bar g(x)-G(x)|\le C\kappa^{-l}\,|x-x_0|^{l+1}\,\|g\|_{C^0L^2}
+\end{equation}
+for all $x_0\in\mathcal E_{\kappa,\sigma}$, all $x\in\partial\Omega$ and all integers $l\ge0$.
+\end{theorem}
+
+So one smooth function gives the expansions of all orders at all points of $\mathcal E_{\kappa,\sigma}$. It satisfies
+\begin{equation}\label{e.Gsmooth}
+ \|G\|_{C^{l+1}(\partial\Omega)}\le C\kappa^{-l}\,\|g\|_{C^{l+1}L^2}\qquad\text{for all }l\ge0 .
+\end{equation}
+Here and in~\eqref{e.flat} the constants depend on~$\sigma$, but not on $x_0$ and~$\kappa$. Let $P_l$ be the Taylor polynomial of order~$l$ of $G$ at~$x_0\in\mathcal E_{\kappa,\sigma}$ in local coordinates~$z$, and let $z_0$ be the coordinate of~$x_0$. By \eqref{e.flat} and~\eqref{e.Gsmooth},
+\begin{equation}\label{e.taylor}
+ |\bar g-P_l(z)|\le C\kappa^{-l}\,|z-z_0|^{l+1}\,\|g\|_{C^{l+1}L^2}
+\end{equation}
+on every compact convex set in the domain of the coordinates which contains~$z_0$, where $C$ depends also on the coordinates and on this set, but not on $x_0$ and~$\kappa$.
+
+In particular $\bar g=G$ on $\mathcal E_{\kappa,\sigma}$. If we fix $\sigma>\frac dD$, then for every $0<\kappa\le1$ the homogenized data coincide with a smooth function outside of a set of measure at most~$C\kappa^D$. This does not mean that $\bar g$ is smooth near a point with Diophantine normal. In the example of Theorem~\ref{t.dense} there are kinks in every neighborhood of every point. At a point with rational normal~$\nu$ there is an expansion of a different kind, in integer powers of~$\rho$ to every order, with coefficients that are smooth functions of~$\omega$ and without logarithms (Proposition~\ref{p.expansion}).
+
+\subsection{The cones}
+
+Fix $\nu\in\cR$. We compute the cone at~$\nu$, first in the Dirichlet problem.
+
+For $s\in\R$ and a smooth periodic function~$f$ let $v_s$ be the bounded solution of $-\nabla\cdot A\nabla v_s=0$ in the half-space $\{x\cdot\nu<s\}$ with $v_s=f$ on the boundary. Along the boundary it is periodic with respect to the lattice $\Z^d\cap\nu^\perp$, and far from the boundary it converges to a vector $\varphi(s)$, which depends on the position~$s$ of the boundary. We call $\varphi$ the \emph{tail} of the layer. It is a smooth function with period $1/N_\nu$, so that
+\begin{equation}\label{e.phi}
+ \varphi(s)=\sum_{k\in\Z^d\cap\R\nu}c_k\,e^{\ii\alpha_ks},\qquad\alpha_k=2\pi k\cdot\nu .
+\end{equation}
+
+Now let $n$ be close to $\nu$ but not equal to it. The position $x\cdot\nu$ varies slowly along the plane $\{x\cdot n=0\}$: at a point~$x$ of this plane it is $-\rho\,x\cdot\omega$, up to terms of higher order in~$\rho$. So we expect that after a first layer the solution takes values close to $\varphi(-\rho\,x\cdot\omega)$. These oscillate along the plane with a frequency of order~$\rho$, and from there on the solution behaves like a solution of the homogenized equation (Figure~\ref{f.twolayers}). Feldman and Zhang~\cite{FZ} proved that this second problem determines the limit of the homogenized Dirichlet data at~$\nu$ along irrational directions. For linear systems the limit is the mean of~$\varphi$ for $f=g(x_0,\cdot)$, where $x_0$ is the point with normal~$\nu$, and does not depend on the direction $\omega$ in which $\nu$ is approached. The flux of the second problem is proportional to its frequency, and so to~$\rho$. This gives the cone.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \i in {0,...,95}{
+  \foreach \k in {0,...,27}{
+    \pgfmathsetmacro{\v}{100*sin(11.25*(\i+0.5))*exp(-(\k+0.5)/28*3.4)}
+    \pgfmathtruncatemacro{\w}{abs(\v)*0.62}
+    \ifdim\v pt>0pt
+      \fill[layerblue!\w!white] (\i*0.1,-0.17-\k*0.1) rectangle ++(0.104,-0.104);
+    \else
+      \fill[layerred!\w!white] (\i*0.1,-0.17-\k*0.1) rectangle ++(0.104,-0.104);
+    \fi}}
+\foreach \i in {0,...,79}{\pgfmathtruncatemacro{\w}{mod(\i,2)==0?75:15}\fill[black!\w!white] (\i*0.12,0) rectangle ++(0.12,-0.17);}
+\draw[line width=0.7pt] (0,0) -- (9.6,0);
+\draw[<->,line width=0.4pt] (0.8,0.22) -- node[above]{period $\sim1/(N_\nu\rho)$} (4.0,0.22);
+\draw[->,line width=0.4pt] (8.3,0.32) -- node[above]{$\approx-\omega$} (9.4,0.32);
+\node[anchor=west] at (9.85,0.06) {first layer};
+\node[anchor=west,align=left] at (9.85,-1.08) {boundary value $\varphi$,\\homogenized equation,\\depth $\sim1/(N_\nu\rho)$};
+\node[anchor=west] at (9.85,-2.65) {constant};
+\end{tikzpicture}
+\caption{Two layers near a rational direction~$\nu$ (schematic), for a normal at a small distance $\rho$ from~$\nu$. Below the first layer the solution has the boundary value $\varphi$, which varies slowly along the boundary, with period $1/(N_\nu\rho)$. The solution of the homogenized equation with this boundary value decays to a constant at a depth of the same order.}\label{f.twolayers}
+\end{figure}
+
+For a unit vector $\omega\perp\nu$ let $\mathcal N_\omega$ be the Dirichlet-to-Neumann map of the homogenized operator for boundary values which vary only in the direction~$\omega$. That is, if $w$ is the bounded solution of
+\[
+ -\nabla\cdot\ha\nabla w=0\ \text{ in }\{x\cdot\nu<0\},\qquad w(x)=\varphi(-x\cdot\omega)\ \text{ on }\{x\cdot\nu=0\},
+\]
+then $\nu\cdot\ha\nabla w(x)=(\mathcal N_\omega\varphi)(-x\cdot\omega)$ on the boundary. The map $\mathcal N_\omega$ multiplies the exponential $e^{\ii\alpha s}$ with $\alpha\ne0$ by a matrix $|\alpha|\Lambda_\pm(\omega)$, where the sign is that of~$\alpha$, and it maps constants to zero. For example, $\Lambda_\pm(\omega)$ is the identity if $\ha=I$.
+
+Two tails enter the formula for the cone. Let $x_0\in\partial\Omega$ be the point with normal~$\nu$. Let $\varphi$ be the tail for the coefficient $A$ and the function $f=g(x_0,\cdot)$, and let $\tilde\varphi$ be the $m\times m$ matrix whose columns are the tails for the adjoint coefficient $A^*$ and the columns of $-\sum_l\nu_l\chi_l^*$, where $\chi_l^*$ are the correctors of~$A^*$ (Section~\ref{s.layers}). We write $\av\cdot_s$ for the mean over a period in~$s$, and $\ha_{\nu\nu}=\sum_{i,l}\nu_i\ha_{il}\nu_l$, which is an invertible $m\times m$ matrix.
+
+\begin{theorem}[Cone formula]\label{t.cone}
+Let $\bar g$ be the homogenized Dirichlet data, and let $x_0\in\partial\Omega$ have a rational normal~$\nu$. There is a linear map $L:\nu^\perp\to\R^m$ such that, as $x\to x_0$,
+\begin{equation}\label{e.cone}
+ \bar g(x)=\bar g(x_0)+\rho\,\Bigl(L\omega+\ha_{\nu\nu}^{-1}\,\av{\tilde\varphi^\tr\,\mathcal N_\omega\varphi}_s\Bigr)+O(\rho^2),
+\end{equation}
+where $(\rho,\omega)$ are the coordinates~\eqref{e.polar} of~$n(x)$.
+\end{theorem}
+
+The mean energy in~\eqref{e.cone} is the only source of kinks: $\bar g$ has a kink at $x_0$ if and only if this function of the unit vectors $\omega\perp\nu$ is not the restriction of a linear function. In the Neumann problem the cones are given by an energy of the same kind, in which the slowly varying solutions are determined by their flux instead of their boundary value. Both formulas follow from Theorem~\ref{t.coneN}, which computes the first-order terms for arbitrary layers.
+
+For a scalar equation with symmetric coefficients
+\begin{equation}\label{e.scalar}
+ \Lambda_+(\omega)=\Lambda_-(\omega)=\sqrt{(\nu\cdot\ha\nu)(\omega\cdot\ha\omega)-(\nu\cdot\ha\omega)^2}\,,
+\end{equation}
+so the energy is an even function of~$\omega$, and there is a kink if and only if it does not vanish identically. The next theorem gives an example with a kink wherever there can be one. Let $\Omega$ be the unit ball and $m=1$. Let $a$ be a real smooth periodic function whose Fourier coefficients of nonzero frequency are all different from zero, and let $\mathsf u\in\R^d$ be orthogonal to no nonzero lattice vector. For $\eta\in\R$ with $|\eta|\,\|a\|_\infty<\frac12$ consider
+\[
+ A=(1+\eta a)I,\qquad g=-\mathsf u\cdot\nabla a\ \text{ in \eqref{e.D}},\qquad g_{il}=-\mathsf u_l\,\partial_ia\ \text{ in \eqref{e.N}}.
+\]
+
+\begin{theorem}[Kinks at every rational normal]\label{t.dense}
+For all but countably many~$\eta$, the homogenized data of both problems have a kink at every point with rational normal. The homogenized Neumann datum $\sum_{i,l} T_{il}\cdot\nabla\bar g_{il}$ is then discontinuous at every such point.
+\end{theorem}
+
+This example is shown in Figure~\ref{f.planar} for the Dirichlet problem in the plane. The discontinuity cannot be removed by a change of the datum on a set of measure zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{homogenized-boundary-data-structure-figure.pdf}
+\caption{The homogenized Dirichlet data of Theorem~\ref{t.dense} in the plane, for $n=(\cos\vartheta,\sin\vartheta)$, and their derivative (numerical computation). Here the Fourier coefficients of $a$ are $a_0=0$ and $a_k=e^{-|k|}$ for $k\ne0$, $\eta\|a\|_\infty=0.45$, and $\mathsf u=(1,\sqrt2)/\sqrt3$. The labels at the top are the lattice vectors~$k$ of some rational directions. By the theorem the derivative jumps at every rational direction for all but countably many~$\eta$; most of the jumps are too small to be seen.}\label{f.planar}
+\end{figure}
+
+\subsection{Idea of the proof}\label{s.idea}
+
+In coordinates adapted to the boundary the coefficient of a layer does not depend on the depth~$t$ (Section~\ref{s.layers}). If only the Fourier modes $|k|\le R$ are kept, the layer becomes a linear system of ordinary differential equations in~$t$ with constant coefficients, whose unknowns are the potential $u_k$ and the normal flux $h_k$ of each mode. The quantity $\re u^\dagger h$, where $\dagger$ is the conjugate transpose, is an energy: it decreases along every solution, at the rate of the dissipated energy. For this reason the solutions which decay as $t\to\infty$ form a graph over the potentials of the modes with a nonzero tangential frequency, and the layer problem is the computation of this graph. The coefficients of the system are smooth functions of~$n$. The only question is what happens to the graph where the tangential frequency $p_k=|P_n(2\pi k)|$ of a mode $k\ne0$ vanishes, that is, at the finitely many rational directions of height at most~$R$. Here $P_n$ is the projection onto~$n^\perp$.
+
+Let $\nu$ be one of these directions. The modes $k$ parallel to $\nu$ become slow: their tangential frequencies are proportional to $\rho$ and tend to zero simultaneously. The others stay fast. The fast part of the decaying solutions is smooth in~$n$ near~$\nu$. A slow mode has two variables, the potential~$u_k$ and the flux~$h_k$, and the flux is of order~$\rho$. We write $h_k=p_kv$ and look for an invariant space of the system, parametrized by $u_k$ and~$v$, in which all other components are of order~$\rho$. The equation for such a space is quadratic. It can be solved because at $\nu$ the slow modes oscillate in depth with \emph{different} frequencies $2\pi k\cdot\nu$, so that they do not interact to leading order. After subtraction of the oscillation and division by~$\rho$ the evolution in this space has a limit as $\rho\to0$, which is the evolution of one mode of an equation with constant coefficients. To first order the other components solve a cell problem at cutoff~$R$. Its effective matrix $\ha_{R,k}$ converges to $\ha$ for fixed~$k$ as $R\to\infty$. All this is smooth in $\rho$ and~$\omega$, but not in~$n$. Since the flux of the slow modes contains the factor~$\rho$, it is a conical term.
+
+It remains to let $R\to\infty$. Let $Y_R(n)$ be the boundary flux at cutoff~$R$ for a fixed smooth boundary value, or the tangential derivative of the boundary value for a fixed flux. There are two kinds of bounds,
+\[
+ \sup_n\|Y_{2R}(n)-Y_R(n)\|\le C_qR^{-q}\ \text{ for all }q,\qquad\|Y_R\|_{C^j}\le CR^{C}\ \text{ for all }j .
+\]
+The first is uniform in the normal, because the energy controls $\sqrt{p_k}\,u_k$ and $h_k/\sqrt{p_k}$, and the inputs and outputs always contain the missing factor $\sqrt{p_k}$. So small tangential frequencies do no harm, and no Diophantine condition on the normal is needed. In the second, the derivatives are taken in polar coordinates in small caps around the directions of height at most~$R$, and in the ordinary sense outside of these caps. By interpolation the differences $Y_{2R}-Y_R$ are smaller than every power of~$R$ with all their derivatives in this sense. Two directions of height at most~$R$ are at a distance of at least $R^{-2}$ from each other, and there are at most $CR^d$ of them. Hence we can split off the conical terms one by one, and add them up over $R=2,4,8,\dots$.
+
+Sections~\ref{s.finite}--\ref{s.series} contain this argument and prove Theorems~\ref{t.structure} and~\ref{t.diophantine}. In Section~\ref{s.cones} we compute the cones, and in Section~\ref{s.examples} we discuss examples and prove Theorem~\ref{t.dense}. In Section~\ref{s.spaces}, which depends only on Theorem~\ref{t.structure}, we prove Theorems~\ref{t.regularity} and~\ref{t.sharp}.
+
+\subsection{Related work}
+
+The analysis of boundary layers for data which oscillate at the scale of the coefficients goes back to G\'erard-Varet and Masmoudi~\cite{GVM}, who proved the first convergence rate in smooth uniformly convex domains. The regularity of $\bar g$ enters the optimal rates, and estimates for it were improved for this purpose in \cite{AKMP,SZ1,SZ2}. For layered media Aleksanyan~\cite{A} proved several results on the regularity of~$\bar g$. Moskow~\cite{M} computed the limits of boundary layers for two scalar equations in the plane, and observed kinks at some rational directions. For nonlinear equations and equations in nondivergence form the homogenized data can be discontinuous at rational directions; their continuity properties were studied by Choi and Kim~\cite{CK} and by Feldman and Kim~\cite{FK}. The second cell problem at a rational direction appears in this context, and was used by Feldman and Zhang~\cite{FZ} for equations in divergence form.
+
+\subsection{Formalization}
+
+All theorems of this paper and Propositions~\ref{p.expansion}, \ref{p.trace} and~\ref{p.measure} are also proved in Lean~4 with the library Mathlib; see~\cite{BL}. Proposition~\ref{p.pole} follows by Taylor's formula from two statements which are proved there. In Lean the homogenized data are defined by the formulas of Section~\ref{s.layers}, written with the adjoint layers. That the solutions of~\eqref{e.D} and~\eqref{e.N} converge to the solutions with these data is proved in the same library. The function space estimates on $\partial\Omega$ use local coordinates and a cutoff function, and the spaces $H^s(\T^d)$ are replaced by bounds for all derivatives. Most of the lemmas have counterparts in Lean which are not literally the same.
+
+\subsection{Use of AI}
+
+The theorems of this paper and their proofs were found by the AI model GPT-6.3 Astra, which had been asked whether the homogenized data have more than one derivative in $L^p$ for finite~$p$. Agents based on GPT-6.2 Sol and Claude Sonnet~5.6 wrote the formal proofs. The text was written by Claude Opus~5.6, which also organized the work, and other AI agents examined it.
+
+\section{Layers and the kernels}\label{s.layers}
+
+We recall the formulas which express the homogenized data by boundary layers. They show that the kernel~$K$ consists of boundary quantities of layers, up to smooth factors.
+
+\paragraph{Layers.}
+Write $P_n=I-n\otimes n$, and let $\av\cdot$ be the mean over $\T^d$ in the variable~$y$. A \emph{layer} with normal~$n$ is a bounded function $U(y,t)$ on $\T^d\times[0,\infty)$ with square integrable gradient~$E$ such that
+\begin{equation}\label{e.layer}
+ E=(\nabla_y-n\partial_t)U,\qquad Q=A(y)E,\qquad(\nabla_y-n\partial_t)\cdot Q=0\ \text{ for }t>0 .
+\end{equation}
+We call $E$ its gradient and $Q$ its flux. The variable $t$ is the distance to the boundary, and $y$ is the microscopic position: the function $v(x)=U(x,-x\cdot n)$ has the gradient $E(x,-x\cdot n)$, so it solves $\nabla\cdot A\nabla v=0$ in the half-space $\{x\cdot n<0\}$. In these variables, unlike in the phase variable $y+tn$ of the literature, the coefficient does not depend on~$t$. The boundary value of the layer is $f=U(\cdot,0)$, and its conormal derivative is $h=n\cdot Q(\cdot,0)$. In the Dirichlet problem $f$ is prescribed. In the Neumann problem $h$ is prescribed in the form of the oscillating part of the data in~\eqref{e.N},
+\begin{equation}\label{e.Lw}
+ h=L_nw=\nabla_y\cdot(\mathcal T_nw),\qquad\mathcal T_nw=\sum_{i,l}T_{il}(n)\,w_{il},\qquad T_{il}(n)=n_ie_l-n_le_i,
+\end{equation}
+with a smooth periodic array $w=(w_{il})$. The functions $f$ and $w$ are called \emph{inputs}, and they are real.
+
+A normal $n$ is \emph{good} if there is a number $c(n)>0$ such that $|P_nk|\ge c(n)|k|^{-2}$ for all $0\ne k\in\Z^d$. Up to constants this is the condition in~\eqref{e.dio} with $\sigma=3>\frac dD$, since $|P_nk|/|k|$ is comparable to the distance of $n$ from $\pm k/|k|$. So almost all directions are good. For a good normal and a smooth input there is a unique layer, up to an additive constant in the Neumann problem, and $E$ and its derivatives decay faster than any power of~$t$ \cite{GVM,AKMP,SZ1,SZ2}. We use this only to identify the homogenized data, and no estimate depends on~$c(n)$.
+
+Let $h_n(f)$ be the conormal derivative of the layer with boundary value~$f$, and $f_n(w)$ the boundary value (up to a constant) of that with conormal derivative~$L_nw$. For inputs of the same kind put
+\begin{equation}\label{e.pairings}
+ \mathsf D_n(f,\tilde f)=\av{\tilde f\cdot h_n(f)},\qquad\mathsf N_n(w,\tilde w)=\av{L_n\tilde w\cdot f_n(w)} .
+\end{equation}
+The constant in $f_n(w)$ does not matter, because $L_n\tilde w$ has mean zero. The second argument, the \emph{test}, is also an input for the adjoint coefficient~$A^*$, and a tilde marks the quantities of layers for~$A^*$. Two layers for $A$ and $A^*$ with the same normal satisfy $\av{\tilde f\cdot h}=\av{\tilde h\cdot f}$, as in Lemma~\ref{l.green}. Therefore
+\begin{equation}\label{e.reciprocity}
+ \mathsf D_n(f,\tilde f)=\av{\tilde h_n(\tilde f)\cdot f},\qquad
+ \mathsf N_n(w,\tilde w)=\av{\tilde f_n(\tilde w)\cdot L_nw}=-\sum_{i,l}\av{(T_{il}(n)\cdot\nabla\tilde f_n(\tilde w))\cdot w_{il}} .
+\end{equation}
+
+\paragraph{The homogenized data.}
+Repeated indices are summed. In sums and products with $m\times m$ matrices a scalar stands for its multiple of the identity. Let $\chi_l^*$ be the corrector with mean zero of the adjoint coefficient, that is, the periodic solution of $-\nabla\cdot A^*(e_l+\nabla\chi_l^*)=0$ whose values are $m\times m$ matrices. The homogenized matrix of $A^*$ has the blocks $\ha^*_{il}=\av{[A^*(e_l+\nabla\chi_l^*)]_i}$, and $\ha$ is defined in the same way with the correctors of~$A$. Define the smooth functions
+\[
+ b^*_{il}=[A^*(e_l+\nabla\chi^*_l)]_i-\ha^*_{il},\qquad
+ \phi^*_{i'il}=\partial_{i'}\Delta^{-1}b^*_{il}-\partial_i\Delta^{-1}b^*_{i'l},\qquad
+ w^{*,l}_{i'l'}=-\tfrac12\phi^*_{l'i'l} .
+\]
+Since $\partial_ib^*_{il}=0$, we have $\partial_{i'}\phi^*_{i'il}=b^*_{il}$. As $\phi^*$ is skew-symmetric in $i'$ and~$i$, the two terms $n_{i'}\partial_{l'}w^{*,l}_{i'l'}$ and $-n_{l'}\partial_{i'}w^{*,l}_{i'l'}$ of $L_nw^{*,l}$ are both $-\frac12n_ib^*_{il}$. So $L_nw^{*,l}=-n_ib^*_{il}$. Finally we write $\ha_{in}=\ha_{il}n_l$ and $\ha_{nn}=n_i\ha_{il}n_l$. The $m\times m$ matrix $\ha_{nn}$ is invertible, because $v\cdot\ha_{nn}v=(n\otimes v)\cdot\ha(n\otimes v)\ge\lambda|v|^2$ for $v\in\R^m$. The homogenized data at a point $x$ with good normal~$n$ are
+\begin{align}
+ \bar g&=\ha_{nn}^{-1}\Bigl[\av{(\ha_{nn}^\tr+n_in_lb^*_{il})^\tr g}+\mathsf D_n(g,-n_l\chi^*_l)\Bigr],\label{e.gD}\\
+ \bar g_{il}&=\ha_{in}\,\ha_{nn}^{-1}\Bigl[\av{[(T_{i'l'})_l+T_{i'l'}\cdot\nabla\chi_l^*]^\tr g_{i'l'}}-\mathsf N_n(g,w^{*,l})\Bigr]\label{e.gN}
+\end{align}
+for the Dirichlet and for the Neumann problem. Here $g=g(x,\cdot)$ and $T_{i'l'}=T_{i'l'}(n)$. The tests are matrices, and $\mathsf D_n(g,\cdot)$ and $\mathsf N_n(g,\cdot)$ are the vectors of the pairings with their columns. These are the formulas of \cite{AKMP,SZ1,SZ2} in the form of~\cite[Section~2]{L}, with an integration by parts in~\eqref{e.gN}.
+
+By~\eqref{e.reciprocity} the right sides are integrals of $g(x,\cdot)$ against a function $K(n,y)$, the kernel in~\eqref{e.kernel}. Up to smooth factors and terms the kernels consist of
+\begin{equation}\label{e.outputs}
+ h_n(f)\qquad\text{and}\qquad T_{il}(n)\cdot\nabla f_n(w)
+\end{equation}
+for layers of the adjoint coefficient, with the inputs $\chi_l^*$ and~$w^{*,l}$, which do not depend on~$n$. We call the functions~\eqref{e.outputs} the \emph{outputs} of the layer. In Sections~\ref{s.finite}--\ref{s.series} we study them for a fixed smooth input as functions of~$n$, and write $A$ for either of the two coefficients. We shall see that the outputs and the pairings, but in general not $f_n(w)$ itself (Proposition~\ref{p.trace}), extend continuously from the good normals to all $n\in\Sph^{d-1}$. We use the same notation for the extensions.
+
+\paragraph{Fourier coefficients.}
+A subscript $k\in\Z^d$ denotes a Fourier coefficient in~$y$. The function $e^{\ii\ell_k\cdot y}$, $\ell_k=2\pi k$, has the normal frequency $\tau_k$ and the tangential frequency~$\zeta_k$,
+\[
+ \tau_k(n)=n\cdot\ell_k,\qquad\zeta_k(n)=P_n\ell_k,\qquad p_k(n)=|\zeta_k(n)| .
+\]
+For arrays of coefficients we write $u^\dagger h=\sum_ku_k^\dagger h_k$, where $\dagger$ is the conjugate transpose, so that $\av{\tilde f\cdot h}=\tilde f^\dagger h$ for real~$\tilde f$. Let $u_k(t)$ and $h_k(t)$ be the coefficients of $U$ and of $n\cdot Q$ at depth~$t$, and let $W_k=u_k'-\ii\tau_ku_k$. Since $\ell_k=\tau_kn+\zeta_k$, the equations~\eqref{e.layer} are
+\begin{equation}\label{e.modes}
+ E_k=\ii\zeta_ku_k-n\,W_k,\qquad u_k'=\ii\tau_ku_k+W_k,\qquad h_k'=\ii\tau_kh_k+\ii\zeta_k\cdot Q_k .
+\end{equation}
+As $\zeta_k\perp n$, we have $|E_k|^2=p_k^2|u_k|^2+|W_k|^2$. Since $h_0$ is constant and square integrable, $h_0=0$.
+
+\section{Finitely many modes}\label{s.finite}
+
+Let $\Pi_R$ be the projection on the modes $|k|\le R$. We replace $A$ by $\cA=\Pi_RA\Pi_R$, that is, we require \eqref{e.modes} for $|k|\le R$ with $Q=\cA E$. This operator satisfies $|\cA E|\le M|E|$ and $\re E^\dagger\cA E\ge\lambda|E|^2$ for complex arrays $E=(E_k)_{|k|\le R}$. The normal component of $Q=\cA E$ is $h$, and so
+\begin{equation}\label{e.W}
+ W=(n\cdot\cA n)^{-1}\bigl[n\cdot\cA(\ii\zeta u)-h\bigr].
+\end{equation}
+The inverse acts on all modes $|k|\le R$, including $k=0$, and its norm is at most~$\lambda^{-1}$. So \eqref{e.modes} is now a linear system of ordinary differential equations for the pairs $(u_k,h_k)$, with constant coefficients.
+
+If $p_k=0$, then $u_k$ does not occur in~\eqref{e.W}, and $h_k'=\ii\tau_kh_k$. So $|h_k|$ is constant, and $h_k=0$ for every solution with square integrable gradient. The modes with $p_k=0$, among them $k=0$, are called \emph{free}, and the others \emph{active}. In this section the state $z=(u,h)\in\C^N\times\C^N$ consists of the pairs of the active modes, so $N$ is $m$ times their number, and we write the system as $z'=\cM_nz$. The potentials of the free modes are found afterwards from $u_k'=\ii\tau_ku_k+W_k$.
+
+\paragraph{The decaying solutions.}
+Let $\mathcal V_\pm$ be the space of the initial values $z(0)$ of the solutions of $z'=\cM_nz$ which decay as $t\to\pm\infty$. The energy of a state is $\mathcal J(z)=\re u^\dagger h$. We write $pu$ for the array $(p_ku_k)$, and use $\sqrt p$ in the same way. Here $C,c>0$ depend only on $\lambda$ and~$M$.
+
+\begin{lemma}[Decaying solutions]\label{l.graph}
+We have $\C^{2N}=\mathcal V_+\oplus\mathcal V_-$, and each of the two spaces is a graph over the potentials~$u$ and a graph over the fluxes~$h$. For $z=(u,h)\in\mathcal V_\pm$
+\begin{equation}\label{e.sign}
+ c\,\bigl(|\sqrt p\,u|^2+|h/\sqrt p|^2\bigr)\le\pm\mathcal J(z)\le C\bigl(|\sqrt p\,u|^2+|h/\sqrt p|^2\bigr).
+\end{equation}
+\end{lemma}
+
+Moreover for the solutions with $z(0)\in\mathcal V_+$
+\begin{equation}\label{e.dissipation}
+ \int_0^\infty\bigl(|E|^2+|Q|^2\bigr)\,dt\le C\mathcal J(z(0)),\qquad\mathcal J(z(t))\le e^{-c\gamma t}\mathcal J(z(0))\quad(t\ge0),
+\end{equation}
+where the second estimate requires that $p_k\ge\gamma>0$ for all active modes.
+
+\begin{proof}[Proof of the lemma and of~\eqref{e.dissipation}]
+By \eqref{e.modes}
+\begin{equation}\label{e.diss}
+ -\tfrac d{dt}\mathcal J(z)=\re E^\dagger Q\ge\lambda|E|^2\ge c\bigl(|pu|^2+|h|^2\bigr),
+\end{equation}
+because the terms with $\tau_k$ cancel in the derivative of $\re u^\dagger h$, and $\re E^\dagger Q=-\re\bigl(u^\dagger(\ii\zeta\cdot Q)+W^\dagger h\bigr)$, where $n\cdot Q_k=0$ for the free modes. In the last inequality we have used $|pu|\le|E|$ and $|h|=|n\cdot Q|\le M|E|$. If $\cM_n$ had an eigenvector with a purely imaginary eigenvalue, then $\mathcal J$ would be constant along the corresponding solution, in contradiction to~\eqref{e.diss}. So $\C^{2N}=\mathcal V_+\oplus\mathcal V_-$. For $0\ne z(0)\in\mathcal V_+$ we integrate \eqref{e.diss} and obtain $\mathcal J(z(0))>0$, so that $u(0)\ne0$ and $h(0)\ne0$. Hence both coordinates are injective on~$\mathcal V_+$, and $\dim\mathcal V_+\le N$. In the same way $\mathcal J<0$ on $\mathcal V_-\setminus\{0\}$ and $\dim\mathcal V_-\le N$. So both dimensions are~$N$, and both spaces are graphs over both coordinates.
+
+For a solution in~$\mathcal V_+$ and an active mode we integrate the derivatives of $|u_k|^2$ and~$|h_k|^2$. By~\eqref{e.modes}
+\[
+ \begin{aligned}
+ p_k|u_k(0)|^2&=-2p_k\re\int_0^\infty u_k^\dagger W_k\,dt\le\int_0^\infty|E_k|^2\,dt,\\
+ p_k^{-1}|h_k(0)|^2&=-2p_k^{-1}\re\int_0^\infty h_k^\dagger(\ii\zeta_k\cdot Q_k)\,dt\le2\int_0^\infty|Q_k|^2\,dt .
+ \end{aligned}
+\]
+The sum over $k$ is at most $C\int_0^\infty|E|^2\,dt\le C\mathcal J(z(0))$ by~\eqref{e.diss}. This gives the first inequalities in \eqref{e.sign} and~\eqref{e.dissipation}. The second one in~\eqref{e.sign} follows from $2|u_k^\dagger h_k|\le p_k|u_k|^2+p_k^{-1}|h_k|^2$. If $p_k\ge\gamma$ for all active modes, then this also gives $|pu|^2+|h|^2\ge2\gamma\mathcal J(z)$, and the second inequality in~\eqref{e.dissipation} follows from~\eqref{e.diss}. For $\mathcal V_-$ we reverse the time.
+\end{proof}
+
+Let $X(n)$ be the map $u(0)\mapsto h(0)$ on~$\mathcal V_+$. The outputs \emph{at cutoff~$R$} are
+\begin{equation}\label{e.finite}
+ X(n)f\qquad\text{and}\qquad\bigl(\ii\zeta_k\,u_k(0)\bigr)_k\ \text{ with }u(0)=X(n)^{-1}L_nw,
+\end{equation}
+on the active modes, and zero on the others. The second one is the tangential gradient of the boundary value. It is equivalent to the second output in~\eqref{e.outputs}, because $T_{il}\perp n$, so that $T_{il}\cdot\ell_k=T_{il}\cdot\zeta_k$, and $\sum_in_i\,T_{il}\cdot\zeta_k=(\zeta_k)_l$.
+
+A \emph{finite layer} is a solution of \eqref{e.modes} and \eqref{e.W} for $|k|\le R$ whose active part is in $\mathcal V_+$ and for which $h_k=0$ on the free modes. The potentials of the free modes can have arbitrary initial values, and they are bounded, because $e^{-\ii\tau_kt}u_k$ has the integrable derivative $e^{-\ii\tau_kt}W_k$.
+
+\begin{lemma}[Green's identity]\label{l.green}
+Let $U$ be a finite layer for $A$ with normal $n$, and $\wt U$ one for $A^*$ with normal~$\tilde n$ and the same cutoff. Then
+\begin{equation}\label{e.green}
+ \tilde f^\dagger h-\tilde h^\dagger f=\cG_{n-\tilde n}(U,\wt U),\qquad
+ \cG_v(U,\wt U)=-\int_0^\infty\Bigl[(\partial_t\wt U)^\dagger(v\cdot Q)+(v\cdot\wt Q)^\dagger\partial_tU\Bigr]dt .
+\end{equation}
+In particular the map $X(n)$ for the coefficient $A^*$ is the adjoint of the one for~$A$.
+\end{lemma}
+
+\begin{proof}
+We multiply $\partial_t(n\cdot Q)=\nabla_y\cdot Q$ by~$\wt U$ and integrate. As $Q$ decays and $\wt U$ is bounded,
+\[
+ \tilde f^\dagger h=\int_0^\infty\bigl[(\nabla_y\wt U)^\dagger Q-(\partial_t\wt U)^\dagger(n\cdot Q)\bigr]dt=\int_0^\infty\bigl[\wt E^\dagger Q-(\partial_t\wt U)^\dagger((n-\tilde n)\cdot Q)\bigr]dt .
+\]
+We exchange the roles of the two layers, take the complex conjugate, and subtract the result. The terms $\wt E^\dagger Q$ and $\wt Q^\dagger E$ are equal, because the operator $\cA$ for $A^*$ is the adjoint of the one for~$A$.
+\end{proof}
+
+\paragraph{Continuation with polynomial bounds.}
+In this section and the next one a quantity is called \emph{polynomially bounded} if it is at most $CR^C$, where $C$ depends only on $d,m,\lambda,M$. For a function of parameters this includes the derivatives, where $C$ may depend on their order. A \emph{polynomial neighborhood} of a point contains a ball of radius $C^{-1}R^{-C}$, with the same $C$ for all orders of differentiation. For example, the number of modes is at most $CR^d$. If $H$ is a matrix function with polynomial bounds in a polynomial neighborhood of~$x_0$ and $H(x_0)^{-1}$ is polynomially bounded, then the same is true of $H^{-1}$, by the Neumann series.
+
+Let $F(x,\Gamma)$ be a polynomial of degree at most two in the matrix~$\Gamma$, whose coefficients are smooth functions of $x$ with polynomial bounds in a polynomial neighborhood of~$x_0$.
+
+\begin{lemma}[Continuation]\label{l.continuation}
+Let $F(x_0,\Gamma_0)=0$, and let $\Gamma_0$ and the inverse of $\partial_\Gamma F(x_0,\Gamma_0)$ be polynomially bounded. Then the equation $F(x,\Gamma(x))=0$, $\Gamma(x_0)=\Gamma_0$, has a smooth solution with polynomial bounds in a polynomial neighborhood of~$x_0$. It is the only solution with values near~$\Gamma_0$, and it is holomorphic in all parameters in which the coefficients are holomorphic.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal L_0=\partial_\Gamma F(x_0,\Gamma_0)$ and consider the map $\Gamma\mapsto\Gamma-\mathcal L_0^{-1}F(x,\Gamma)$ for $|\Gamma-\Gamma_0|\le\delta$ and $|x-x_0|\le\delta^2$. Since $F(x_0,\Gamma_0)=0$, there is a $\delta=C^{-1}R^{-C}$ for which its derivative in $\Gamma$ is at most~$\frac12$ and $|\mathcal L_0^{-1}F(x,\Gamma_0)|\le\frac12\delta$. So the map is a contraction of the ball $|\Gamma-\Gamma_0|\le\delta$. Its fixed point is $\Gamma(x)$, and $|\partial_\Gamma F(x,\Gamma(x))^{-1}|\le2|\mathcal L_0^{-1}|$. By the implicit function theorem $\Gamma$ is smooth, and holomorphic in the parameters in the last statement. In a derivative of the equation the highest derivative of $\Gamma$ occurs once, multiplied by $\partial_\Gamma F$, and the bounds follow by induction.
+\end{proof}
+
+We apply this to invariant spaces of a matrix function with polynomial bounds in a polynomial neighborhood of~$x_0$,
+\[
+ \cM(x)=\begin{pmatrix}B_x&C_x\\D_x&T_x\end{pmatrix},\qquad D_{x_0}=0 .
+\]
+Thus the space $\{(z_1,0)\}$ is invariant at~$x_0$. We assume that with a polynomially bounded $C_0\ge1$
+\begin{equation}\label{e.rates}
+ |e^{tB_{x_0}}|\le C_0e^{-t/C_0},\qquad|e^{-tT_{x_0}}|\le C_0(1+t)^2\qquad\text{for all }t\ge0 .
+\end{equation}
+
+\begin{lemma}[Continuation of an invariant space]\label{l.invariant}
+For $x$ in a polynomial neighborhood of~$x_0$ the matrix $\cM(x)$ has an invariant space of the form $\{(z_1,\Gamma(x)z_1)\}$, where $\Gamma$ is smooth with polynomial bounds and $\Gamma(x_0)=0$. Its solutions of $z'=\cM(x)z$ satisfy $|z_1(t)|\le C_0e^{-t/(2C_0)}|z_1(0)|$ for $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+The graph of $\Gamma$ is invariant, with the evolution $z_1'=(B_x+C_x\Gamma)z_1$, if
+\begin{equation}\label{e.riccati}
+ D_x+T_x\Gamma-\Gamma(B_x+C_x\Gamma)=0 .
+\end{equation}
+At $x_0$ this equation has the solution $\Gamma=0$, and there the derivative of the left side is the map $Z\mapsto T_{x_0}Z-ZB_{x_0}$. The inverse of this map is $H\mapsto\int_0^\infty e^{-tT_{x_0}}He^{tB_{x_0}}\,dt$, as one sees by differentiation of the integrand, and it is polynomially bounded by~\eqref{e.rates}. So Lemma~\ref{l.continuation} gives a solution $\Gamma$ of~\eqref{e.riccati}. The matrix $H_x=B_x+C_x\Gamma(x)-B_{x_0}$ vanishes at~$x_0$. By Gronwall's inequality $|e^{t(B_{x_0}+H_x)}|\le C_0e^{(-1/C_0+C_0|H_x|)t}$, and we have $|H_x|\le1/(2C_0^2)$ in a polynomial neighborhood.
+\end{proof}
+
+\section{Passing through a rational direction}\label{s.pole}
+
+The outputs at cutoff $R$ are smooth functions of $n$, except where $p_k=0$ for some $0<|k|\le R$. This happens at the finite set $\cR_R$ of the directions $\nu\in\cR$ with height $N_\nu\le R$. We show that there the outputs are smooth in polar coordinates, and we compute their leading terms.
+
+Two different directions $\nu=k/|k|$ and $\mu=k'/|k'|$ in $\cR$ satisfy
+\begin{equation}\label{e.separation}
+ |\nu-\mu|\ge\frac1{N_\nu N_\mu} .
+\end{equation}
+Indeed, if they are not parallel, then $|k|^2|k'|^2-(k\cdot k')^2$ is a positive integer and $|\nu-\mu|\ge|P_\nu\mu|\ge(|k||k'|)^{-1}$, and otherwise $|\nu-\mu|=2$. In the same way $p_k(\nu)\ge2\pi/N_\nu$ if $k\nparallel\nu$.
+
+\begin{lemma}[Away from the rational directions]\label{l.away}
+Let $q>0$. At the normals with distance at least $R^{-q}$ from~$\cR_R$ the outputs~\eqref{e.finite} are smooth in~$n$, with polynomial bounds which depend on~$q$.
+\end{lemma}
+
+\begin{proof}
+Let $n_0$ be such a normal. For $0<|k|\le R$ the number $p_k(n_0)/|\ell_k|$ is the sine of the angle between $n_0$ and the line through~$k$, so it is at least $\frac12R^{-q}$. Thus all these modes are active, and $1/p_k$ is polynomially bounded. We apply Lemma~\ref{l.invariant} in the splitting $\mathcal V_+\oplus\mathcal V_-$ at~$n_0$. In the coordinates $(\sqrt p\,u,h/\sqrt p)$ the two spaces are the graphs of maps $X_+$ and $X_-$ which are bounded and satisfy $\pm\re v^\dagger X_\pm v\ge c|v|^2$, by~\eqref{e.sign}. So $(X_+-X_-)^{-1}$ is bounded, and the change of basis is polynomially bounded. The estimates~\eqref{e.rates} follow from \eqref{e.sign} and~\eqref{e.dissipation}, with reversed time for~$\mathcal V_-$. The space given by the lemma consists of decaying solutions and has the dimension~$N$, so it is the space $\mathcal V_+$ at the normal~$n$. By~\eqref{e.sign} both $u$ and $h$ are coordinates on it, with polynomially bounded inverses, at $n_0$ and nearby. This gives $X$ and~$X^{-1}$.
+\end{proof}
+
+\paragraph{Slow and fast modes.}
+From now on we fix $\nu\in\cR_R$. Let $\cS$ be the set of the modes $0<|k|\le R$ with $k\parallel\nu$, the \emph{slow} modes, and $\cF$ the set of the other modes $0<|k|\le R$, the \emph{fast} modes. For $k\in\cS$ put
+\begin{equation}\label{e.alpha}
+ \alpha_k=\tau_k(\nu)=\nu\cdot\ell_k,\qquad\xi_k=\xi_k(\omega)=-\sgn(\alpha_k)\,\omega .
+\end{equation}
+Then $\ell_k=\alpha_k\nu$, and in the coordinates~\eqref{e.polar}
+\begin{equation}\label{e.slowb}
+ p_k=|\ell_k|\,\rho,\qquad\frac{\zeta_k}{p_k}=\sgn(\alpha_k)\bigl(\rho\,\nu-\sqrt{1-\rho^2}\,\omega\bigr)=\xi_k+O(\rho) .
+\end{equation}
+For $k\in\cF$ we have $p_k(\nu)\ge2\pi/R$ and $|p_k(n)-p_k(\nu)|\le CR\rho$, and therefore $p_k\ge\pi/R$ if $\rho\le cR^{-2}$. So for small $\rho>0$ all modes $0<|k|\le R$ are active, and at $\rho=0$ the slow modes are free.
+
+In this section $\cM_n$ is the matrix of \eqref{e.modes} and~\eqref{e.W} for all pairs $(u_k,h_k)$ with $0<|k|\le R$, also at $n=\nu$, where the slow fluxes $h_k$ can now be different from zero.
+
+\begin{lemma}[Fast solutions]\label{l.fast}
+For $n$ in a polynomial neighborhood of~$\nu$ there is an invariant space of $\cM_n$ in which all solutions decay exponentially. It is smooth in~$n$ with polynomial bounds, and it can be parametrized by $u_\cF(0)$ and also by $h_\cF(0)$. At $n=\nu$ its solutions are the decaying solutions of the system of the active modes, with $h_\cS=0$ and with slow potentials $u_\cS$ that tend to zero.
+\end{lemma}
+
+\begin{proof}
+At $\nu$ we have $\zeta_k=0$ for $k\in\cS$. In the order $u_\cS$, $(u_\cF,h_\cF)$, $h_\cS$ the matrix is therefore
+\begin{equation}\label{e.triangle}
+ \cM_\nu=\begin{pmatrix}\ii\alpha&*&*\\0&\cM_\cF&*\\0&0&\ii\alpha\end{pmatrix},\qquad\alpha=\diag(\alpha_k)_{k\in\cS},
+\end{equation}
+where $\cM_\cF$ is the matrix of the active modes. As in the proof of Lemma~\ref{l.away}, $\cM_\cF$ is similar to $\diag(B_+,B_-)$ with polynomially bounded matrices, where $B_+$ generates decaying solutions and $B_-$ growing ones. Take a solution of $z_+'=B_+z_+$, put $h_\cS=0$, and let $u_\cS(t)=-\int_t^\infty e^{\ii\alpha(t-s)}W_\cS(s)\,ds$ be the solution of $u_\cS'=\ii\alpha u_\cS+W_\cS$ which tends to zero, where $W_\cS$ is a linear function of~$z_+$ by~\eqref{e.W}. Then $u_\cS(t)$ is a polynomially bounded linear function of~$z_+(t)$. These solutions form an invariant space of~$\cM_\nu$, on which the first inequality in~\eqref{e.rates} holds. In the quotient we use the coordinates $z_-$, $h_\cS$, and $u_\cS$ minus this function of~$z_+$. By~\eqref{e.triangle}, backwards in time $h_\cS$ oscillates, $z_-$ decays and is forced by~$h_\cS$, and $u_\cS$ oscillates and is forced by both. So the solutions grow at most linearly, and the second inequality in~\eqref{e.rates} holds. Now Lemma~\ref{l.invariant} gives the invariant space. By~\eqref{e.sign} both $u_\cF$ and $h_\cF$ are coordinates on it at~$\nu$, and so also nearby, with polynomially bounded inverses.
+\end{proof}
+
+\paragraph{The slow solutions.}
+For each slow mode $k$ we shall find an invariant space in which the other components are of order~$\rho$. To first order they solve a cell problem with $k$ shifted to frequency zero.
+
+For $k\in\cS$ let $\ha_{R,k}$ be the homogenized matrix computed with the shifted set of frequencies $\{k'-k:|k'|\le R\}$, that is, for $\Xi\in\C^{d\times m}$
+\begin{equation}\label{e.cell}
+ \ha_{R,k}\Xi=\av{A(\Xi+\nabla\chi)},\qquad\av{(\nabla\psi)^\dagger A(\Xi+\nabla\chi)}=0\ \text{ for all }\psi,
+\end{equation}
+where $\chi$ and $\psi$ range over the trigonometric polynomials with mean zero and frequencies in this set, and $\chi$ exists by the Lax--Milgram lemma. With $\psi=\chi$ we find $\lambda|\Xi|^2\le\lambda\av{|\Xi+\nabla\chi|^2}\le\re\Xi^\dagger\ha_{R,k}\Xi$, and therefore $|\ha_{R,k}|\le M^2/\lambda$. For fixed~$k$ every finite set of frequencies is contained in the shifted ball if $R$ is large. So the Galerkin approximations converge, and $\ha_{R,k}\to\ha$ as $R\to\infty$.
+
+For a constant matrix $A_{\mathrm c}$ with these bounds and a unit vector $\xi\perp\nu$ we consider the system
+\begin{equation}\label{e.Lambda}
+ u'=W,\qquad v'=\ii\xi\cdot A_{\mathrm c}(\ii\xi u-\nu W),\qquad\text{where }\ \nu\cdot A_{\mathrm c}(\ii\xi u-\nu W)=v,
+\end{equation}
+for $u,v\in\C^m$. This is the system of Section~\ref{s.finite} for the coefficient $A_{\mathrm c}$ and a single mode with normal frequency zero and tangential frequency~$\xi$. We call it the \emph{one-mode system} for $A_{\mathrm c}$ and~$\xi$. By Lemma~\ref{l.graph} its decaying solutions satisfy $v(0)=\Lambda_\nu(A_{\mathrm c},\xi)u(0)$ with an $m\times m$ matrix $\Lambda_\nu(A_{\mathrm c},\xi)$. This is the Dirichlet-to-Neumann map for $e^{\ii\xi\cdot x}$, because $u(-x\cdot\nu)e^{\ii\xi\cdot x}$ solves $-\nabla\cdot A_{\mathrm c}\nabla w=0$ in $\{x\cdot\nu<0\}$ with the conormal derivative $v(0)e^{\ii\xi\cdot x}$. By Lemmas~\ref{l.graph} and~\ref{l.continuation} $\Lambda_\nu$ and $\Lambda_\nu^{-1}$ are bounded, and smooth in $A_{\mathrm c}$, $\xi$ and~$\nu$. Put $\Lambda_{R,k}(\omega)=\Lambda_\nu(\ha_{R,k},\xi_k(\omega))$ and $\Lambda_k(\omega)=\Lambda_\nu(\ha,\xi_k(\omega))$. Thus $\Lambda_k(\omega)$ is the matrix $\Lambda_\pm(\omega)$ of the introduction, where the sign is that of~$\alpha_k$.
+
+\begin{lemma}[One slow mode]\label{l.slow}
+Let $k\in\cS$. For $\rho\ge0$ in a polynomial neighborhood of zero there is a linear map $Z_k(\rho,\omega)$ from $\C^{2m}$ into the space of states, whose image is an invariant space of~$\cM_n$. The mode $k$ of $Z_k(u,v)$ is $(u_k,h_k)=(u,p_kv)$. All other components are $\rho$ times smooth functions of $(\rho,\omega)$ with polynomial bounds, and the fluxes $h_{k'}$ with $k'\in\cS$, $k'\ne k$, are $\rho^2$ times such functions. For $\rho>0$ the evolution in the image is
+\begin{equation}\label{e.reduced}
+ (u,v)'=\bigl(\ii\tau_k+p_kD_k(\rho,\omega)\bigr)(u,v),
+\end{equation}
+where $D_k$ is smooth up to $\rho=0$ with polynomial bounds, and $D_k(0,\omega)$ is the matrix of the one-mode system~\eqref{e.Lambda} for $\ha_{R,k}$ and~$\xi_k(\omega)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: The equation.} Lemma~\ref{l.invariant} does not apply, because slow modes do not decay. We use instead that at $\nu$ the exponent $\ii\alpha_k$ is separated from those of the other modes. Let $\Gamma$ consist of the rows of $Z_k$ other than $u_k$ and~$h_k$, and compute $W$, $E$ and $Q$ from~$Z_k$. By the rows $u_k$ and $h_k$ of~\eqref{e.modes} the evolution of $(u,v)$ must be $\ii\tau_k+\mathcal B$, where $\mathcal B(u,v)=(W_k,\,\ii\frac{\zeta_k}{p_k}\cdot Q_k)$. The image is invariant if the remaining rows satisfy
+\begin{equation}\label{e.lift}
+ (\cM_nZ_k)_{\ne k}-\Gamma(\ii\tau_k+\mathcal B)=0 .
+\end{equation}
+This is a quadratic equation for~$\Gamma$, because $\mathcal B$ depends on~$\Gamma$. By~\eqref{e.slowb} its coefficients are smooth functions of $\rho$ and~$\omega$, and we extend them to small negative~$\rho$ by the same formulas, with $p_k=|\ell_k|\rho$. For $\rho=0$ the equation has the solution $\Gamma=0$, with $E=Q=W=0$ and $\mathcal B=0$, since $\zeta_k=0$ and $h_k=0$ there. The derivative of the left side at this solution is multiplication from the left by $(\cM_\nu)_{\ne k,\ne k}-\ii\alpha_k$. We invert this matrix with the triangular form~\eqref{e.triangle}. On the slow rows we divide by $\ii(\alpha_{k'}-\alpha_k)$ with $k'\ne k$, and $|\alpha_{k'}-\alpha_k|\ge2\pi$. On the fast rows we use that $\cM_\cF$ is similar to $\diag(B_+,B_-)$. The inverses of $B_+-\ii\alpha_k$ and $B_--\ii\alpha_k$ are the integrals of $-e^{t(B_+-\ii\alpha_k)}$ and of $e^{-t(B_--\ii\alpha_k)}$ over $(0,\infty)$, which are polynomially bounded. So Lemma~\ref{l.continuation} gives the solution $\Gamma(\rho,\omega)$. The size of the neighborhood does not depend on~$\omega$, and the solutions obtained near different~$\omega$ agree by uniqueness. The functions $\Gamma$, $E$, $Q$, $W$ and $\mathcal B$ vanish at $\rho=0$. Therefore their quotients by $p_k=|\ell_k|\rho$ are smooth up to $\rho=0$ with polynomial bounds. Put $D_k=\mathcal B/p_k$.
+
+\emph{Step 2: The limit.} A superscript~$[1]$ denotes the values of these quotients at $\rho=0$. For the mode~$k$ we have $E_k^{[1]}=\ii\xi_ku-\nu W_k^{[1]}$ and $\nu\cdot Q_k^{[1]}=v$. Now let $k'\ne k$ and $0<|k'|\le R$. Since $\Gamma$ and $\mathcal B$ are of order~$\rho$, their product does not contribute to the terms of first order in~\eqref{e.lift}, and $\ii\tau_{k'}h_{k'}+\ii\zeta_{k'}\cdot Q_{k'}=\ii\ell_{k'}\cdot Q_{k'}$. So at the normal~$\nu$ we have $\ii\alpha_ku_{k'}^{[1]}=\ii\tau_{k'}u_{k'}^{[1]}+W_{k'}^{[1]}$ and $\ii\alpha_kh_{k'}^{[1]}=\ii\ell_{k'}\cdot Q_{k'}^{[1]}$. With $\alpha_k\nu=\ell_k$ and $h_{k'}^{[1]}=\nu\cdot Q_{k'}^{[1]}$ this gives
+\begin{equation}\label{e.shift}
+ E_{k'}^{[1]}=\ii\zeta_{k'}u_{k'}^{[1]}-\nu W_{k'}^{[1]}=\ii(\ell_{k'}-\ell_k)u_{k'}^{[1]},\qquad(\ell_{k'}-\ell_k)\cdot Q_{k'}^{[1]}=0 .
+\end{equation}
+For $k'=0$ we have $\zeta_0=0$ and $h_0=0$, and \eqref{e.shift} holds with $u_0^{[1]}=W_0^{[1]}/(\ii\alpha_k)$. Let $\Xi=E_k^{[1]}$ and $\chi(y)=\sum_{k'\ne k}u_{k'}^{[1]}e^{\ii(\ell_{k'}-\ell_k)\cdot y}$. By the first equation the function with the Fourier coefficients $E^{[1]}$ is $e^{\ii\ell_k\cdot y}(\Xi+\nabla\chi)$, and so $Q^{[1]}$ is the array of the coefficients of $\Pi_R\bigl[e^{\ii\ell_k\cdot y}A(\Xi+\nabla\chi)\bigr]$. By the second equation this function is orthogonal to $e^{\ii\ell_k\cdot y}\nabla\psi$ for all $\psi$ in~\eqref{e.cell}. Here the projection does not matter, because the frequencies of these functions are in the ball of radius~$R$. Thus $\chi$ solves the problem~\eqref{e.cell}, and $Q_k^{[1]}=\av{A(\Xi+\nabla\chi)}=\ha_{R,k}E_k^{[1]}$. Together with $\nu\cdot Q_k^{[1]}=v$ this determines $W_k^{[1]}$, and $D_k(0,\omega)(u,v)=(W_k^{[1]},\ii\xi_k\cdot Q_k^{[1]})$ is the matrix of the one-mode system. Finally let $k'\in\cS$, $k'\ne k$. Then $\ell_{k'}-\ell_k$ is a nonzero multiple of~$\nu$, so $h_{k'}^{[1]}=\nu\cdot Q_{k'}^{[1]}=0$ by~\eqref{e.shift}. Hence $h_{k'}=O(\rho^2)$.
+\end{proof}
+
+\paragraph{The outputs.}
+Let $X_{\cS\cS}$ and $(X^{-1})_{\cS\cS}$ be the slow diagonal blocks of $X=X(n)$ and of its inverse, and let $\mathcal L(\omega)$ be the block diagonal matrix with the blocks $|\ell_k|\Lambda_{R,k}(\omega)$, $k\in\cS$. Here $O(\rho^j)$ stands for $\rho^j$ times a function which is smooth in $(\rho,\omega)$ up to $\rho=0$, with polynomial bounds.
+
+\begin{proposition}[Outputs near a rational direction]\label{p.pole}
+In the coordinates $(\rho,\omega)$ at $\nu$ the outputs~\eqref{e.finite}, as linear operators on $L^2(\T^d)$, are smooth with polynomial bounds for $0\le\rho\le C^{-1}R^{-C}$, and at $\rho=0$ they are equal to the outputs at the normal~$\nu$. For $\rho>0$
+\begin{equation}\label{e.blocks}
+ X_{\cS\cS}=\rho\,\mathcal L+O(\rho^2),\qquad(X^{-1})_{\cS\cS}=\rho^{-1}\mathcal L^{-1}+O(1) .
+\end{equation}
+\end{proposition}
+
+So the slow block of $X$ is, to first order, $\rho$ times a function of~$\omega$. This gives the cones.
+
+\begin{proof}
+At $\rho=0$ the matrix $D_k(0,\omega)$ has the splitting of Lemma~\ref{l.graph}, and its decaying solutions are the graph of~$\Lambda_{R,k}$. By Lemma~\ref{l.invariant}, for small~$\rho$ the matrix $D_k$ has an invariant graph $v=(\Lambda_{R,k}+O(\rho))u$ on which its solutions decay exponentially. If $\rho>0$, then the corresponding solutions of~\eqref{e.reduced} decay as well, since $p_k>0$ and $\tau_k$ is real. We call them the slow solutions, and parametrize them by~$u_k(0)$. The solutions of Lemma~\ref{l.fast} are the fast solutions, parametrized by~$u_\cF(0)$. We combine them with the slow solutions for all $k\in\cS$. Let $\mathcal U$ and $\mathcal H$ be the matrices which map these parameters, in the order $\cF$, $\cS$, to the initial values $(u_\cF,u_\cS)$ and $(h_\cF,h_\cS/\rho)$. The division by $\rho$ is possible, because the slow fluxes of the fast solutions vanish at $\rho=0$, and those of the slow solutions do so by Lemma~\ref{l.slow}. Hence $\mathcal U$ and $\mathcal H$ are smooth in $(\rho,\omega)$ with polynomial bounds, and
+\begin{equation}\label{e.columns}
+ \mathcal U(0,\omega)=\begin{pmatrix}I&0\\ *&I\end{pmatrix},\qquad\qquad\mathcal H(0,\omega)=\begin{pmatrix}X_\cF&0\\ *&\mathcal L\end{pmatrix},
+\end{equation}
+where $X_\cF$ is the map $X$ of the active modes at~$\nu$. The zeros are due to the factors $\rho$ in Lemma~\ref{l.slow}, and the last block is diagonal because of the factors $\rho^2$ there. Both matrices have polynomially bounded inverses, by~\eqref{e.sign} and the bounds for $\Lambda_\nu$ and~$\Lambda_\nu^{-1}$, and this remains true for small~$\rho$. So for $\rho>0$ these solutions form a space of dimension~$N$, that is, all of~$\mathcal V_+$, and
+\[
+ X=\diag(I,\rho)\,\mathcal H\,\mathcal U^{-1},\qquad X^{-1}=\mathcal U\,\mathcal H^{-1}\diag(I,\rho^{-1}) .
+\]
+
+For the Dirichlet problem the first formula shows that $X$ is smooth up to $\rho=0$, and that there it vanishes except for the block~$X_\cF$. This is the output at the normal~$\nu$. In the Neumann problem the input is $h=L_nw$, with $h_k=\ii\zeta_k\cdot(\mathcal T_nw)_k$ for $k\in\cS$. So $h_\cS/\rho$ is a smooth function of $(\rho,\omega)$, and by the second formula the potentials $\mathcal U\mathcal H^{-1}(h_\cF,h_\cS/\rho)$ are smooth. At $\rho=0$ we have $u_\cF=X_\cF^{-1}h_\cF$, and the output $\ii\zeta_ku_k$ vanishes for $k\in\cS$, as it does at the normal~$\nu$. Finally, by~\eqref{e.columns} the slow diagonal blocks of $\mathcal H\,\mathcal U^{-1}$ and $\mathcal U\,\mathcal H^{-1}$ at $\rho=0$ are $\mathcal L$ and~$\mathcal L^{-1}$. This gives~\eqref{e.blocks}.
+\end{proof}
+
+\section{Removing the cutoff}\label{s.limit}
+
+We compare the solutions at two cutoffs in the energy norm, uniformly in the normal. The tangential frequencies $p_k$ can be arbitrarily small. But we never divide by them: the energy controls $\sqrt p\,u$ and $h/\sqrt p$, and in both problems the input and the output contain the missing factors~$\sqrt{p_k}$. In this section the constants may depend also on the inputs, but not on the normal, unless we say so. The norm of $H^s=H^s(\T^d)$ is defined with the weights $(1+|k|)^s$.
+
+\paragraph{Weights.} For a real number $s\ge0$ and $0<\delta\le1$ let $\Theta$ be the multiplication of the $k$-th Fourier coefficient by $(1+\delta|k|)^s$. The ratio of the weights at $k$ and~$k'$ differs from~$1$ by at most $C_s\delta(1+|k-k'|)^{s+1}$, and the Fourier coefficients of $A$ decrease rapidly. Hence $|\Theta A\Theta^{-1}-A|\le C\delta$ as an operator on~$L^2$. We fix $\delta=\delta(s)$ such that the right side is at most~$\lambda/2$. Then $\Theta A\Theta^{-1}$ satisfies~\eqref{e.ell}, the first inequality for the real part, with $\lambda/2$ and $M+\lambda/2$ in place of $\lambda$ and~$M$. Since $\Theta$ commutes with $\Pi_R$ and with multiplications by functions of~$k$, the estimates \eqref{e.sign} and~\eqref{e.dissipation}, whose proof uses only~\eqref{e.ell}, hold for $\Theta u$, $\Theta h$, $\Theta E$, $\Theta Q$ too.
+
+Consider a finite layer with the input $f$ or~$w$, and put $u_*=\sqrt p\,\Theta u(0)$ and $h_*=\Theta h(0)/\sqrt p$ on the active modes. By~\eqref{e.sign} we have $|u_*|^2+|h_*|^2\le C\re u_*^\dagger h_*\le C|u_*||h_*|$, so each of the two norms bounds the other one. In the Dirichlet problem $u_*=\sqrt p\,\Theta f$, and in the Neumann problem $|h_*|\le C|\sqrt p\,\Theta w|$, because $|(L_nw)_k|\le Cp_k|w_k|$. As $p_k\le2\pi|k|$, both $u_*$ and $h_*$ are bounded by the norm of the input in~$H^{s+1/2}$. We use this with the weights of order $s$ in~\eqref{e.dissipation}, and with those of order $s+\frac12$ for the boundary terms, and obtain
+\begin{equation}\label{e.weighted}
+ \int_0^\infty\bigl(\|E\|_{H^s}^2+\|Q\|_{H^s}^2\bigr)dt+\|h(0)\|_{H^s}^2+\|pu(0)\|_{H^s}^2\le C\|f\|_{H^{s+1}}^2
+\end{equation}
+in the Dirichlet problem, and the same with $w$ in place of $f$ in the Neumann problem. The constant does not depend on $n\in\Sph^{d-1}$ and on~$R$. If $p_k\ge\gamma$ for all active modes, then by~\eqref{e.dissipation} the integral over $(t,\infty)$ is at most $Ce^{-c\gamma t}$ times the right side.
+
+\begin{lemma}[Uniform convergence of the outputs]\label{l.cauchy}
+For a smooth input each output $Y_R$ in~\eqref{e.finite} satisfies, for all $s,q\ge0$,
+\[
+ \|Y_{R'}(n)-Y_R(n)\|_{H^s}\le CR^{-q}\qquad\text{for all }R'\ge R\text{ and }n\in\Sph^{d-1} .
+\]
+At good normals $Y_R(n)$ converges to $h_n(f)$, respectively to $P_n\nabla f_n(w)$, as $R\to\infty$; the components of the latter are equivalent to the outputs~\eqref{e.outputs}.
+\end{lemma}
+
+\begin{proof}
+Let $u,h,E,Q$ belong to the solution at cutoff~$R'$, and $u_R,h_R,E_R,Q_R$ to the one at cutoff~$R$. Put $\delta E=E_R-\Pi_RE$, and define $\delta Q$, $\delta u$, $\delta h$ in the same way. These arrays satisfy~\eqref{e.modes}, and
+\begin{equation}\label{e.residual}
+ \delta Q=\cA\,\delta E-\Pi_RA(1-\Pi_R)E,\qquad\re\int_0^\infty\delta E^\dagger\delta Q\,dt=0 .
+\end{equation}
+The second equation follows as in~\eqref{e.diss}: the integral is the value of $\re\delta u^\dagger\delta h$ at $t=0$, and on all active modes $\delta u(0)=0$ in the Dirichlet problem and $\delta h(0)=0$ in the Neumann problem. We write $\|\cdot\|$ for the norm in $L^2((0,\infty)\times\T^d)$. By \eqref{e.residual} and ellipticity $\lambda\|\delta E\|^2\le M\|\delta E\|\,\|(1-\Pi_R)E\|$. So $\|\delta E\|$ and $\|\delta Q\|$ are at most $C\|(1-\Pi_R)E\|$, which is at most $CR^{-q'}$ for every~$q'$ by~\eqref{e.weighted}. The boundary estimates in the proof of Lemma~\ref{l.graph} use only~\eqref{e.modes} and decay. Therefore $|\sqrt p\,\delta u(0)|$ and $|\delta h(0)/\sqrt p|$ are at most $CR^{-q'}$ too. For the outputs in the modes $|k|\le R$ this gives the claim, with the loss of a factor $CR^{s+1/2}$ in the norm of~$H^s$, and $q'$ is arbitrary. For $|k|>R$ it follows from~\eqref{e.weighted} with a larger~$s$.
+
+At a good normal we compare in the same way with the exact layer in place of the solution at cutoff~$R'$. This layer is smooth, its gradient decays rapidly in~$t$, and so do the potentials of the modes $k\ne0$, since $p_k|u_k|\le|E_k|$ and $p_k>0$. So the outputs converge.
+\end{proof}
+
+At a rational normal $\nu$ we also need the potentials of the free modes. We fix a smooth input. For the free modes of the finite layers at~$\nu$ we choose $u_k(0)=f_k$ in the Dirichlet problem, and $u_k(t)\to0$ as $t\to\infty$ in the Neumann problem. For $k\parallel\nu$ with $0<|k|\le R$ let
+\begin{align}
+ c_{R,k}&=\lim_{t\to\infty}e^{-\ii\alpha_kt}u_k(t)=f_k+\int_0^\infty e^{-\ii\alpha_kt}W_k(t)\,dt,\label{e.c}\\
+ \mathbf q_{R,k}&=(\mathcal T_\nu w)_k+\int_0^\infty e^{-\ii\alpha_kt}Q_k(t)\,dt,\label{e.q}
+\end{align}
+in the Dirichlet and in the Neumann problem. Here $c_{R,k}\in\C^m$ is the amplitude of the oscillation far from the boundary, and $\mathbf q_{R,k}\in\C^{d\times m}$ is the total current along the boundary.
+
+\begin{lemma}[Layers at a rational normal]\label{l.rational}
+As $R\to\infty$, the fields $E$ and $Q$ of these layers converge in $L^1((0,\infty);H^s)$ and in $L^2((0,\infty);H^s)$ for all~$s$. The limits are the gradient and the flux of a layer with normal~$\nu$ which is smooth up to $t=0$, and its gradient decays exponentially, at a rate of order $1/N_\nu$. For each $k$ the numbers $c_{R,k}$ and $\mathbf q_{R,k}$ converge. They are $O(|k|^{-q})$ for every~$q$, uniformly in~$R$.
+\end{lemma}
+
+\begin{proof}
+At $\nu$ all active modes have $p_k\ge2\pi/N_\nu$, so the integrals in~\eqref{e.weighted} over $(t,\infty)$ decay exponentially, uniformly in~$R$. The difference of the fields at two cutoffs is small in $L^2((0,\infty);L^2)$ by the proof of Lemma~\ref{l.cauchy}, and bounded in $L^2((0,\infty);H^{2s})$ by~\eqref{e.weighted}. By interpolation the fields converge in $L^2((0,\infty);H^s)$, and by the exponential decay also in $L^1((0,\infty);H^s)$. The $k$-th Fourier coefficients of $W=-\nu\cdot E$ and of~$Q$ are bounded by $(1+|k|)^{-s}$ times the norms in~$H^s$. So the numbers \eqref{e.c} and~\eqref{e.q} converge and decrease as claimed.
+
+The potentials of the active modes converge since $p_k|u_k|\le|E_k|$. For the free modes $e^{-\ii\alpha_kt}u_k(t)$ is $f_k$ plus the integral of $e^{-\ii\alpha_ks}W_k(s)$ over $(0,t)$ in the Dirichlet problem, and minus the integral over $(t,\infty)$ in the Neumann problem. So their potentials converge uniformly in~$t$. It remains to bound the derivatives in~$t$. The inverse in~\eqref{e.W} is bounded in every~$H^s$, uniformly in~$R$, by conjugation with~$\Theta$. So \eqref{e.W} expresses $E$ and $Q$ by $\zeta u$ and $h$ with maps which are bounded in $H^s$ and do not depend on~$t$. By~\eqref{e.modes} the derivatives of $\zeta u$ and $h$ in~$t$ are bounded in $L^2((0,\infty);H^s)$ by the norms of $E$ and $Q$ in $L^2((0,\infty);H^{s+1})$. By induction all derivatives of $E$ and $Q$ in $t$ and~$y$ are bounded, uniformly in~$R$, with exponential decay in~$t$. By interpolation they all converge, uniformly up to $t=0$. Since $Q=\Pi_RAE$ at cutoff~$R$, the limit satisfies~\eqref{e.layer}.
+\end{proof}
+
+We denote the limits of $c_{R,k}$ and $\mathbf q_{R,k}$ by $c_k$ and~$\mathbf q_k$. In the Dirichlet problem the $c_k$ are the Fourier coefficients of the tail~\eqref{e.phi}, where $c_0$ is the limit of~$u_0(t)$. Indeed the solution in $\{x\cdot\nu<s\}$ is $v_s(x)=U(x,s-x\cdot\nu)$ with the layer $U$ of the lemma. The active modes tend to zero far from the boundary, and for $k\parallel\nu$ and large $t=s-x\cdot\nu$ the function $u_k(t)e^{\ii\ell_k\cdot x}$ is close to $c_ke^{\ii\alpha_k(t+x\cdot\nu)}=c_ke^{\ii\alpha_ks}$. In the Neumann problem the tail is zero by the normalization.
+
+\section{From finitely many cones to a series}\label{s.series}
+
+At cutoff~$R$ the outputs have finitely many vertices, at the directions in~$\cR_R$. To control the profiles as $R\to\infty$, we interpolate between the small differences of consecutive cutoffs $R=2,4,8,\dots$ and the polynomial bounds for the derivatives.
+
+In this section polynomial bounds are bounds of the form $C_jR^{C_j}$ for the derivatives of order~$j$, uniformly on the indicated set and in~$\nu$. The constants may depend also on the inputs, and on the space in which the functions take their values. For a function $F$ on the sphere and $\nu\in\cR$ we write $\partial_\rho^+F(\nu,\omega)$ for the right derivative of $F(\sqrt{1-\rho^2}\,\nu+\rho\omega)$ at $\rho=0$.
+
+For $R=2,4,8,\dots$ let $F_R$ be a continuous function on the sphere with values in a Hilbert space. We assume that
+\begin{enumerate}[beginpenalty=10000]
+\item[(i)] at every $\nu\in\cR_R$ the function $F_R$ is smooth with polynomial bounds in the coordinates $(\rho,\omega)$ for $0\le\rho\le C^{-1}R^{-C}$, with the same $C$ for all orders of differentiation;
+\item[(ii)] for every $q>0$ the function $F_R$ is smooth with polynomial bounds, which may depend on~$q$, on the set of points whose distance from $\cR_R$ is at least~$R^{-q}$.
+\end{enumerate}
+
+\begin{lemma}[Summation of conical terms]\label{l.series}
+Suppose that $\sup|F_{2R}-F_R|\le C_qR^{-q}$ for every $q>0$. Then $F_R$ converges uniformly to a function $F$ of the form~\eqref{e.series} with the bounds~\eqref{e.norms} in the given Hilbert space. Moreover for every $\nu\in\cR$ and every unit vector $\omega\perp\nu$
+\[
+ \partial_\rho^+F(\nu,\omega)=\lim_{R\to\infty}\partial_\rho^+F_R(\nu,\omega) .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Interpolation.} Let $H$ be a smooth function on a cube with side at least $C^{-1}R^{-C}$. Suppose that its derivatives are polynomially bounded, and that $\sup|H|\le C_qR^{-q}$ for every~$q$. Then all derivatives of $H$ are $O(R^{-q})$ for every~$q$ on the closed cube. Indeed, a derivative of order~$j$ differs from a difference quotient of order~$j$ with step~$t$, taken towards the interior of the cube, by at most $Ct\sup|\nabla^{j+1}H|$, and the difference quotient is at most $Ct^{-j}\sup|H|$. For $t=R^{-b}$ with large $b$ the first term is $O(R^{-q})$, and then so is the second one.
+
+\emph{Step 2: The differences.} Put $\delta F_R=F_R-F_{R/2}$ for $R\ge4$ and $\delta F_2=F_2$. By~\eqref{e.separation} we can choose $\epsilon_R=C^{-1}R^{-C}<\frac18$ such that the caps $\{\rho_\nu\le4\epsilon_R\}$ around the points $\nu\in\cR_R$ are disjoint and contained in the domains of the polar coordinates in~(i), for $R$ and, if $R\ge4$ and $\nu\in\cR_{R/2}$, also for~$R/2$. If $R\ge4$, then a point $\nu\in\cR_R$ which is not in $\cR_{R/2}$ has at least the distance $R^{-2}$ from~$\cR_{R/2}$, so $F_{R/2}$ is smooth with polynomial bounds in its cap by~(ii). Hence Step~1 applies to $\delta F_R$ in polar coordinates in the caps $\{\rho_\nu\le3\epsilon_R\}$, up to $\rho_\nu=0$, and in ordinary coordinates outside of the caps $\{\rho_\nu\le\epsilon_R\}$. So these derivatives of $\delta F_R$ are $O(R^{-q})$ for every~$q$.
+
+\emph{Step 3: The conical terms.} Let $\psi\in C^\infty([0,\infty))$ with $0\le\psi\le1$ be $1$ on $[0,1]$ and $0$ on $[2,\infty)$. For $\nu\in\cR_R$ write
+\begin{equation}\label{e.split}
+ \psi(\rho/\epsilon_R)\bigl(\delta F_R(n)-\delta F_R(\nu)\bigr)=\rho\,B_{R,\nu}(\rho,\omega),\qquad B_{R,\nu}=\psi(\rho/\epsilon_R)\int_0^1(\partial_\rho\,\delta F_R)(t\rho,\omega)\,dt .
+\end{equation}
+The function $H_R=\delta F_R-\sum_{\nu\in\cR_R}\rho_\nu B_{R,\nu}$ is constant in each cap $\{\rho_\nu\le\epsilon_R\}$ by~\eqref{e.split}, and it is smooth in the ordinary sense. The derivatives of $\psi(\rho/\epsilon_R)$ and the change of coordinates on the annuli $\epsilon_R\le\rho_\nu\le2\epsilon_R$ cost powers of~$\epsilon_R^{-1}$. So all derivatives of $B_{R,\nu}$ and $H_R$ are~$O(R^{-q})$. Put
+\[
+ K_0=\sum_RH_R,\qquad B_\nu=\sum_{R\ge N_\nu}B_{R,\nu} .
+\]
+The functions $B_\nu$ vanish near $\rho=\frac12$, because $2\epsilon_R<\frac14$. The set $\cR_R$ has at most $CR^d$ elements, and $N_\nu\le R$ for all of them. So for all $j$ and~$q$
+\[
+ \|K_0\|_{C^j}+\sum_{\nu\in\cR}N_\nu^q\|B_\nu\|_{C^j}\le\sum_R\Bigl(\|H_R\|_{C^j}+R^q\sum_{\nu\in\cR_R}\|B_{R,\nu}\|_{C^j}\Bigr)\le C\sum_{R=2,4,\dots}R^{d+q}R^{-d-q-1}<\infty .
+\]
+
+\emph{Step 4: The first derivatives.} The Lipschitz constant of $\rho B$ is at most $C\|B\|_{C^1}$. Therefore the Lipschitz constants of $\delta F_R$ are summable over~$R$, and up to a factor $\sqrt2$ they bound the difference quotients $\rho^{-1}(\delta F_R(n)-\delta F_R(\nu))$ for all~$\rho$. So we may exchange the sum over $R$ with the limit $\rho\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.structure}]
+At good normals the formula~\eqref{e.kernel} follows from \eqref{e.gD}, \eqref{e.gN} and~\eqref{e.reciprocity}, with a kernel which depends only on~$A$. We consider one of the outputs for~$A^*$ and one column of an input $\chi^*_l$ or $w^{*,l}$, with values in~$H^s$. Let $F_R$ be this output at cutoff~$R$. It satisfies the assumptions of Lemma~\ref{l.series}: (i) is Proposition~\ref{p.pole}, (ii) is Lemma~\ref{l.away}, and the differences are estimated in Lemma~\ref{l.cauchy}. The passage from $L^2$ to $H^s$ costs a factor~$CR^s$. The radii $\epsilon_R$ do not depend on~$s$, so the functions $K_0$ and $B_\nu$ are the same for all~$s$. By Lemma~\ref{l.cauchy} the limit is the output of the exact layer at every good normal, that is, almost everywhere. The other terms and factors in \eqref{e.gD} and~\eqref{e.gN} are smooth in $n$ and~$y$, and multiplication by such factors preserves the form~\eqref{e.series}.
+\end{proof}
+
+For the consequences of the theorem we estimate a single conical term. Let $\Phi_\mu=\rho_\mu B_\mu(\rho_\mu,\omega_\mu)$ be a term of the series~\eqref{e.series}. In the coordinates $z=P_\mu n=\rho\,\omega$ on the hemisphere $\{n\cdot\mu>0\}$ we have $\partial_{z_i}=\omega_i\partial_\rho+\rho^{-1}X_i$, where $X_i$ is a smooth vector field on the unit sphere of~$\mu^\perp$. So each derivative costs at most one factor $\rho^{-1}$, and for $j\ge1$ and $n\ne\mu$
+\begin{equation}\label{e.point}
+ |\nabla^j\Phi_\mu(n)|\le C_j\|B_\mu\|_{C^j}\,|n-\mu|^{1-j} .
+\end{equation}
+The Lipschitz constant of $\Phi_\mu$ is at most $C\|B_\mu\|_{C^1}$, and $|\Phi_\mu(n)|\le\|B_\mu\|_{C^0}|n-\mu|$.
+
+\begin{proof}[Proof of Theorem~\ref{t.diophantine}]
+We cut off the tip of every conical term. For $\mu\in\cR$ put $\delta_\mu=\kappa N_\mu^{-\sigma}$ and $\psi_\mu(n)=\psi(4|n-\mu|/\delta_\mu)$, where $\psi$ is the cutoff function in the proof of Lemma~\ref{l.series}. So $\psi_\mu=1$ if $|n-\mu|\le\frac14\delta_\mu$, and $\psi_\mu=0$ if $|n-\mu|\ge\frac12\delta_\mu$. Define
+\[
+ K_{\kappa,\sigma}(n)=K_0(n)+\sum_{\mu\in\cR}(1-\psi_\mu(n))\,\Phi_\mu(n),\qquad G(x)=\int_{\T^d}K_{\kappa,\sigma}(n(x),y)\,g(x,y)\,dy .
+\]
+A derivative of order $j'\ge1$ of $\psi_\mu$ is at most $C\delta_\mu^{-j'}$, and vanishes unless $\frac14\delta_\mu\le|n-\mu|\le\frac12\delta_\mu$. With~\eqref{e.point} it follows that the derivatives of order $j\ge1$ of $(1-\psi_\mu)\Phi_\mu$ are at most $C\|B_\mu\|_{C^j}\,\delta_\mu^{1-j}=C\kappa^{1-j}N_\mu^{\sigma(j-1)}\|B_\mu\|_{C^j}$. By~\eqref{e.norms} the sum over $\mu$ converges in every $C^j$, and the norm of $K_{\kappa,\sigma}$ in $C^{l+1}$ with values in $L^2(\T^d)$ is at most $C\kappa^{-l}$. This gives~\eqref{e.Gsmooth}.
+
+Let $x_0\in\mathcal E_{\kappa,\sigma}$ and $x\in\partial\Omega$, with normals $n_0$ and~$n$. If $\psi_\mu(n)\ne0$, then $\delta_\mu\le|n_0-\mu|\le|n-n_0|+\frac12\delta_\mu$, so that $\delta_\mu\le2|n-n_0|$ and
+\[
+ |\psi_\mu(n)\Phi_\mu(n)|\le\|B_\mu\|_{C^0}\,\delta_\mu\Bigl(\frac{2|n-n_0|}{\delta_\mu}\Bigr)^{l+1}=2^{l+1}\kappa^{-l}N_\mu^{\sigma l}\,\|B_\mu\|_{C^0}\,|n-n_0|^{l+1}.
+\]
+We sum over $\mu$ and use~\eqref{e.norms}, \eqref{e.kernel} and $|n-n_0|\le C|x-x_0|$. This proves~\eqref{e.flat}. Now \eqref{e.taylor} follows from \eqref{e.flat}, \eqref{e.Gsmooth} and Taylor's formula for $G$ on the segment between $z_0$ and~$z$.
+
+It remains to estimate the complement of~$\mathcal E_{\kappa,\sigma}$. The Gauss map is a diffeomorphism, the caps $\{|n-\nu|<\kappa N_\nu^{-\sigma}\}$ have measure at most $C\kappa^DN_\nu^{-\sigma D}$, and there are at most $C2^{jd}$ directions with height between $2^j$ and~$2^{j+1}$. So the measure is at most $C\kappa^D\sum_{j\ge0}2^{j(d-\sigma D)}$, and the sum is finite if $\sigma>\frac dD$.
+\end{proof}
+
+At a rational direction we expand in powers of~$\rho$. Let $x(n)\in\partial\Omega$ be the point with normal~$n$.
+
+\begin{proposition}[Expansion at rational normals]\label{p.expansion}
+For every $\nu\in\cR$ there are smooth functions $\beta_j$, $j\ge0$, of the unit vectors $\omega\perp\nu$ such that for all $l\ge0$ and $0\le\rho\le\frac12$
+\[
+ \Bigl|\bar g(x(n))-\sum_{j=0}^l\rho^j\beta_j(\omega)\Bigr|\le CN_\nu^l\,\rho^{l+1}\|g\|_{C^{l+1}L^2},\qquad n=\sqrt{1-\rho^2}\,\nu+\rho\,\omega .
+\]
+The function $\beta_0=\bar g(x(\nu))$ is constant, and $\bar g$ is differentiable at $x(\nu)$ if and only if $\beta_1$ is the restriction of a linear function. At every point with irrational normal $\bar g$ is differentiable.
+\end{proposition}
+
+The same statements hold for the kernels~$K$ and the outputs~\eqref{e.outputs}, with values in $H^s(\T^d)$ for every~$s$, and for the pairings~\eqref{e.pairings}, as functions of~$n$. Here the inputs are fixed and smooth, and the error is at most $CN_\nu^l\rho^{l+1}$, where $C$ may depend also on the inputs.
+
+\begin{proof}
+By Theorem~\ref{t.structure}, its proof and the Gauss map it suffices to consider a series~\eqref{e.series} with the bounds~\eqref{e.norms}. The smooth part and the term of $\nu$ itself have Taylor expansions in~$\rho$. For $\mu\ne\nu$ we put $r=|\nu-\mu|$ and expand $\Phi_\mu$ at~$\nu$ into its Taylor polynomial of order~$l$ in the coordinates $z=P_\nu n=\rho\,\omega$. If $\rho\le\frac14r$, then all normals with coordinates on the segment from $0$ to $z$ have at least the distance $\frac12r$ from~$\mu$, and by~\eqref{e.point} the remainder is at most $C\|B_\mu\|_{C^{l+1}}\rho^{l+1}r^{-l}$. If $\rho>\frac14r$, then the same bound holds for the difference $\Phi_\mu(n)-\Phi_\mu(\nu)$, which is at most $C\|B_\mu\|_{C^1}\rho$, and for the terms of the polynomial, which are at most $C\|B_\mu\|_{C^j}\rho^jr^{1-j}$ for $1\le j\le l$. By~\eqref{e.separation} $r^{-l}\le(N_\nu N_\mu)^l$, and \eqref{e.norms} allows us to sum over~$\mu$. For fixed $\omega$ the coefficients $\beta_j(\omega)$ are determined by the expansion, so they do not depend on~$l$.
+
+In the coordinates $z$ the function is $\beta_0+|z|\beta_1(z/|z|)+O(|z|^2)$. So it is differentiable at $\nu$ if and only if $|z|\beta_1(z/|z|)$ is linear. If $n_0$ is irrational, then every term of the series is differentiable at~$n_0$, and the Lipschitz constants of the terms are summable. By dominated convergence for the difference quotients the series is differentiable at~$n_0$.
+\end{proof}
+
+\section{The cones}\label{s.cones}
+
+By Proposition~\ref{p.expansion} the pairings $\mathsf D_n$ and $\mathsf N_n$ have expansions in powers of $\rho$ at a rational direction. We compute the coefficients of~$\rho$, which are the right derivatives $\partial_\rho^+$ at $\rho=0$. The cones of the homogenized data then follow from \eqref{e.gD} and~\eqref{e.gN}.
+
+Fix $\nu\in\cR$ and a unit vector $\omega\perp\nu$. Sums over $k\parallel\nu$ are sums over all $0\ne k\in\Z^d$ which are parallel to~$\nu$. We fix real smooth inputs $f$ and $w$ for the coefficient~$A$, and tests $\tilde f$ and~$\tilde w$. A tilde denotes the quantities which belong to $A^*$ and the test. Let $U_D$ and $U_N$ be the limit layers of Lemma~\ref{l.rational} at~$\nu$ with the inputs $f$ and~$w$. Let $c_k$ belong to~$U_D$ and $\mathbf q_k$ to~$U_N$, and put
+\begin{equation}\label{e.qangle}
+ q_k(\omega)=\ii\,\xi_k(\omega)\cdot\mathbf q_k\in\C^m,
+\end{equation}
+which is linear in~$\omega$ by~\eqref{e.alpha}. Let $f_N=U_N(\cdot,0)$ be the boundary value of~$U_N$, and let $\dot h=L_\omega w$ as in~\eqref{e.Lw}, which is the derivative of $L_nw$ in the direction~$\omega$. Finally $\Lambda_k=\Lambda_\nu(\ha,\xi_k(\omega))$ as in Section~\ref{s.pole}, and $\cG_\omega$ is the form in Green's identity~\eqref{e.green}, with means over $\T^d$ for the products.
+
+\begin{theorem}[First-order terms at a rational normal]\label{t.coneN}
+The derivatives in the direction~$\omega$ are
+\begin{equation}\label{e.cones}
+ \begin{aligned}
+ \partial_\rho^+\mathsf D_n(f,\tilde f)&=\cG_\omega(U_D,\wt U_D)+\sum_{k\parallel\nu}|\ell_k|\,\tilde c_k^{\,\dagger}\Lambda_kc_k,\\
+ \partial_\rho^+\mathsf N_n(w,\tilde w)&=\av{\dot{\tilde h}\cdot f_N}+\av{\tilde f_N\cdot\dot h}-\cG_\omega(U_N,\wt U_N)+\sum_{k\parallel\nu}|\ell_k|\,\tilde q_k^{\,\dagger}\Lambda_k^{-1}q_k .
+ \end{aligned}
+\end{equation}
+The series converge absolutely. All other terms on the right are linear functions of~$\omega$.
+\end{theorem}
+
+So a pairing is differentiable at $\nu$ if and only if its series is a linear function of~$\omega$.
+
+\paragraph{The series are mean energies.}
+Let $\varphi$ and $\tilde\varphi$ be the tails of $U_D$ and~$\wt U_D$, as in~\eqref{e.phi}, and $\mathbf q(s)=\sum_{k\parallel\nu}\mathbf q_ke^{\ii\alpha_ks}$. Then
+\begin{equation}\label{e.energies}
+ \sum_{k\parallel\nu}|\ell_k|\,\tilde c_k^{\,\dagger}\Lambda_kc_k=\av{\tilde\varphi\cdot\mathcal N_\omega\varphi}_s,\qquad
+ \sum_{k\parallel\nu}|\ell_k|\,\tilde q_k^{\,\dagger}\Lambda_k^{-1}q_k=\av{(\omega\cdot\tilde{\mathbf q}')\cdot\mathcal N_\omega^{-1}(\omega\cdot\mathbf q')}_s .
+\end{equation}
+Indeed $\mathcal N_\omega$ multiplies $e^{\ii\alpha_ks}$ by~$|\ell_k|\Lambda_k$, because at $s=-x\cdot\omega$ this function is $e^{\ii|\ell_k|\xi_k\cdot x}$, and it maps constants to zero. This gives the first identity, as $\tilde\varphi$ is real. In the second one $\mathcal N_\omega^{-1}$ is the inverse on the functions with mean zero. The coefficients of $-\omega\cdot\mathbf q'$ are $-\ii\alpha_k\,\omega\cdot\mathbf q_k=|\ell_k|q_k$, so those of $\mathcal N_\omega^{-1}(-\omega\cdot\mathbf q')$ are $\Lambda_k^{-1}q_k$.
+
+Thus both series are mean energies, per unit area, of slowly varying solutions of the homogenized equation. In the Dirichlet problem their boundary values are the tails. In the Neumann problem their fluxes $-\omega\cdot\mathbf q'$ are the divergences of the total currents $\mathbf q(-x\cdot\omega)$.
+
+\begin{proof}[Proof of Theorem~\ref{t.coneN}]
+We subtract from each layer a fast solution, so that the rest of the input has only slow modes. In the Dirichlet problem the rest is of order one and $X_{\cS\cS}=O(\rho)$. In the Neumann problem the rest is of order~$\rho$ and $(X^{-1})_{\cS\cS}=O(\rho^{-1})$. So the slow blocks~\eqref{e.blocks} contribute terms of order~$\rho$. The derivative of the rest follows from Green's identity.
+
+\emph{Step 1: The Dirichlet pairing at cutoff~$R$.} In this step and the next one all quantities are those at a cutoff $R\ge N_\nu$, and the inputs are restricted to the modes $|k|\le R$. For the fast solutions we take $u_0(0)=f_0$ in this step and $u_0(t)\to0$ as $t\to\infty$ in Step~2. Since $h_0=0$, the mode zero does not enter the pairings at the boundary, but its components $W_0$, $Q_0$ and $\wt W_0$, $\wt Q_0$ occur in~$\cG$. For $n$ near $\nu$ let $U^{\mathrm f}(n)$ be the fast solution of Lemma~\ref{l.fast} with $u^{\mathrm f}_\cF(0)=f_\cF$, let $f^{\mathrm f}$ and $h^{\mathrm f}$ be its potential and flux at $t=0$, and put $r_f=f-f^{\mathrm f}$. This array has only modes in~$\cS$. We define $\tilde f^{\mathrm f}$, $\tilde h^{\mathrm f}$, $\tilde r_f$ in the same way for $\tilde f$ and~$A^*$. Since $Xf=h^{\mathrm f}+Xr_f$, and $X^\dagger$ is the map for~$A^*$ by Lemma~\ref{l.green},
+\begin{equation}\label{e.splitD}
+ \tilde f^\dagger Xf=\tilde f^\dagger h^{\mathrm f}+(\tilde h^{\mathrm f})^\dagger r_f+\tilde r_f^{\,\dagger}X_{\cS\cS}\,r_f .
+\end{equation}
+The arrays $f^{\mathrm f},h^{\mathrm f},r_f$ are smooth functions of~$n$.
+
+\emph{The last term.} Let $U$ be the finite layer at~$\nu$ with the input~$f$. The difference $U-U^{\mathrm f}(\nu)$ has only free modes and no gradient, so its coefficients are $e^{\ii\alpha_kt}(r_f)_k$, $k\in\cS$, and a constant in the mode zero. The slow potentials of $U^{\mathrm f}(\nu)$ tend to zero. So $(r_f)_k=c_{R,k}$ at~$\nu$ by~\eqref{e.c}, and by~\eqref{e.blocks} the last term in~\eqref{e.splitD} is $\rho\sum_{k\in\cS}|\ell_k|\,\tilde c_{R,k}^{\,\dagger}\Lambda_{R,k}c_{R,k}+O(\rho^2)$.
+
+\emph{The first term.} Let $\wt U$ be the finite layer at~$\nu$ for $A^*$ with the input~$\tilde f$, and let $\tilde h$ be its flux at $t=0$. We apply Lemma~\ref{l.green} to $U^{\mathrm f}(n)$ and $\wt U$, whose normals are $n$ and~$\nu$. Since $\tilde h_\cS=0$, the product $\tilde h^\dagger f^{\mathrm f}(n)=\tilde h_\cF^\dagger f_\cF$ does not depend on~$n$. As $n-\nu=\rho\,\omega+O(\rho^2)$, the derivative of $\tilde f^\dagger h^{\mathrm f}$ at $\nu$ in the direction $\omega$ is $\cG_\omega(U^{\mathrm f}(\nu),\wt U)$, since $\partial_tU^{\mathrm f}(n)$ and $Q^{\mathrm f}(n)$ decay exponentially, uniformly near~$\nu$.
+
+\emph{The second term.} Since $\tilde h^{\mathrm f}_\cS$ vanishes at~$\nu$ and $r_f$ has only modes in~$\cS$, the derivative is $(\partial_\omega\tilde h^{\mathrm f})^\dagger c_R$, where $c_R=(c_{R,k})_{k\in\cS}$. Let $U^c$ have the coefficients $e^{\ii\alpha_kt}c_{R,k}$, $k\in\cS$. This is a finite layer at~$\nu$ whose gradient and flux vanish. Lemma~\ref{l.green} for $U^c$ and~$\wt U^{\mathrm f}(n)$ gives $(\tilde h^{\mathrm f})^\dagger c_R=\cG_{n-\nu}(U^c,\wt U^{\mathrm f}(n))$. So the derivative is $\cG_\omega(U^c,\wt U^{\mathrm f}(\nu))$.
+
+\emph{The sum.} Up to constants in the mode zero, $U=U^{\mathrm f}(\nu)+U^c$ and $\wt U=\wt U^{\mathrm f}(\nu)+\wt U^c$. The form $\cG_\omega(U^c,\wt U^c)$ vanishes, because both fluxes do. Hence the sum of the two derivatives is
+\[
+ \cG_\omega(U^{\mathrm f}(\nu),\wt U)+\cG_\omega(U^c,\wt U^{\mathrm f}(\nu))=\cG_\omega(U,\wt U)-\cG_\omega(U^c,\wt U^c)=\cG_\omega(U,\wt U) .
+\]
+This is the first formula in~\eqref{e.cones} at cutoff~$R$.
+
+\emph{Step 2: The Neumann pairing at cutoff~$R$.} Now let $h=L_nw$, which depends on~$n$. Let $U^{\mathrm f}(n)$ be the fast solution with $h^{\mathrm f}_\cF(0)=h_\cF$, and put $r_h=h-h^{\mathrm f}$, with modes only in~$\cS$. As in Step~1
+\begin{equation}\label{e.splitN}
+ \tilde h^\dagger X^{-1}h=\tilde h^\dagger f^{\mathrm f}+(\tilde f^{\mathrm f})^\dagger r_h+\tilde r_h^{\,\dagger}(X^{-1})_{\cS\cS}\,r_h .
+\end{equation}
+At $\nu$ the slow fluxes of $h$ and of $U^{\mathrm f}$ vanish, so $r_h=0$, and the slow potentials of $U^{\mathrm f}(\nu)$ tend to zero. So $U^{\mathrm f}(\nu)$ is the finite layer $U$ of Lemma~\ref{l.rational} with the input~$w$, with boundary value $f_N$.
+
+\emph{The last term.} By~\eqref{e.modes} the derivative of $e^{-\ii\tau_kt}h_k^{\mathrm f}$ is $e^{-\ii\tau_kt}\,\ii\zeta_k\cdot Q_k^{\mathrm f}$. So for $k\in\cS$
+\[
+ (r_h)_k=\ii\zeta_k\cdot\Bigl[(\mathcal T_nw)_k+\int_0^\infty e^{-\ii\tau_kt}Q_k^{\mathrm f}(t)\,dt\Bigr]=\rho\,|\ell_k|\,q_{R,k}(\omega)+O(\rho^2),\qquad q_{R,k}=\ii\xi_k\cdot\mathbf q_{R,k},
+\]
+because $\zeta_k=\rho|\ell_k|(\xi_k+O(\rho))$ and the bracket is $\mathbf q_{R,k}$ at~$\nu$. By~\eqref{e.blocks} the last term in~\eqref{e.splitN} is $\rho\sum_{k\in\cS}|\ell_k|\,\tilde q_{R,k}^{\,\dagger}\Lambda_{R,k}^{-1}q_{R,k}+O(\rho^2)$.
+
+\emph{The other terms.} Since $r_h=0$ at~$\nu$, the derivative of the first two terms in~\eqref{e.splitN} is $\dot{\tilde h}^\dagger f_N+\tilde h^\dagger\partial_\omega f^{\mathrm f}+\tilde f_N^\dagger(\dot h-\partial_\omega h^{\mathrm f})$. Lemma~\ref{l.green} for $U^{\mathrm f}(n)$ and the layer $\wt U$ at $\nu$ gives $\tilde f_N^\dagger\partial_\omega h^{\mathrm f}-\tilde h^\dagger\partial_\omega f^{\mathrm f}=\cG_\omega(U,\wt U)$. So the derivative is $\dot{\tilde h}^\dagger f_N+\tilde f_N^\dagger\dot h-\cG_\omega(U,\wt U)$, and the second formula in~\eqref{e.cones} holds at cutoff~$R$.
+
+\emph{Step 3: The limit.} Like the outputs in the proof of Theorem~\ref{t.structure}, the pairings at cutoff $R$ satisfy the assumptions of Lemma~\ref{l.series}. So their first derivatives converge to those of the exact pairings. By Lemma~\ref{l.rational} the numbers $c_{R,k}$ and $q_{R,k}$ converge for each~$k$, and they decrease rapidly in~$k$, uniformly in~$R$. The matrices $\Lambda_{R,k}^{\pm1}$ are uniformly bounded and converge to $\Lambda_k^{\pm1}$ for each~$k$, since $\ha_{R,k}\to\ha$. So the sums converge to the series in~\eqref{e.cones}, which converge absolutely. In $\cG_\omega(U,\wt U)$ we have $\partial_tu_k=\ii\tau_ku_k+W_k$. By the proof of Lemma~\ref{l.rational} the potentials of the active modes and $W$ converge in $L^2((0,\infty);H^s)$, those of the free modes are bounded and converge uniformly in~$t$, and the fluxes converge in both $L^1((0,\infty);H^s)$ and $L^2((0,\infty);H^s)$. So the integrals converge, and the boundary values $f_N$ do as well. Finally $\cG_\omega$ and $L_\omega$ are linear in~$\omega$.
+\end{proof}
+
+\paragraph{The homogenized data.}
+Let $x_0\in\partial\Omega$ be the point with normal $\nu\in\cR$, and let $\beta_1(\omega)$ be the first coefficient of $\bar g$ at~$x_0$ in Proposition~\ref{p.expansion}. We write $\equiv$ for equality up to a linear function of~$\omega$. Let $c_k$ and $q_k$ be the numbers for the coefficient~$A$ and the input $g(x_0,\cdot)$. Let $\tilde c_k$ and $\tilde q_k^{\,l}$ be the $m\times m$ matrices whose columns are the numbers for $A^*$ and the columns of the tests $-\nu_l\chi_l^*$ and~$w^{*,l}$. Then in the Dirichlet and in the Neumann problem
+\begin{equation}\label{e.data}
+ \beta_1(\omega)\equiv\ha_{\nu\nu}^{-1}\sum_{k\parallel\nu}|\ell_k|\,\tilde c_k^{\,\dagger}\Lambda_kc_k,\qquad
+ \beta_1(\omega)_{il}\equiv-\ha_{i\nu}\,\ha_{\nu\nu}^{-1}\sum_{k\parallel\nu}|\ell_k|\,(\tilde q_k^{\,l})^\dagger\Lambda_k^{-1}q_k .
+\end{equation}
+To see this, let $b(n)$ be smooth, and let $Y(n)$ have an expansion as in Proposition~\ref{p.expansion}. The coefficient of $\rho$ in $bY$ is $b(\nu)\,\partial_\rho^+Y+(\partial_\omega b)Y(\nu)$, and the second term is linear in~$\omega$. So in \eqref{e.gD} and~\eqref{e.gN} the variation of the matrices, of the means, of the input $g(x(n),\cdot)$ and of the tests contributes linear functions of~$\omega$. The other terms are given by Theorem~\ref{t.coneN}.
+
+\begin{proof}[Proof of Theorem~\ref{t.cone}]
+By Proposition~\ref{p.expansion} with $l=1$ we have $\bar g(x)=\bar g(x_0)+\rho\,\beta_1(\omega)+O(\rho^2)$, where $(\rho,\omega)$ are the coordinates of~$n(x)$. By \eqref{e.data} and the first identity in~\eqref{e.energies}, applied to each column of the test, $\beta_1(\omega)$ is $\ha_{\nu\nu}^{-1}\av{\tilde\varphi^\tr\mathcal N_\omega\varphi}_s$ up to a linear function. This is~\eqref{e.cone}.
+
+To prove~\eqref{e.scalar} let $m=1$, let $\ha$ be symmetric, and let $u=e^{-rt}$ be the decaying solution of~\eqref{e.Lambda} for $\ha$ and~$\xi$, and $\Lambda=\Lambda_\nu(\ha,\xi)$. Then $(\ii\xi+r\nu)\cdot\ha(\ii\xi+r\nu)=0$ and $\Lambda=r\,(\nu\cdot\ha\nu)+\ii\,\nu\cdot\ha\xi$. We multiply the first equation by $\nu\cdot\ha\nu$, complete the square, and find
+\[
+ \Lambda^2=(\nu\cdot\ha\nu)(\xi\cdot\ha\xi)-(\nu\cdot\ha\xi)^2 .
+\]
+The right side is positive by the Cauchy--Schwarz inequality, and $\re\Lambda>0$. This is~\eqref{e.scalar}.
+\end{proof}
+
+\paragraph{The boundary values in the Neumann problem.}
+The outputs have limits at~$\nu$, but in general the boundary value $f_n(w)$ itself does not: its limit depends on the direction~$\omega$ in which $\nu$ is approached. It contains the boundary value of the slowly varying solution in~\eqref{e.energies}, with the coefficients $\Lambda_k^{-1}q_k$. We choose the constants such that $\av{f_n(w)}=\av{f_N}$.
+
+\begin{proposition}[Boundary values near a rational normal]\label{p.trace}
+For good normals $n$ with the coordinates $(\rho,\omega)$ at~$\nu$ we have, in $H^s(\T^d)$ for every~$s$ and uniformly in~$\omega$,
+\[
+ f_n(w)(y)=f_N(y)+\sum_{k\parallel\nu}\Lambda_k(\omega)^{-1}q_k(\omega)\,e^{\ii\ell_k\cdot y}+O(\rho)\qquad\text{as }\rho\to0 .
+\]
+\end{proposition}
+
+\begin{proof}
+We write $f_{n,k}$ and $f_{N,k}$ for the Fourier coefficients. Let $Y(n)$ be the output with the coefficients $Y_k(n)=\ii\zeta_k(n)f_{n,k}$, $k\ne0$. By Proposition~\ref{p.expansion} and the bounds~\eqref{e.norms}, $Y$ is Lipschitz with values in every~$H^s$, and $Y=Y(\nu)+\rho\,\partial_\rho^+Y(\nu,\omega)+O(\rho^2)$ in $H^s$ near~$\nu$.
+
+Let $k$ be not parallel to~$\nu$. The function $Y_k$ vanishes at the normals $\pm k/|k|$, because $k$ is a free mode there, and the distance of $n$ from one of these two points is at most $\sqrt2\,p_k(n)/|\ell_k|$. Since $|Y_k(n)|=p_k(n)|f_{n,k}|$, we obtain $|f_{n,k}|\le C_s(1+|k|)^{-s}$ for every~$s$, uniformly in~$n$. By Lemmas~\ref{l.cauchy} and~\ref{l.rational} $Y_k(\nu)=\ii\zeta_k(\nu)f_{N,k}$, and so $\ii\zeta_k(\nu)(f_{n,k}-f_{N,k})=Y_k(n)-Y_k(\nu)-\ii(\zeta_k(n)-\zeta_k(\nu))f_{n,k}$. Here $|\zeta_k(\nu)|\ge2\pi/N_\nu$ and $|\zeta_k(n)-\zeta_k(\nu)|\le C|k|\rho$. So $f_{n,k}-f_{N,k}=O(\rho(1+|k|)^{-s})$ for every~$s$.
+
+Let $k\parallel\nu$. At cutoff $R$ we have $f_\cS=f_\cS^{\mathrm f}+(X^{-1})_{\cS\cS}\,r_h$ in the notation of~\eqref{e.splitN}, where $f_\cS$ is the slow part of $X^{-1}h$. By~\eqref{e.blocks} and the formula for~$r_h$ this is $f_{N,k}+\Lambda_{R,k}^{-1}q_{R,k}+O(\rho)$ in the mode~$k$, with $f_N$ at cutoff~$R$. As $\zeta_k=\rho|\ell_k|(\xi_k+O(\rho))$, the first derivative of the output in this mode is $\ii|\ell_k|\,\xi_k\,(f_{N,k}+\Lambda_{R,k}^{-1}q_{R,k})$. By Lemmas~\ref{l.rational} and~\ref{l.series} we may let $R\to\infty$. Since $Y_k(\nu)=0$, this gives
+\[
+ \frac{Y_k(n)}{p_k(n)}=\ii\xi_k\bigl(f_{N,k}+\Lambda_k^{-1}q_k\bigr)+O(\rho),
+\]
+where the sum over $k$ of the errors, with the weights of~$H^s$, is still~$O(\rho)$. We multiply by $-\ii\zeta_k/p_k=-\ii\xi_k+O(\rho)$, and obtain the claim for these modes.
+\end{proof}
+
+\section{Examples}\label{s.examples}
+
+\paragraph{A laminate.} The simplest example is that of~\cite{L}, with $A=(1+\eta\cos(2\pi y_1))I$, $0<|\eta|<1$, in the unit ball~$\Omega$. The flux $(1+\eta\cos(2\pi y_1))(1+\partial_1\chi_1)$ in the first corrector problem is constant, so it is equal to the harmonic mean $\bar a=\av{(1+\eta\cos(2\pi y_1))^{-1}}^{-1}=\sqrt{1-\eta^2}$. The other correctors are zero, $\ha=\diag(\bar a,1,\dots,1)$, and the only nonzero functions $b^*_{il}$ are $b^*_{ll}=\eta\cos(2\pi y_1)$ with $l\ge2$. All correctors and inputs in this example have only modes in $\Z e_1$, which are free at $\nu=e_1$. So the layers of Lemma~\ref{l.rational} have no gradient, and in Theorem~\ref{t.coneN} the forms $\cG_\omega$ are zero. By~\eqref{e.scalar} $\Lambda_k=\sqrt{\bar a}$. We write $\rho=|x-x_1e_1|$ for $x\in\partial\Omega$ near~$e_1$, and $\omega=(x-x_1e_1)/\rho$.
+
+In the Dirichlet problem let $g=\sin(2\pi y_1)$. The mean in~\eqref{e.gD} vanishes for every~$n$, because $b^*_{il}$ is even in~$y_1$. The pairing $\mathsf D_\nu(g,-\chi_1)$ is zero, since the layer has no flux. So there are no linear terms in the first coefficient. The tails are the inputs themselves, $\tilde c_k=-(\chi_1)_k$ and $c_k=g_k$, and only $k=\pm e_1$ contributes to~\eqref{e.data}. An integration by parts gives $-2\pi\av{\chi_1g}=-\av{\partial_1\chi_1\cos(2\pi y_1)}=(1-\bar a)/\eta$. So
+\[
+ \bar g(x)=\frac{1-\bar a}{\eta\sqrt{\bar a}}\,\rho+O(\rho^2)\qquad\text{as }x\to e_1 .
+\]
+In both problems the functions of $y_1$ form a subspace which contains the inputs and is preserved by~$A$. On this subspace only the directions $\pm e_1$ occur in the proof of Lemma~\ref{l.series}. So the only other cone is the one at~$-e_1$, and near $e_1$ the data are smooth functions of $(\rho,\omega)$ up to $\rho=0$.
+
+In the Neumann problem let $g_{12}=\sin(2\pi y_1)$ be the only nonzero entry. At $\nu$ the prescribed fluxes are zero, so the layers vanish, and the mean in~\eqref{e.gN} is zero for every~$n$ by parity. Again there are no linear terms. For $k=\pm e_1$ we have $\mathbf q_k=(g_{12})_ke_2=\mp\frac\ii2e_2$ and $\xi_k=\mp\omega$, so $q_k=-\frac12\omega_2$. The flux of the test is $L_nw^{*,l}=-n_l\,\eta\cos(2\pi y_1)$ for $l\ge2$ and zero for $l=1$. As $n_l=\rho\,\omega_l$, division of its coefficients by $p_k=2\pi\rho$ gives $\tilde q_k^{\,l}=-\frac\eta{4\pi}\omega_l$ for $l\ge2$ and $\tilde q_k^{\,1}=0$. By~\eqref{e.data}, where $\ha_{i\nu}=0$ for $i\ge2$,
+\[
+ \bar g_{1l}(x)=-\frac{\eta}{2\sqrt{\bar a}}\,\frac{x_2x_l}\rho+O(\rho^2)\quad(l\ge2),\qquad\sum_{i,l}T_{il}\cdot\nabla\bar g_{il}=-\frac{\eta D}{2\sqrt{\bar a}}\,\frac{x_2}\rho+O(\rho),
+\]
+and the other entries of $\bar g$ are $O(\rho^2)$. For the second formula we have used that the data are smooth in $(\rho,\omega)$, so that the remainder is $\rho^2$ times a smooth function, and that the divergence of $z\mapsto zz_2/|z|$ in $\R^D$ is $Dz_2/|z|$. So the homogenized Neumann datum itself is discontinuous at~$e_1$.
+
+\paragraph{Kinks at every rational normal.} We prove Theorem~\ref{t.dense}. The first variation of the cones at $\eta=0$ is explicit, since for $A=I$ different modes do not interact, and the cones are analytic in~$\eta$.
+
+\begin{lemma}[Analyticity in the parameter]\label{l.analytic}
+In the situation of Theorem~\ref{t.dense} let $\nu\in\cR$, and let $\omega\perp\nu$ be a unit vector. The right sides of the two formulas in~\eqref{e.data} are real analytic functions of~$\eta$ in the interval $|\eta|\,\|a\|_\infty<\frac12$, and so are their derivatives in~$\omega$.
+\end{lemma}
+
+\begin{proof}
+For complex $\eta$ with $|\eta|\,\|a\|_\infty<\frac12$ the coefficient $(1+\eta a)I$ still satisfies~\eqref{e.ell}, for complex $\Xi$ and the real part of $A\Xi\cdot\overline\Xi$, with $\lambda=\frac12$. We use it for both the direct and the adjoint problem, since $A^*=A$ for real~$\eta$. The cell operators are a holomorphic family of isomorphisms between Sobolev spaces of functions with mean zero. Hence the correctors, $\ha$ and $\phi^*$ are holomorphic, and with them the tests. At cutoff $R$ the inverse in~\eqref{e.W} is holomorphic, and by Lemma~\ref{l.continuation} the space of decaying solutions at~$\nu$ depends holomorphically on~$\eta$. The same is true of the numbers $c_{R,k}$ and $\mathbf q_{R,k}$, which are integrals of exponentially decaying solutions. The estimates of Section~\ref{s.limit} are uniform in $\eta$ on compact subsets of the disk. So the limits $c_k$ and $\mathbf q_k$ are holomorphic too, and they decrease rapidly in~$k$, locally uniformly.
+
+The factors $\tilde c_k^\dagger$ and $(\tilde q_k^{\,l})^\dagger$ contain complex conjugates. For real $\eta$ the complex conjugate of a holomorphic function $F(\eta)$ is equal to $\overline{F(\bar\eta)}$, which is holomorphic as well. By~\eqref{e.scalar} $\Lambda_k$ is analytic in $\ha$ and~$\omega$, and depends on $k$ only through~$\sgn\alpha_k$. So every real $\eta$ in the interval has a complex neighborhood, independent of~$k$, in which all terms of the series in~\eqref{e.data} are holomorphic and the series converge uniformly. As $q_k$ and $\tilde q_k^{\,l}$ are linear in~$\omega$, the same is true of the derivatives in~$\omega$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.dense}]
+Let $a_k$ be the Fourier coefficients of~$a$, and let a prime denote the derivative in $\eta$ at $\eta=0$. For $\nu\in\cR$ put $S_\nu=\sum_{k\parallel\nu}|\ell_k|\,|a_k|^2>0$.
+
+\emph{Step 1: The first variation.} For $\eta=0$ we have $\ha=I$, $\ha_{\nu\nu}=1$ and $\Lambda_k=1$, and the tests vanish because all correctors are zero. We differentiate the equation $-\nabla\cdot(1+\eta a)(e_l+\nabla\chi_l)=0$ and find $-\Delta\chi_l'=\partial_la$ and $b_{il}'=\delta_{il}a+\partial_i\chi_l'-\ha_{il}'$, where $\chi^*=\chi$ and $b^*=b$. So for $k\ne0$
+\[
+ (\chi_l')_k=\ii\,\frac{\ell_k\cdot e_l}{|\ell_k|^2}\,a_k,\qquad(b_{il}')_k=\Bigl(\delta_{il}-\frac{(\ell_k\cdot e_i)(\ell_k\cdot e_l)}{|\ell_k|^2}\Bigr)a_k .
+\]
+Let $k\parallel\nu$. For $A=I$ the modes are not coupled, and in a free mode the gradient of the layer is zero. So $c_k$ is the coefficient of the input, and the integral in~\eqref{e.q} is zero. The numbers $\tilde c_k$ and $\tilde q_k^{\,l}$ are linear in the test, which vanishes at $\eta=0$. Therefore $\tilde c_k'$ and $(\tilde q_k^{\,l})'$ are the numbers for $A=I$ and the derivative of the test. In the Dirichlet problem this gives $c_k=-\ii(\ell_k\cdot\mathsf u)a_k$ and $\tilde c_k'=-\ii\alpha_k|\ell_k|^{-2}a_k$. In the Neumann problem $\mathbf q_k=(\mathcal T_\nu g)_k=-\ii\alpha_ka_kP_\nu\mathsf u$. The flux of the test is $L_nw^{*,l}=-n_ib_{il}$. At $n=\sqrt{1-\rho^2}\,\nu+\rho\,\omega$ the derivative of its $k$-th coefficient is $-\rho\,\omega_la_k$, since $n_l-(n\cdot\nu)\nu_l=\rho\,\omega_l$. We divide by $p_k=|\ell_k|\rho$ and find $(\tilde q_k^{\,l})'=-\omega_l|\ell_k|^{-1}a_k$, and $q_k=-|\ell_k|(\omega\cdot\mathsf u)a_k$ by~\eqref{e.qangle}. Since $\ell_k\cdot\mathsf u=\alpha_k(\nu\cdot\mathsf u)$ and $\alpha_k^2=|\ell_k|^2$, the right sides of~\eqref{e.data} have the derivatives
+\begin{equation}\label{e.firstvar}
+ (\nu\cdot\mathsf u)\,S_\nu\qquad\text{and}\qquad-\nu_i\,\omega_l\,(\omega\cdot\mathsf u)\,S_\nu .
+\end{equation}
+
+\emph{Step 2: Kinks.} The right sides of~\eqref{e.data} are even functions of~$\omega$, by~\eqref{e.scalar} and because $q_k$ and $\tilde q_k^{\,l}$ are linear. An even function which is the restriction of a linear function is zero. So there is a kink at~$x(\nu)$ if the right side is different from zero for one~$\omega$. Since $\mathsf u$ is orthogonal to no nonzero lattice vector, we have $\nu\cdot\mathsf u\ne0$, and also $P_\nu\mathsf u\ne0$, because there is a nonzero lattice vector orthogonal to~$\nu$. For $\omega=P_\nu\mathsf u/|P_\nu\mathsf u|$ both expressions in~\eqref{e.firstvar} are different from zero, for suitable $i$ and~$l$. By Lemma~\ref{l.analytic} the right sides of~\eqref{e.data} for this $\omega$ are analytic functions of~$\eta$, and their derivatives at $\eta=0$ are not zero. So they vanish only for countably many~$\eta$, and $\cR$ is countable.
+
+\emph{Step 3: The homogenized Neumann datum.} Near the point $\nu\in\partial\Omega$ we use $z=P_\nu x=\rho\,\omega$ as coordinates. The conical term of $\bar g_{il}$ with vertex $\nu$ is the sum of $\rho$ times the right side of~\eqref{e.data}, of a linear function of~$z$, and of $\rho^2$ times a smooth function of $(\rho,\omega)$. Let $V_\eta(\omega)$ be the contribution of the first part to $\sum T_{il}\cdot\nabla\bar g_{il}$, with $T_{il}$ taken at~$\nu$. The other two parts and the variation of $T_{il}$ contribute a constant and $O(\rho)$. The other terms of the series contribute a function with a limit at~$\nu$, as their gradients are continuous there and have summable bounds. By~\eqref{e.firstvar}
+\[
+ V_\eta'(\omega)=-S_\nu\sum_{i,l}(\nu_i\partial_l-\nu_l\partial_i)\Bigl(\nu_i\,\frac{z_l\,(z\cdot\mathsf u)}{|z|}\Bigr)=-S_\nu\,\dv_z\Bigl(z\,\frac{z\cdot\mathsf u}{|z|}\Bigr)=-D\,S_\nu\;\omega\cdot\mathsf u ,
+\]
+where $\partial_l$ is the derivative in the direction $P_\nu e_l$, so that $\sum_i\nu_i\partial_i=0$. For $\omega=P_\nu\mathsf u/|P_\nu\mathsf u|$ the function $V_\eta(\omega)-V_\eta(-\omega)$ is analytic in $\eta$ by Lemma~\ref{l.analytic}, and its derivative at $\eta=0$ is not zero. So for all $\eta$ outside a countable set $V_\eta(\omega)\ne V_\eta(-\omega)$. Since $V_\eta$ is continuous, the homogenized Neumann datum is then close to two different values on two open sectors with vertex~$\nu$. Hence it has no limit at~$\nu$, for any choice of its values on a null set. We add these countable sets to the one in Step~2.
+\end{proof}
+
+\section{Cones in function spaces}\label{s.spaces}
+
+We prove Theorems~\ref{t.regularity} and~\ref{t.sharp}. The upper estimates hold for each conical term, with summable constants. The lower ones follow by rescaling at a kink. We work in local coordinates $z\in\R^D$ on~$\partial\Omega$, and write $\Delta_hF(z)=F(z+h)-F(z)$ for $h\in\R^D$. For integers $J\ge1$ let $\varpi_J(t)=\sup_{|h|\le t}\|\Delta_h^JF\|_{L^p(\R^D)}$. For $0<s<J$ the norm (for $q<1$ a quasinorm) in $B^s_{p,q}$ is the norm of $F$ in~$L^p$ plus that of $t^{-s}\varpi_J(t)$ in $L^q((0,1),dt/t)$. Up to constants it does not depend on~$J$. We define $W^{s,p}$ for $1\le p<\infty$ by weak derivatives if $s$ is an integer, and $W^{s,p}=B^s_{p,p}$ otherwise.
+
+\paragraph{Local form.}
+A \emph{localization} of~$\bar g$ is the product of $\bar g$ with a smooth function whose compact support is contained in a chart. We fix a compact neighborhood of this support in the chart. The constants may depend on it, on the chart, and on the localizing function. For $\nu\in\cR$ with $x(\nu)$ in this neighborhood let $z_\nu$ be the coordinate of~$x(\nu)$, and write $z=z_\nu+r_\nu\theta_\nu$ with $r_\nu\ge0$ and $\theta_\nu\in\Sph^{D-1}$. The function $P_\nu n$ of~$z$ is smooth, vanishes at~$z_\nu$, and has an invertible derivative there. Hence $P_\nu n=r_\nu Z(r_\nu,\theta_\nu)$ with a smooth function $Z\ne0$, and $\rho=r_\nu|Z|$ and $\omega=Z/|Z|$ are smooth functions of $(r_\nu,\theta_\nu)$ for $0\le r_\nu\le c$, where by compactness $c$ does not depend on~$\nu$. We multiply the term of~\eqref{e.series} with vertex~$\nu$ by a radial cutoff function. By~\eqref{e.point} the rest of this term is smooth, and so are the terms whose vertices are not close to the support of the localization. So by \eqref{e.kernel} and~\eqref{e.norms} every localization~$F$ has the form
+\begin{equation}\label{e.local}
+ F(z)=F_0(z)+\sum_\nu r_\nu B_\nu(r_\nu,\theta_\nu),\qquad\|F_0\|_{C^j}+\sum_\nu\|B_\nu\|_{C^j}\le C_j\|g\|_{C^jL^2}\quad\text{for all }j\ge0 .
+\end{equation}
+In this section $B_\nu$ denotes these local profiles, which are smooth on $[0,\infty)\times\Sph^{D-1}$ and vanish for $r\ge C$. The function $F$ has a kink at~$z_\nu$ if and only if $r_\nu B_\nu(0,\theta_\nu)$ is not linear, because all other terms are differentiable at~$z_\nu$ and have summable Lipschitz constants.
+
+For a single conical term let $b\in\{1,2\}$, let $B$ be a smooth function on $[0,\infty)\times\Sph^{D-1}$ which vanishes for $r\ge r_0$, and let $F(z_*+r\theta)=r^bB(r,\theta)$ for $r\ge0$ and $\theta\in\Sph^{D-1}$. The constants in the two lemmas depend only on $D$, $r_0$, the orders and the exponents. Note that $s_p+b-1=b+\frac Dp$.
+
+\begin{lemma}[Pointwise bounds]\label{l.one}
+For integers $j\ge1$ and $J\ge b$, and for $|h|=t>0$,
+\begin{align}
+ |\nabla^jF|&\le C\|B\|_{C^j}\,r^{b-j}\qquad\text{for }r>0,\label{e.oneD}\\
+ |\Delta_h^JF|&\le C\|B\|_{C^J}\min\bigl(t^b,\,t^Jr^{b-J}\bigr).\label{e.oneB}
+\end{align}
+If $j<D+b$, then the derivatives of order $j$ in~\eqref{e.oneD} are the weak derivatives of~$F$ in~$\R^D$.
+\end{lemma}
+
+\begin{proof}
+The bound~\eqref{e.oneD} follows as~\eqref{e.point}. If we integrate by parts outside of a small ball with radius $r$ around~$z_*$, then the boundary term with the derivatives of order $j-1$ is of the order $r^{D-1}r^{b-j+1}$. It tends to zero as $r\to0$ if $j<D+b$. If $r\le2Jt$, then $|F|\le Ct^b\|B\|_{C^0}$ at all points $z+j'h$ with $0\le j'\le J$, and \eqref{e.oneB} holds. If $r>2Jt$, then these points and the segments between them have a distance of at least $r/2$ from~$z_*$, and \eqref{e.oneB} follows by integration of the derivative of order~$J$.
+\end{proof}
+
+\begin{lemma}[Norms of a conical term]\label{l.norms}
+We have
+\begin{align}
+ \|F\|_{B^{s_p+b-1}_{p,\infty}}&\le C\|B\|_{C^J}&&\text{for }1\le p\le\infty\text{ and integers }J>s_p+b-1,\label{e.normB}\\
+ \|F\|_{W^{s,p}}&\le C\|B\|_{C^{\lceil s\rceil}}&&\text{for }1\le p<\infty\text{ and }0<s<s_p+b-1,\label{e.normW}\\
+ \int_S|\nabla^jF|\,dz&\le C\|B\|_{C^j}\,|S|^{1-(j-b)/D}&&\text{for integers }b<j<D+b\text{ and measurable }S\subset\R^D.\label{e.normweak}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $J>b+\frac Dp$. For $p<\infty$ we integrate~\eqref{e.oneB} and obtain
+\[
+ \|\Delta_h^JF\|_{L^p}^p\le C\|B\|_{C^J}^p\Bigl(t^{bp+D}+t^{Jp}\int_t^\infty r^{(b-J)p+D-1}\,dr\Bigr)\le C\|B\|_{C^J}^p\,t^{bp+D} .
+\]
+For $p=\infty$ the bound $|\Delta_h^JF|\le Ct^b\|B\|_{C^J}$ is sufficient. This proves~\eqref{e.normB}.
+
+For an integer $j<b+\frac Dp$ the bound \eqref{e.oneD} is in~$L^p$ on the support of~$F$. This proves~\eqref{e.normW} for integers~$s$. Now let $s=j+\delta<b+\frac Dp$ with an integer $j\ge0$ and $0<\delta<1$, and let $|h|=t\le1$. For $r\le2t$ we estimate the two terms of $\Delta_h\nabla^jF$ separately by~\eqref{e.oneD}, or by $|F|\le Cr^b\|B\|_{C^0}$ if $j=0$. Both points are then in the ball of radius $3t$ around~$z_*$. For $r>2t$ the segment between them has a distance of at least $r/2$ from~$z_*$, and we integrate the derivative of order~$j+1$. This gives
+\[
+ \|\Delta_h\nabla^jF\|_{L^p}^p\le C\|B\|_{C^{j+1}}^p\Bigl(t^{D+(b-j)p}+t^p\int_{2t}^{r_0+2}r^{(b-j-1)p+D-1}\,dr\Bigr).
+\]
+Since $D+(b-j)p>\delta p$ and $p>\delta p$, the right side is at most $C\|B\|_{C^{j+1}}^pt^{\delta'p}$ for some $\delta'>\delta$. A difference of order~$j$ is an integral of derivatives of order~$j$ over a segment, so that $\|\Delta_h^{j+1}F\|_{L^p}\le|h|^j\|\Delta_h\nabla^jF\|_{L^p}$. Hence $\varpi_{j+1}(t)\le C\|B\|_{C^{j+1}}t^{j+\delta'}$, and this gives~\eqref{e.normW}.
+
+Finally \eqref{e.oneD} gives~\eqref{e.normweak}, since $r^{b-j}\le C|S|^{(b-j)/D}$ outside of the ball of volume~$|S|$ around~$z_*$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.regularity} and of the endpoint estimates after it]
+We apply Lemma~\ref{l.norms} with $b=1$ to the terms in~\eqref{e.local} and add up. This gives \eqref{e.besov} and~\eqref{e.sobolev}. The supremum over $S$ of $|S|^{(j-1)/D-1}\int_S|F|$ is an equivalent norm of $L^{D/(j-1),\infty}$ for $2\le j\le D$, so we can also add up the estimates~\eqref{e.normweak}, and obtain the bound for the weak derivatives of order~$j$. Now let $D=1$. The second derivative of $r_\nu B_\nu$ on each side of~$z_\nu$ is $2\partial_rB_\nu+r_\nu\partial_r^2B_\nu$, which is bounded, and the first derivative has the jump $B_\nu(0,1)+B_\nu(0,-1)$ at~$z_\nu$. Both are summable over~$\nu$. So $\bar g'$ is of bounded variation, and $\bar g''$ has the stated form.
+\end{proof}
+
+\begin{proposition}[Derivatives of order~$d$]\label{p.measure}
+Let $d\ge3$, let $F$ be a localization of~$\bar g$ and $|\gamma|=d$. Then
+\[
+ \partial^\gamma F=H+\sum_\nu m_\nu\,\delta_{z_\nu}+\sum_\nu\pv\frac{\Psi_\nu(\theta_\nu)}{r_\nu^D},
+\]
+with $H\in L^{D/(D-1),\infty}$, $\sum_\nu\bigl(|m_\nu|+\|\Psi_\nu\|_\infty\bigr)<\infty$, and every $\Psi_\nu$ has mean zero on~$\Sph^{D-1}$. If $F$ has no kink, then all these derivatives are integrable functions. Otherwise not all of them are measures.
+\end{proposition}
+
+Here $\gamma$ is a multi-index, and the principal values are limits of integrals outside of small balls. The last statement and Theorem~\ref{t.sharp} follow by rescaling. For $D\ge1$ let $z_*$ be a kink of~$F$, and put
+\begin{equation}\label{e.blowup}
+ F_t(z)=t^{-1}\bigl(F(z_*+tz)-F(z_*)\bigr)\longrightarrow L(z)\qquad\text{as }t\downarrow0 .
+\end{equation}
+The convergence is locally uniform, and $L$ is Lipschitz, homogeneous of degree one, smooth outside of zero, and not linear. Indeed $z_*=z_\nu$ for some $\nu\in\cR$, and by~\eqref{e.local} the function $F$ is the sum of $r_\nu B_\nu$ and of a function which is differentiable at~$z_*$. So $L(z)-|z|B_\nu(0,z/|z|)$ is linear.
+
+\begin{proof}[Proof of Proposition~\ref{p.measure}]
+Let $\psi$ be a cutoff function on $[0,\infty)$ which is $1$ near zero, and write
+\begin{equation}\label{e.second}
+ r_\nu B_\nu(r_\nu,\theta_\nu)=\psi(r_\nu)\,r_\nu B_\nu(0,\theta_\nu)+r_\nu^2B_\nu^{(2)}(r_\nu,\theta_\nu),\qquad\|B_\nu^{(2)}\|_{C^j}\le C_j\|B_\nu\|_{C^{j+1}} .
+\end{equation}
+The derivatives of order $d=D+1$ of the second terms are in $L^{D/(D-1),\infty}$ with summable norms, by~\eqref{e.normweak} with $b=2$. Near~$z_\nu$ a derivative of order $D$ of $r_\nu B_\nu(0,\theta_\nu)$ is a locally integrable function $r_\nu^{1-D}V(\theta_\nu)$. By integration by parts outside of a small ball its derivative in the direction $e_i$ is
+\[
+ \pv\bigl(r_\nu^{-D}\Psi(\theta_\nu)\bigr)+\delta_{z_\nu}\int_{\Sph^{D-1}}\theta_i\,V(\theta)\,d\theta ,
+\]
+where $r^{-D}\Psi$ is the derivative outside of~$z_\nu$. The mean of $\Psi$ is zero, because the flux of $r^{1-D}V(\theta)e_i$ through a sphere around $z_\nu$ does not depend on the radius. The functions $\Psi$ and $V$ are bounded by $C\|B_\nu\|_{C^{D+1}}$. The terms in which $\psi$ is differentiated, and the corrections $(\psi-1)r_\nu^{-D}\Psi$, are bounded by $C\|B_\nu\|_{C^{D+1}}(1+r_\nu)^{-D}$. So they are summable in $L^{D/(D-1)}(\R^D)$, and we include them in~$H$. The principal value applied to a test function with support in a fixed ball is at most $C\|\Psi\|_\infty$ times its norm in~$C^1$, so the series converges. This proves the formula. If there is no kink, then the first terms in~\eqref{e.second} are smooth, with summable norms, and only $H$ remains.
+
+Suppose now that $F$ has a kink~$z_*$ and that all derivatives of order $D+1$ are measures. Let $F_t$ and $L$ be as in~\eqref{e.blowup}, let $|\gamma|=D+1$, and let the test function $\phi$ vanish near zero. By scaling
+\[
+ \int F_t\,\partial^\gamma\phi\,dz=(-1)^{|\gamma|}\int\phi\bigl(\tfrac{z-z_*}t\bigr)\,d(\partial^\gamma F)(z)\to0 ,
+\]
+since the measure $|\partial^\gamma F|$ of the punctured balls around $z_*$ tends to zero with the radius. So all derivatives of $L$ of order $D+1$ vanish in $\R^D\setminus\{0\}$, which is connected as $D\ge2$. Therefore $L$ is a polynomial. As it is homogeneous of degree one, it is linear, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.sharp} and of the statements for Besov spaces after it]
+If $\bar g$ has a kink, then there is a localization~$F$ with a kink. Let $J>s_p$ be an integer. We first show that $F$ does not satisfy
+\begin{equation}\label{e.little}
+ \varpi_J(t)=o(t^{s_p})\qquad\text{as }t\to0 .
+\end{equation}
+Let $F_t$ and $L$ be as in~\eqref{e.blowup}. By scaling $\|\Delta_h^JF_t\|_{L^p}=t^{-s_p}\|\Delta_{th}^JF\|_{L^p}$. If \eqref{e.little} holds, then this tends to zero as $t\to0$ for every~$h$, and so $\Delta_h^JL=0$ for all~$h$. A mollification $\hat L$ of $L$ has the same property, and so $(h\cdot\nabla)^J\hat L=\lim_{t\to0}t^{-J}\Delta_{th}^J\hat L=0$ for all~$h$. Hence all derivatives of $\hat L$ of order~$J$ vanish, and $\hat L$ is a polynomial of degree less than~$J$. The same is true of the locally uniform limit~$L$ of such functions. But a polynomial which is homogeneous of degree one is linear, a contradiction.
+
+It remains to see that~\eqref{e.little} holds in the excluded spaces. Let $F\in B^{s_p}_{p,q}$ with $q<\infty$. The function $\varpi_J$ is increasing, and therefore
+\[
+ (2t)^{-s_pq}\,\varpi_J(t)^q\log2\le\int_t^{2t}\bigl(t_1^{-s_p}\varpi_J(t_1)\bigr)^q\,\frac{dt_1}{t_1}\to0 .
+\]
+This excludes the Besov spaces for $1\le p\le\infty$, and the spaces $W^{s_p,p}=B^{s_p}_{p,p}$ with $p<\infty$ if $s_p$ is not an integer. If $s_p$ is an integer, $p<\infty$ and $F\in W^{s_p,p}$, then for $J=s_p+1$ we have $\|\Delta_h^JF\|_{L^p}\le|h|^{s_p}\|\Delta_h\nabla^{s_p}F\|_{L^p}=o(|h|^{s_p})$, because translations are continuous in~$L^p$.
+
+If there is no kink, then the functions $r_\nu B_\nu(0,\theta_\nu)$ are linear, and the first terms in~\eqref{e.second} are smooth with summable norms. We apply Lemma~\ref{l.norms} with $b=2$ to the second terms. The norms of $B_\nu^{(2)}$ cost one more derivative, and we obtain the estimates with $s_p+1$ and with the norms of $g$ in $C^{J+1}L^2$ and in $C^{\lceil s\rceil+1}L^2$. By \eqref{e.oneD} with $b=2$ and $j=1,2$ the gradient of $r_\nu^2B_\nu^{(2)}$ is Lipschitz, with summable constants. So $\bar g\in C^{1,1}$.
+\end{proof}
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt plus 1pt}\setlength{\parskip}{0pt}
+\bibitem{A} H.~Aleksanyan, \emph{Regularity of boundary data in periodic homogenization of elliptic systems in layered media}, Manuscripta Math.\ 154 (2017), 225--256.
+\bibitem{AKMP} S.~Armstrong, T.~Kuusi, J.-C.~Mourrat and C.~Prange, \emph{Quantitative analysis of boundary layers in periodic homogenization}, Arch.\ Ration.\ Mech.\ Anal.\ 226 (2017), 695--741.
+\bibitem{BL} S.~Armstrong, \emph{boundary-layers: a Lean 4 formalization of boundary layers in periodic homogenization}, 2026, \url{https://github.com/scottnarmstrong/boundary-layers}.
+\bibitem{CK} S.~Choi and I.~C.~Kim, \emph{Homogenization for nonlinear PDEs in general domains with oscillatory Neumann boundary data}, J.\ Math.\ Pures Appl.\ 102 (2014), 419--448.
+\bibitem{FK} W.~M.~Feldman and I.~C.~Kim, \emph{Continuity and discontinuity of the boundary layer tail}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ 50 (2017), 1017--1064.
+\bibitem{FZ} W.~M.~Feldman and Y.~P.~Zhang, \emph{Continuity properties for divergence form boundary data homogenization problems}, Anal.\ PDE 12 (2019), 1963--2002.
+\bibitem{GVM} D.~G\'erard-Varet and N.~Masmoudi, \emph{Homogenization and boundary layers}, Acta Math.\ 209 (2012), 133--178.
+\bibitem{L} \emph{Homogenized boundary data are Lipschitz}, 2026, a note in the repository~\cite{BL}.
+\bibitem{M} S.~Moskow, \emph{A cell problem for the boundary density and approximation of boundary correctors in homogenization theory}, arXiv:2610.17026 (2026).
+\bibitem{SZ1} Z.~Shen and J.~Zhuge, \emph{Boundary layers in periodic homogenization of Neumann problems}, Comm.\ Pure Appl.\ Math.\ 71 (2018), 2163--2219.
+\bibitem{SZ2} Z.~Shen and J.~Zhuge, \emph{Regularity of homogenized boundary data in periodic homogenization of elliptic systems}, J.\ Eur.\ Math.\ Soc.\ 22 (2020), 2751--2776.
+\end{thebibliography}
+\end{document}

@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [The main theorems](docs/theorems.md) · [Correspondence with the papers](docs/correspondence.md) · [Differences from the papers](docs/differences.md) · [Proof](docs/proof.md) · [Sources](docs/sources.md)
 
-A Lean 4 and Mathlib formalization of the main theorems of five papers:
+A Lean 4 and Mathlib formalization of the main theorems of six papers:
 
 > **[AKMP]** S. Armstrong, T. Kuusi, J.-C. Mourrat and C. Prange, *Quantitative analysis of boundary layers in periodic
 > homogenization*, Arch. Ration. Mech. Anal. (2017), [arXiv:1607.06716v2](https://arxiv.org/abs/1607.06716v2).
@@ -16,8 +16,10 @@ A Lean 4 and Mathlib formalization of the main theorems of five papers:
 > **[Note]** *Homogenized boundary data are Lipschitz* (2026), [PDF](../paper/homogenized-boundary-data.pdf) in this repository.
 >
 > **[Expansion]** *Boundary layers to all orders in periodic homogenization* (2026), [PDF](../paper/boundary-layers-to-all-orders.pdf) in this repository.
+>
+> **[Structure]** *The structure of homogenized boundary data* (2026), [PDF](../paper/homogenized-boundary-data-structure.pdf) in this repository.
 
-The library has about 188,000 lines in 742 files, including comments and blank lines. It contains no `sorry` and uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Mathlib is the sole direct package dependency. The background results are proved here.
+The library has about 278,000 lines in 1292 files, including comments and blank lines. It contains no `sorry` and uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Mathlib is the sole direct package dependency. The background results are proved here.
 
 ## Main results
 
@@ -42,8 +44,21 @@ theorems include the existence of the correctors and of the homogenized data, an
 | **[Expansion], Section 2 and the problem (1.2).** Normal coordinates, cell correctors, existence and uniqueness for the oscillating problem; admissible choices exist and can be extended to higher orders (Proposition 2.2) | [`Expansion.CollarExists.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L44)<br>[`Expansion.CorrectorExists.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L50)<br>[`Expansion.SolutionExists.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L56)<br>[`Expansion.AdmissibleExists.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L67)<br>[`Expansion.AdmissibleExtend.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L78) | [`Expansion.CollarExists.proof`](BoundaryLayers/Proofs/Expansion/Collar/Main.lean#L371)<br>[`Expansion.CorrectorExists.proof`](BoundaryLayers/Proofs/Expansion/Flat/Corrector.lean#L15)<br>[`Expansion.SolutionExists.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L91)<br>[`Expansion.AdmissibleExists.proof`](BoundaryLayers/Proofs/Expansion/Admissible/Exists.lean#L117)<br>[`Expansion.AdmissibleExtend.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L95) |
 | **[Expansion], Proposition 1.3.** If the data oscillate along the boundary, then $`\Vert\nabla u_\varepsilon\Vert_{L^r}\ge c\,\varepsilon^{1/r-1}`$, and the relative error of the gradient is small | [`Expansion.GradientLower.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L157)<br>[`Expansion.RelativeError.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L170) | [`Expansion.GradientLower.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L119)<br>[`Expansion.RelativeError.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L123) |
 | **[Expansion], Proposition 1.4.** Two planar domains with a flat piece of the boundary: for a rational normal without a limit, for an irrational one without an algebraic rate | [`Expansion.FlatNoLimit.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L188)<br>[`Expansion.FlatNoRate.Stmt`](BoundaryLayers/Statements/Main/Expansion.lean#L196) | [`Expansion.FlatNoLimit.proof`](BoundaryLayers/Proofs/Expansion/Flat/NoLimit.lean#L21)<br>[`Expansion.FlatNoRate.proof`](BoundaryLayers/Proofs/Expansion/Assembly.lean#L127) |
+| **[Structure], Theorem 1.1.** The homogenized data are $`\bar g(x)=\int_{\mathbb T^d}K(n(x),y)g(x,y)dy`$ almost everywhere, $`d\ge2`$, for a continuous kernel $`K`$ which depends only on the coefficient. The kernel is a smooth function on the sphere plus one conical term $`\rho_\nu B_\nu(\rho_\nu,\omega_\nu,y)`$ at every rational direction $`\nu`$, where $`\rho_\nu,\omega_\nu`$ are polar coordinates at $`\nu`$ and $`B_\nu`$ is smooth and smaller than every power of the height of $`\nu`$ | [`Structure.Dirichlet.Stmt`](BoundaryLayers/Statements/Main/Structure.lean#L20)<br>[`Structure.Neumann.Stmt`](BoundaryLayers/Statements/Main/Structure.lean#L24) | [`Structure.Dirichlet.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L48)<br>[`Structure.Neumann.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L52) |
+| **[Structure], Theorem 1.2.** In local coordinates $`\bar g\in B^{1+(d-1)/p}_{p,\infty}`$ for $`1\le p\le\infty`$, and $`\bar g\in W^{s,p}`$ for $`1\le p\lt\infty`$, $`0\le s\lt1+(d-1)/p`$; the derivatives of order $`2\le j\le d-1`$ are in weak $`L^{(d-1)/(j-1)}`$ | [`Regularity.Dirichlet.Stmt`](BoundaryLayers/Statements/Main/Structure.lean#L29)<br>[`Regularity.Neumann.Stmt`](BoundaryLayers/Statements/Main/Structure.lean#L33) | [`Regularity.Dirichlet.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L56)<br>[`Regularity.Neumann.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L60) |
+| **[Structure], Theorem 1.3.** One point at which $`\bar g`$ is not differentiable excludes $`B^{1+(d-1)/p}_{p,q}`$ for all $`q\lt\infty`$ and $`W^{1+(d-1)/p,p}`$. Without such points $`\bar g`$ is in $`C^{1,1}`$ and has one more derivative in the estimates of Theorem 1.2 | [`Regularity.Sharp.Stmt`](BoundaryLayers/Statements/Main/Structure.lean#L46)<br>[`Regularity.NoKink.Stmt`](BoundaryLayers/Statements/Main/Structure.lean#L51) | [`Regularity.Sharp.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L72)<br>[`Regularity.NoKink.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L76) |
+| **[Structure], Sections 1.2 and 1.3 and Proposition 9.3.** $`\bar g`$ is differentiable at every point with irrational normal; for $`d=2`$ its derivative is a Lipschitz function plus a series of jumps; for $`d\ge3`$ its derivatives of order $`d`$ are a function in weak $`L^{(d-1)/(d-2)}`$, a series of point masses and a series of principal values | [`Regularity.Differentiable.Stmt`](BoundaryLayers/Statements/Main/Structure.lean#L41)<br>[`Regularity.Jumps.Stmt`](BoundaryLayers/Statements/Main/Structure.lean#L37)<br>[`Regularity.Principal.Stmt`](BoundaryLayers/Statements/Main/Principal.lean#L22) | [`Regularity.Differentiable.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L68)<br>[`Regularity.Jumps.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L64)<br>[`Regularity.Principal.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L80) |
+| **[Structure], Proposition 6.2 and Theorem 1.4.** Expansions of every order of $`\bar g`$ in polar coordinates at the points with rational normal, and Taylor expansions of every order at almost every point of $`\partial\Omega`$, namely at those with Diophantine normal | [`PointExpansion.Rational.Stmt`](BoundaryLayers/Statements/Main/Points.lean#L22)<br>[`PointExpansion.Diophantine.Stmt`](BoundaryLayers/Statements/Main/Points.lean#L28)<br>[`PointExpansion.Measure.Stmt`](BoundaryLayers/Statements/Main/Points.lean#L34) | [`PointExpansion.Rational.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L112)<br>[`PointExpansion.Diophantine.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L116)<br>[`PointExpansion.Measure.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L120) |
+| **[Structure], Theorem 1.5, (7.6) and (1.16).** The cone of $`\bar g`$ at a point with rational normal is a mean energy of slowly varying solutions of the homogenized equation in the half-space. This gives a criterion for the differentiability of $`\bar g`$ at the point | [`ConeData.Dirichlet.Stmt`](BoundaryLayers/Statements/Main/Cones.lean#L65)<br>[`ConeData.Neumann.Stmt`](BoundaryLayers/Statements/Main/Cones.lean#L81)<br>[`SymbolScalar.Stmt`](BoundaryLayers/Statements/Main/Cones.lean#L101) | [`ConeData.Dirichlet.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L95)<br>[`ConeData.Neumann.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L100)<br>[`SymbolScalar.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L105) |
+| **[Structure], Theorem 1.6.** For the coefficients $`(1+\eta a)I`$ in the unit ball, where all Fourier coefficients of $`a`$ of nonzero frequency are different from zero, and for all small $`\eta`$ outside of a countable set, the homogenized Dirichlet and Neumann data are not differentiable at any rational direction, and the homogenized Neumann datum is discontinuous there | [`KinksEverywhere.Stmt`](BoundaryLayers/Statements/Main/Points.lean#L55) | [`KinksEverywhere.proof`](BoundaryLayers/Proofs/Regularity/Theorems.lean#L124) |
+| **[Structure], Theorem 7.1.** The cone formula for the mean of the boundary flux of the Dirichlet layers, and of the boundary values of the Neumann layers, against a given function, as a function of the normal | [`ConeFormula.Dirichlet.Stmt`](BoundaryLayers/Statements/Main/Cones.lean#L24)<br>[`ConeFormula.Neumann.Stmt`](BoundaryLayers/Statements/Main/Cones.lean#L43) | [`ConeFormula.Dirichlet.proof`](BoundaryLayers/Proofs/Regularity/LayerTheorems.lean#L26)<br>[`ConeFormula.Neumann.proof`](BoundaryLayers/Proofs/Regularity/LayerTheorems.lean#L30) |
+| **[Structure], Proposition 7.2.** The limits of the boundary values of the Neumann layers, as the normal tends to a rational direction from a given side | [`ConeTrace.Neumann.Stmt`](BoundaryLayers/Statements/Main/Cones.lean#L112) | [`ConeTrace.Neumann.proof`](BoundaryLayers/Proofs/Regularity/LayerTheorems.lean#L34) |
+| **[Structure], Section 6, kernels.** Expansions of every order of the kernels at the rational directions, with all derivatives in $`y`$ | [`PointExpansion.Kernels.Stmt`](BoundaryLayers/Statements/Main/Points.lean#L42) | [`PointExpansion.Kernels.proof`](BoundaryLayers/Proofs/Regularity/LayerTheorems.lean#L38) |
+| **[Structure], Section 6, layers.** The same for the boundary flux and the boundary values of the layers, as functions of the normal | [`PointExpansion.Layers.Stmt`](BoundaryLayers/Statements/Main/Points.lean#L47) | [`PointExpansion.Layers.proof`](BoundaryLayers/Proofs/Regularity/LayerTheorems.lean#L42) |
+| **[Structure], Section 8, Dirichlet data.** For the coefficient $`(1+\eta\cos(2\pi y_1))I`$ in the unit ball and the datum $`\sin(2\pi y_1)`$, the cone of $`\bar g`$ at $`e_1`$ with its constant | [`Laminate.Dirichlet.Stmt`](BoundaryLayers/Statements/Main/Points.lean#L72) | [`Laminate.Dirichlet.proof`](BoundaryLayers/Proofs/Regularity/LayerTheorems.lean#L46) |
+| **[Structure], Section 8, Neumann data.** The same for the Neumann array with the only entry $`g_{12}=\sin(2\pi y_1)`$, and a formula for the homogenized Neumann datum which shows that it is discontinuous at $`e_1`$ | [`Laminate.Neumann.Stmt`](BoundaryLayers/Statements/Main/Points.lean#L83) | [`Laminate.Neumann.proof`](BoundaryLayers/Proofs/Regularity/LayerTheorems.lean#L50) |
 
-For each `X`, the statement is `X.Stmt` and the theorem is `BoundaryLayers.X.proof : X.Stmt`. Importing `BoundaryLayers` gives all proofs. The [correspondence](docs/correspondence.md) lists the numbered results of the papers and the sections of the proof, with their Lean counterparts. The proofs of the theorems of the first three papers do not use those of the note. The proofs of the expansion use some of the background results, but none of the other main theorems.
+For each `X`, the statement is `X.Stmt` and the theorem is `BoundaryLayers.X.proof : X.Stmt`. Importing `BoundaryLayers` gives all proofs. The [correspondence](docs/correspondence.md) lists the numbered results of the papers and the sections of the proof, with their Lean counterparts. The proofs of the theorems of the first three papers do not use those of the note. The proofs of the expansion use some of the background results, but none of the other main theorems. The proofs of [Structure] use background results of the first five papers, and in the examples also the theorem of the note.
 
 ## How close it is to the papers
 
@@ -79,11 +94,13 @@ part of the conclusions. The planar SZ16 Dirichlet result includes a quantitativ
 
 The proof in [Expansion] was revised after the formalization, and follows the formal one. The differences between its statements and the formal ones are listed in a [separate section](docs/differences.md#the-expansion-paper).
 
+The formal proofs of [Structure] follow the plan of the paper, and many of the lemmas differ in form. In the formal statements the function spaces are defined in local coordinates with a cutoff function. A [separate section](docs/differences.md#the-structure-paper) lists the differences.
+
 ## What the theorems say
 
 [The main theorems](docs/theorems.md) explains the formal statements and their definitions in words. Smooth periodic coefficients are uniformly elliptic, with no symmetry assumption, and the bounded domain has positive curvature. In the theorems of [Expansion] it is only smooth. The rates include unique solvability, the cell correctors and the existence of the homogenized data. Neumann loads are centered or satisfy the compatibility condition.
 
-[The proof](docs/proof.md) gives the argument in ordinary mathematical language, and the [guide](../story) explains it with pictures. Both treat the first three papers. The proofs for the other two are in the papers themselves.
+[The proof](docs/proof.md) gives the argument in ordinary mathematical language, and the [guide](../story) explains it with pictures. Both treat the first three papers. The proofs for the other three are in the papers themselves.
 
 ## How it is checked
 
@@ -91,8 +108,8 @@ Lean checks every proof when the library is built. Four other checks can be repe
 
 - **Sources.** [`scripts/check-sources.py`](scripts/check-sources.py) scans the shipped Lean sources for forbidden constructs, compares the Challenge and SolutionBasic definitions and statements with those of the library, and checks the declaration headers in Solution. The kernel comparator checks the elaborated theorem types and proofs. [`scripts/test-checks.py`](scripts/test-checks.py) tests the scripts themselves on forged sources.
 - **Definitions.** [`scripts/check-terms.py`](scripts/check-terms.py) compares what Lean made of the copied definitions and statements with the library, since a name in the same text could refer to something else.
-- **Axioms.** `scripts/check-axioms.py` generates a probe from `scripts/theorems.json` to check that the twenty-seven library theorems use only the three standard axioms.
-- **Comparator.** [`Comparator`](Comparator) states the theorems again, in six files (`Challenge.lean`) which import only
+- **Axioms.** `scripts/check-axioms.py` generates a probe from `scripts/theorems.json` to check that the fifty library theorems use only the three standard axioms.
+- **Comparator.** [`Comparator`](Comparator) states the theorems again, in seven files (`Challenge.lean`) which import only
   Mathlib and contain every definition the theorems need. The definitions are copied from the library. Only in the example of
   [Note], Theorem 2 are the proofs that two indices are in range written differently; the file says why. The `sorry`s there, in place of the proofs, are intentional.
   `Solution.lean` proves the same statements from the library. Lean's comparator checks that the two sides agree, and replays
@@ -101,7 +118,7 @@ Lean checks every proof when the library is built. Four other checks can be repe
 
 The workflows [Build and verify](https://github.com/scottnarmstrong/boundary-layers/actions/workflows/build.yml) and [Comparator](https://github.com/scottnarmstrong/boundary-layers/actions/workflows/comparator.yml) repeat these checks on GitHub.
 
-**What no machine checks.** The kernel checks the formal proofs. AI agents who had not written the formal statements compared them clause by clause with the mathematical statements. A reader can make the comparison using the Challenge files. The note and [Expansion] were examined by independent AI reviewers.
+**What no machine checks.** The kernel checks the formal proofs. AI agents who had not written the formal statements compared them clause by clause with the mathematical statements. A reader can make the comparison using the Challenge files. The note, [Expansion] and [Structure] were examined by independent AI reviewers.
 
 ## Building
 
@@ -129,9 +146,9 @@ Each comparator group runs separately. The hosted workflow uses Lake's sandbox.
 ## Organization
 
 - [`BoundaryLayers/Defs/Main/`](BoundaryLayers/Defs/Main) and [`BoundaryLayers/Statements/Main/`](BoundaryLayers/Statements/Main):
-  the main theorems and the definitions they use. Those of the expansion use also `Defs/Expansion/`.
-- [`BoundaryLayers/Statements/`](BoundaryLayers/Statements) and [`BoundaryLayers/Defs/`](BoundaryLayers/Defs): the 383 background
-  theorems of the proofs and their definitions, in twelve parts.
+  the main theorems and the definitions they use. Those of the expansion use also `Defs/Expansion/`, and those of [Structure] also `Defs/Regularity/`.
+- [`BoundaryLayers/Statements/`](BoundaryLayers/Statements) and [`BoundaryLayers/Defs/`](BoundaryLayers/Defs): the 440 background
+  theorems of the proofs and their definitions, in thirteen parts.
 - [`BoundaryLayers/Proofs/`](BoundaryLayers/Proofs): the proofs, in the same parts.
 - [`Comparator/`](Comparator): the comparator challenges and their solutions.
 - [`docs/`](docs) and [`scripts/`](scripts): the documentation and the checks.
@@ -149,16 +166,17 @@ Each comparator group runs separately. The hosted workflow uses Lake's sandbox.
 | `Main` | the proofs of the main theorems from the other parts |
 | `Phase`, `Trace`, `Kink` | the theorems of the note: the dependence of the layers on the normal, the Lipschitz bound, and the example |
 | `Expansion` | the expansion to all orders: the pieces of the boundary, layers, the recursion and its estimates, and the two examples |
+| `Regularity` | the structure of the homogenized data: layers with finitely many modes, the limit of the cutoff, series of cones and their regularity, the cone formula, and the examples |
 
-The comments cite the paper keys and printed result numbers, or lines in the TeX files of the versions listed in [Sources](docs/sources.md). `PROOF §6.4` is Section 6.4 of [proof.md](docs/proof.md). `NOTE §4` is Section 4 of [Homogenized boundary data are Lipschitz](../paper/homogenized-boundary-data.pdf), and "expansion paper" is [Boundary layers to all orders in periodic homogenization](../paper/boundary-layers-to-all-orders.pdf).
+The comments cite the paper keys and printed result numbers, or lines in the TeX files of the versions listed in [Sources](docs/sources.md). `PROOF §6.4` is Section 6.4 of [proof.md](docs/proof.md). `NOTE §4` is Section 4 of [Homogenized boundary data are Lipschitz](../paper/homogenized-boundary-data.pdf), and "expansion paper" is [Boundary layers to all orders in periodic homogenization](../paper/boundary-layers-to-all-orders.pdf). In the part `Regularity`, "the paper" is [The structure of homogenized boundary data](../paper/homogenized-boundary-data-structure.pdf).
 
 ## Use of AI
 
-The formalization was directed by **Scott Armstrong**, an author of [AKMP]. The other authors of the first three papers were not involved. GPT-6.2 Sol wrote the Lean proofs for the first four papers, and Claude Sonnet 5.6 and Claude Opus 5.6 those for the expansion. Claude Opus 5.6 organized the work and wrote the texts. The theorems of the note were found, and first proved, by GPT-6.3 Astra. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note, which Claude Opus 5.6 wrote. The expansion and its proof were also found by GPT-6.3 Astra. [`formalization.yaml`](../formalization.yaml) gives more details.
+The formalization was directed by **Scott Armstrong**, an author of [AKMP]. The other authors of the first three papers were not involved. GPT-6.2 Sol wrote the Lean proofs for the first four papers, Claude Sonnet 5.6 and Claude Opus 5.6 those for the expansion, and agents based on GPT-6.2 Sol and Claude Sonnet 5.6 those for the structure paper. Claude Opus 5.6 organized the work and wrote the texts. The theorems of the note were found, and first proved, by GPT-6.3 Astra. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note, which Claude Opus 5.6 wrote. The expansion and its proof, and the theorems of the structure paper and their proofs, were also found by GPT-6.3 Astra. [`formalization.yaml`](../formalization.yaml) gives more details.
 
 To cite this formalization, use [`CITATION.cff`](../CITATION.cff), together with the relevant papers.
 
 ## License
 
 Apache License 2.0; see [`LICENSE`](../LICENSE). One lemma is adapted from
-[KAM-dev](https://github.com/scottnarmstrong/KAM-dev) (Scott Armstrong and Zohar Komargodski, Apache License 2.0). Two dyadic-shell proof patterns follow Mathlib’s `Mathlib/MeasureTheory/Function/BorelGrowth.lean` (Stefan Kebekus, Apache License 2.0). The three published papers are not included and are not covered by this license. The two papers in [paper/](../paper), the texts and the figures are not covered by it either.
+[KAM-dev](https://github.com/scottnarmstrong/KAM-dev) (Scott Armstrong and Zohar Komargodski, Apache License 2.0). Two dyadic-shell proof patterns follow Mathlib’s `Mathlib/MeasureTheory/Function/BorelGrowth.lean` (Stefan Kebekus, Apache License 2.0). The three published papers are not included and are not covered by this license. The three papers in [paper/](../paper), the texts and the figures are not covered by it either.

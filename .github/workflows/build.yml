@@ -4,11 +4,11 @@ name: Build and verify
 # Mathlib taken from its own build cache, and
 # then checks:
 #   - the sources: no `sorry`, no axiom, no option which bypasses the kernel;
-#   - no warning in the files of the project, except the twenty-seven intentional `sorry` declarations in
-#     the six Challenges;
+#   - no warning in the files of the project, except the fifty intentional `sorry` declarations in
+#     the seven Challenges;
 #   - the axioms of the main results: propext, Classical.choice, Quot.sound;
 #   - the definitions in the comparator files, as Lean understands them: those of the library.
-# The measured build took about 140 CPU-minutes. A four-core runner has ample
+# The measured build took about 360 CPU-minutes. A four-core runner has ample
 # time, with a second stage available if the first runs out of time.
 "on":
   push:

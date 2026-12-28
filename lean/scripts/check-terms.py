@@ -14,11 +14,11 @@ import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from checks import manifest, require, sources, validate_comparators
+from checks import items, lines, manifest, require, sources, statement_files, validate_comparators
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBE = r"""import Lean
-import BoundaryLayers.Statements.Main.GROUP
+STATEMENTS
 import Comparator.GROUP.SolutionBasic
 open Lean
 
@@ -87,8 +87,9 @@ def parse_report(group, expected, stdout, stderr, returncode):
 
 
 def copied(code, group):
-    text = code[f"Comparator/{group}/SolutionBasic.lean"]
-    return set(re.findall(r"(?m)^(?:def|abbrev|structure) (\S+)", text))
+    text = lines(code[f"Comparator/{group}/SolutionBasic.lean"])
+    sections = re.findall(r"(?ms)^section\n(.*?)\nend$", text)
+    return {n for section in sections for n, _ in items(section) if n is not None}
 
 
 def main():
@@ -99,7 +100,9 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             for group in groups:
                 probe = Path(tmp) / f"{group}.lean"
-                probe.write_text(PROBE.replace("GROUP", group), encoding="utf-8")
+                statements = "\n".join("import " + f.removesuffix(".lean").replace("/", ".")
+                                       for f in statement_files(group))
+                probe.write_text(PROBE.replace("STATEMENTS", statements).replace("GROUP", group), encoding="utf-8")
                 run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT,
                                      capture_output=True, text=True)
                 n = parse_report(group, copied(code, group), run.stdout, run.stderr, run.returncode)

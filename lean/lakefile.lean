@@ -1,7 +1,7 @@
 import Lake
 open Lake DSL
 
-/-! Lean formalization of five papers on boundary layers in periodic homogenization. Mathlib is
+/-! Lean formalization of six papers on boundary layers in periodic homogenization. Mathlib is
 the only direct package dependency, pinned to an exact commit. -/
 
 package «BoundaryLayers» where

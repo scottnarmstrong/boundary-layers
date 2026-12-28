@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Comparator.Structure.Challenge",
+  "solution_module": "Comparator.Structure.Solution",
+  "theorem_names": [
+    "BoundaryLayersComparator.Structure.Dirichlet.proof",
+    "BoundaryLayersComparator.Structure.Neumann.proof",
+    "BoundaryLayersComparator.Regularity.Dirichlet.proof",
+    "BoundaryLayersComparator.Regularity.Neumann.proof",
+    "BoundaryLayersComparator.Regularity.Jumps.proof",
+    "BoundaryLayersComparator.Regularity.Differentiable.proof",
+    "BoundaryLayersComparator.Regularity.Sharp.proof",
+    "BoundaryLayersComparator.Regularity.NoKink.proof",
+    "BoundaryLayersComparator.Regularity.Principal.proof",
+    "BoundaryLayersComparator.ConeFormula.Dirichlet.proof",
+    "BoundaryLayersComparator.ConeFormula.Neumann.proof",
+    "BoundaryLayersComparator.ConeTrace.Neumann.proof",
+    "BoundaryLayersComparator.ConeData.Dirichlet.proof",
+    "BoundaryLayersComparator.ConeData.Neumann.proof",
+    "BoundaryLayersComparator.SymbolScalar.proof",
+    "BoundaryLayersComparator.PointExpansion.Rational.proof",
+    "BoundaryLayersComparator.PointExpansion.Diophantine.proof",
+    "BoundaryLayersComparator.PointExpansion.Measure.proof",
+    "BoundaryLayersComparator.PointExpansion.Kernels.proof",
+    "BoundaryLayersComparator.PointExpansion.Layers.proof",
+    "BoundaryLayersComparator.KinksEverywhere.proof",
+    "BoundaryLayersComparator.Laminate.Dirichlet.proof",
+    "BoundaryLayersComparator.Laminate.Neumann.proof"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

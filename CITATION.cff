@@ -7,7 +7,7 @@ abstract: >-
   of boundary layers in periodic homogenization", and of Shen and Zhuge, "Boundary layers in periodic homogenization of
   Neumann problems" and "Regularity of homogenized boundary data in periodic homogenization of elliptic systems": the
   homogenization of the Dirichlet and Neumann problems with oscillating boundary data for elliptic systems, with
-  convergence rates, and the regularity of the homogenized boundary data. A fourth paper, the note "Homogenized boundary data are Lipschitz" in this repository, contains the endpoint of the regularity theorem and an example which shows that it is sharp. A fifth paper, "Boundary layers to all orders in periodic homogenization" in this repository, contains an expansion of the solution of the Dirichlet problem up to the boundary, to every order. The formal proofs use only the standard axioms.
+  convergence rates, and the regularity of the homogenized boundary data. A fourth paper, the note "Homogenized boundary data are Lipschitz" in this repository, contains the endpoint of the regularity theorem and an example which shows that it is sharp. A fifth paper, "Boundary layers to all orders in periodic homogenization" in this repository, contains an expansion of the solution of the Dirichlet problem up to the boundary, to every order. A sixth paper, "The structure of homogenized boundary data" in this repository, shows that the homogenized data are given by a kernel which is a smooth function of the normal plus a series of cones at the rational directions, and determines their regularity. The formal proofs use only the standard axioms.
 type: software
 authors:
   - family-names: Armstrong

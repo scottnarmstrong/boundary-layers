@@ -1,7 +1,7 @@
 name: Comparator
 
 # Checks with the `lake comparator` of the project's toolchain that the library
-# proves the theorems stated in the six lean/Comparator/*/Challenge.lean files, each of which
+# proves the theorems stated in the seven lean/Comparator/*/Challenge.lean files, each of which
 # imports only Mathlib: the statements in Challenge.lean and Solution.lean
 # and all definitions behind them must be identical, only the three standard
 # axioms may occur, and Lean's kernel and the independent kernels NanoDa and
@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        key: [AKMP, Combined, SZ16, SZ17, Lipschitz, Expansion]
+        key: [AKMP, Combined, SZ16, SZ17, Lipschitz, Expansion, Structure]
     defaults:
       run:
         shell: bash

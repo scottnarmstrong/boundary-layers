@@ -219,6 +219,67 @@ def source_tests(root):
     fails("Expansion missing field-access definition in both copies", {
         name: read(name).replace(dist, "") for name in copies})
 
+    base = "Comparator/Structure/"
+    copies = [base + name + ".lean" for name in ("Challenge", "SolutionBasic")]
+    for label, old, new in [
+        ("changed exponent", "BesovBound (1 + D / p.toReal) p J)", "BesovBound (2 + D / p.toReal) p J)"),
+        ("changed structure field", "‖iteratedFDeriv ℝ j K₀ z‖ ≤ C j 0", "‖iteratedFDeriv ℝ j K₀ z‖ ≤ C 0 j"),
+        ("changed definition in an inner namespace", "o.tangent.comp (ContinuousLinearMap.fst ℂ U U) - o.normal",
+         "o.tangent.comp (ContinuousLinearMap.fst ℂ U U) + o.normal"),
+        ("missing variable of an inner namespace", "variable (o : LayerOps U W G)\n", ""),
+        ("missing inner namespace", "namespace Kink\n\nvariable {d : ℕ}", "variable {d : ℕ}"),
+        ("renamed inner namespace", "namespace LayerOps", "namespace Layer"),
+        ("missing definition used only relative to its namespace",
+         "def flux : U × U →L[ℂ] G := o.coeff.comp o.gradient", ""),
+        ("changed first statement", "1 ≤ D → 0 < m → StructureEstimate (Fin m)",
+         "2 ≤ D → 0 < m → StructureEstimate (Fin m)"),
+        ("changed cone formula", "h n = average fun θ => inner ℝ (f' θ) (traceFlux A n v θ)", "h n = h n"),
+        ("changed linear term of the cone formula", "∀ ω, L ω = layerGreen A (direction k) ω v v'",
+         "∀ ω, L ω = L ω"),
+        ("missing recursion step", "  | i :: is, u => derivCoord i (cellDerivs is u)\n", ""),
+        ("tactic proof of an index bound", "0 < x ⟨0, Nat.lt_of_lt_of_le Nat.zero_lt_two hd⟩",
+         "0 < x ⟨0, by omega⟩"),
+        ("changed index of the laminate", "(x ⟨1, hd⟩ / axisDistance hd x)", "(x ⟨0, hd⟩ / axisDistance hd x)"),
+        ("changed tactic proof", "simp [phaseNormal, mul_add]", "simp [phaseNormal, mul_add, mul_comm]"),
+    ]:
+        assert all(old in read(name) for name in copies), label
+        fails(f"Structure {label} in both copies", {name: read(name).replace(old, new) for name in copies})
+        fails(f"Structure {label} in the Challenge", {copies[0]: read(copies[0]).replace(old, new)})
+    cones = "BoundaryLayers/Statements/Main/Cones.lean"
+    fails("Structure changed library statement", {
+        cones: read(cones).replace("LayerLimit A (direction k) f φ ∧", "LayerLimit A (direction k) f φ ∨")})
+    fails("Structure unlisted main statement", {cones: read(cones).replace(
+        "end BoundaryLayers", "def ConeFormula.Extra.Stmt : Prop := True\n\nend BoundaryLayers")})
+    fails("statement file of no group", {
+        "BoundaryLayers/Statements/Main/Extra.lean": read(cones).replace("ConeFormula", "Extra")})
+    data = checks.manifest(root)
+    data["Structure"].remove("ConeFormula.Neumann.proof")
+    fails("Structure missing manifest theorem", {"scripts/theorems.json": json.dumps(data)})
+
+    # Proof files may use further local names and notations, but these are scanned, and the definitions may not.
+    proof = "BoundaryLayers/Proofs/Regularity/Theorems.lean"
+    allowed = ("open Classical in\ntheorem extra : True := True.intro\n",
+               'local notation "hole\'" => True.intro\ntheorem extra : True := hole\'\n')
+    for text in allowed:
+        with changed(root, {proof: read(proof) + "\n" + text}):
+            check(root)
+    print("PASS local names in a proof file (accepted)")
+    for label, text in {
+        "sorry": 'local notation "hole" => sorry',
+        "sorryAx": 'local notation "hole" => sorryAx _ false',
+        "global": 'notation "hole" => True.intro',
+        "second string": 'local notation "hole" => "sorry"',
+        "command after": 'local notation "hole" => True.intro\naxiom bad : False',
+    }.items():
+        fails(f"notation in a proof file: {label}", {proof: read(proof) + "\n" + text + "\n"})
+    fails("renamed open in a proof file", {
+        proof: read(proof) + "\nopen Lean renaming sorryAx → hole in\ntheorem bad : True := True.intro\n"})
+    fails("option in a proof file", {
+        proof: read(proof) + "\nopen Lean in\nset_option debug.skipKernelTC true\n"})
+    kernel = "BoundaryLayers/Defs/Regularity/Kernel.lean"
+    for text in allowed:
+        fails("local name in a definition file", {kernel: read(kernel) + "\n" + text})
+
     link = root / "docs" / "link"
     link.symlink_to(root / "BoundaryLayers.lean")
     try:
@@ -294,7 +355,7 @@ def dispatch_tests(root, tmp):
     env = dict(os.environ, PATH=str(bin_dir) + os.pathsep + os.environ["PATH"],
                TEST_PREFIX=str(tmp), TEST_CALLED=str(called))
 
-    for group in ("AKMP", "Lipschitz"):
+    for group in ("AKMP", "Lipschitz", "Structure"):
         config = f"Comparator/{group}/comparator.json"
         original = (root / config).read_text(encoding="utf-8")
 

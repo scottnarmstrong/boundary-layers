@@ -7,8 +7,9 @@ The statements below are in the namespace `BoundaryLayers`. Each displayed
 `BoundaryLayers.X.proof : BoundaryLayers.X.Stmt`. Importing `BoundaryLayers`
 makes all proofs available. Theorems 1 to 11 are those of the papers and their
 consequences. Theorems 12 to 14 are those of the note
-[Homogenized boundary data are Lipschitz](../../paper/homogenized-boundary-data.pdf), and theorems 15 to 27 are those of the paper
-[Boundary layers to all orders in periodic homogenization](../../paper/boundary-layers-to-all-orders.pdf). The paper keys AKMP, SZ16 and SZ17 refer
+[Homogenized boundary data are Lipschitz](../../paper/homogenized-boundary-data.pdf), theorems 15 to 27 are those of the paper
+[Boundary layers to all orders in periodic homogenization](../../paper/boundary-layers-to-all-orders.pdf), and theorems 28 to 50 are those of the paper
+[The structure of homogenized boundary data](../../paper/homogenized-boundary-data-structure.pdf). The paper keys AKMP, SZ16 and SZ17 refer
 to the versions in [sources.md](sources.md). In the pinned AKMP version the
 main result is called Theorem 1.
 
@@ -1356,4 +1357,1006 @@ def Expansion.FlatNoRate.Stmt : Prop :=
     ∀ u : ℝ → Field 2 1, (∀ ε > 0, Solves Ω (identityCoeff 2 1) 0 g ε (u ε)) →
       Tendsto (fun ε => u ε x₀) (𝓝[>] 0) (𝓝 0) ∧
       ∀ γ > 0, ∀ M : ℝ, ∃ᶠ ε in 𝓝[>] 0, M ≤ ε ^ (-γ : ℝ) * ‖u ε x₀‖
+```
+
+## The structure: glossary
+
+Theorems 28 to 50 use the domains, coefficients, cell correctors, layers and homogenized data of theorems 1 to 14. We write $`D=d-1`$ for the dimension of $`\partial\Omega`$. For a primitive vector $`k\in\mathbb Z^d`$ let $`\nu=k/\vert k\vert`$ be its rational direction and $`N_\nu=\vert k\vert`$ the height of $`\nu`$. A *kink* of $`\bar g`$ is a point of $`\partial\Omega`$ at which $`\bar g`$ is not differentiable along the boundary.
+
+| Paper notion | Lean name | Meaning |
+| --- | --- | --- |
+| Rational directions | [`PrimitiveVector`, `direction`](../BoundaryLayers/Defs/Regularity/Sphere.lean), [`RationalNormal`](../BoundaryLayers/Defs/Main/Structure.lean) | Nonzero integer vectors without a common factor, the unit vector $`\nu`$ of such a vector, and the boundary points with a normal of this form. The height is `‖lattice k‖`. |
+| Polar coordinates at $`\nu`$ | [`nearPoint`](../BoundaryLayers/Defs/Regularity/Tail.lean), [`polarDomain`](../BoundaryLayers/Defs/Regularity/Abstract.lean), [`IsFrame`](../BoundaryLayers/Defs/Regularity/Sphere.lean) | The point $`\sqrt{1-r^2}\nu+r\omega`$ of the sphere, the set of pairs (radius, direction), and a choice of orthonormal coordinates in every hyperplane $`\nu^\perp`$. |
+| Conical term | [`cone`, `ConeProfile`](../BoundaryLayers/Defs/Regularity/Abstract.lean), [`capCone`](../BoundaryLayers/Defs/Regularity/Sphere.lean) | The function $`rB(r,\omega)`$ in $`\mathbb R^D`$, and its counterpart on the sphere, which is zero on the half $`n\cdot\nu\le0`$. |
+| Kernel | [`KernelSeries`, `kernelMean`](../BoundaryLayers/Defs/Regularity/Kernel.lean), [`StructureEstimate`](../BoundaryLayers/Defs/Main/Structure.lean) | The series of conical terms with its bounds, and the mean of the kernel against the datum. |
+| Homogenized data | [`DirichletData`, `NeumannData`](../BoundaryLayers/Defs/Main/Layers.lean), [`ContinuousDatum`](../BoundaryLayers/Defs/Main/Structure.lean) | The formulas with adjoint layers, and the continuous representative. |
+| Local coordinates, norm of the datum | [`BoundaryChart`, `chartNorm`](../BoundaryLayers/Defs/Regularity/Kernel.lean), [`LocalEstimate`](../BoundaryLayers/Defs/Main/Structure.lean) | Coordinates $`\psi`$ on an open set of $`\mathbb R^D`$, the $`C^jL^2`$ norm of $`g`$ in these coordinates, and the form of all estimates for $`\bar g`$. |
+| Function spaces | [`BesovBound`, `WeakDeriv`, `SobolevBound`](../BoundaryLayers/Defs/Regularity/Spaces.lean) | Bounds in $`B^s_{p,\infty}(\mathbb R^D)`$ and $`W^{k+\theta,p}(\mathbb R^D)`$. |
+| Regularity statements | [`RegularityEstimate`, `JumpEstimate`, `SharpnessEstimate`, `NoKinkEstimate`, `DifferentiabilityEstimate`](../BoundaryLayers/Defs/Main/Structure.lean) | The statements of theorems 30 to 35 for one of the two problems. |
+| Derivatives of order $`d`$ | [`PrincipalSeries`](../BoundaryLayers/Defs/Regularity/Principal.lean) | A function in weak $`L^{D/(D-1)}`$, a series of point masses and a series of principal values. |
+| Expansions of $`\bar g`$, the set $`\mathcal E_{\kappa,\sigma}`$ | [`RationalEstimate`, `DiophantineEstimate`, `diophantineSet`](../BoundaryLayers/Defs/Main/Points.lean) | The statements of theorems 37 and 38, and the set of points whose normal has the distance $`\ge\kappa N_\nu^{-\sigma}`$ from every $`\nu`$. |
+| Good normal | [`Diophantine`](../BoundaryLayers/Defs/Main/Layers.lean) | $`\vert P_nz\vert\ge\kappa\vert z\vert^{-2}`$ for all $`z\in\mathbb Z^d\setminus\{0\}`$, for some $`\kappa\gt0`$. The word *Diophantine* has another meaning in the paper, see the conventions. |
+| Tail of a layer, current | [`PlaneFunction`, `LayerLimit`, `boundaryCurrent`, `LayerCurrent`](../BoundaryLayers/Defs/Main/Cones.lean) | The limit $`\varphi`$ of the layer at $`\nu`$ far from the boundary, and the total current $`J`$ along the boundary for a prescribed flux. Both are functions of $`\nu\cdot\theta`$. |
+| Slowly varying solutions | [`SlowSolution`, `slowValue`, `slowFlux`, `slowMean`, `ValueEnergy`, `FluxEnergy`](../BoundaryLayers/Defs/Main/Cones.lean) | Bounded solutions $`w`$ of the homogenized equation in $`\{x\cdot\nu\lt0\}`$ which vary only in the directions $`\nu`$ and $`\omega`$, and their mean energies. |
+| Dirichlet-to-Neumann matrix $`\Lambda_\pm(\omega)`$ | [`symbol`, `tensorMap`, `slowFreq`](../BoundaryLayers/Defs/Regularity/Tail.lean) | The matrix of the homogenized operator in the half-space for one frequency. |
+| Cone of $`\bar g`$ at a point | [`ConeExpansion`](../BoundaryLayers/Defs/Main/Cones.lean) | The expansion of first order with a linear part and a function $`E`$ of $`\omega`$. |
+| Kinks at every rational normal | [`denseCoefficient`, `denseDirichlet`, `denseNeumann`, `WeakTangentialDatum`](../BoundaryLayers/Defs/Main/Points.lean), [`NoDerivativeAt`](../BoundaryLayers/Defs/Main/Lipschitz.lean) | The coefficient $`(1+\eta a)I`$, the two data, the homogenized Neumann datum $`\sum T_{il}\cdot\nabla\bar g_{il}`$ in the weak sense, and the absence of a differentiable representative. |
+| Terms of the cone formula | [`layerGreen`, `valueTerm`, `fluxMode`, `traceMode`, `fluxTerm`](../BoundaryLayers/Defs/Main/ConeTerms.lean) | The form in Green's identity for two layers, and the terms of the series for the energies. |
+| Expansions with derivatives in $`y`$ | [`PhaseDifferentiableAt`, `PhaseExpansion`, `KernelPhaseEstimate`](../BoundaryLayers/Defs/Main/Phase.lean) | Expansions of functions of $`(n,y)`$ at every rational direction, for all derivatives in $`y`$. |
+| The same for layers | [`LayerPhaseEstimate`](../BoundaryLayers/Defs/Main/Phase.lean) | The statement of theorem 48. |
+| Laminate | [`laminate`, `axisDistance`](../BoundaryLayers/Defs/Main/Phase.lean), [`kinkDirichlet`, `kinkNeumann`](../BoundaryLayers/Defs/Main/Lipschitz.lean) | The coefficient $`(1+\eta\cos(2\pi y_1))I`$, the distance from the axis $`\mathbb Re_1`$, and the data of theorem 14. |
+
+## Conventions of theorems 28 to 50
+
+Theorems 28 to 50 are those of the structure paper [The structure of homogenized boundary data](../../paper/homogenized-boundary-data-structure.pdf). The numbers of results below are those of this paper. Their statements are in [Statements/Main/Structure.lean](../BoundaryLayers/Statements/Main/Structure.lean), [Principal.lean](../BoundaryLayers/Statements/Main/Principal.lean), [Points.lean](../BoundaryLayers/Statements/Main/Points.lean) and [Cones.lean](../BoundaryLayers/Statements/Main/Cones.lean).
+
+**Dimension and data.** The dimension is written as `D + 1` with $`D\ge1`$, and systems have any size $`m\ge1`$. The coefficients are elliptic, smooth and periodic, and need not be symmetric. The domain is smooth, bounded and uniformly convex. The homogenized data are defined by the formulas in `DirichletData` and `NeumannData`, as in theorems 1 to 14. In the Neumann problem this is the array $`(\bar g_{il})`$ before the tangential differentiation. Most statements are predicates with an argument `IsData`, which are used once with `DirichletData` and once with `NeumannData`. The definitions do not mention the oscillating problem. That its solutions converge to the solutions with these data is part of theorems 3 and 6.
+
+**Two conditions on the normal.** The formula in `NeumannData` is required at the points with `Diophantine (Ω.normal x)`, which are almost all points of $`\partial\Omega`$. The paper calls these normals *good*. The Diophantine normals of the paper are different. They belong to the sets $`\mathcal E_{\kappa,\sigma}`$, which are `diophantineSet Ω κ σ` in Lean.
+
+**The continuous representative.** The formulas determine $`\bar g`$ almost everywhere. The theorems on regularity concern the continuous function which is equal to it almost everywhere.
+
+```lean
+def RationalNormal {d : ℕ} (Ω : Domain d) (x : Point d) : Prop :=
+  ∃ k : Fin d → ℤ, PrimitiveVector k ∧ Ω.normal x = direction k
+
+def ContinuousDatum {d : ℕ} {ι : Type*} [Fintype ι] (Ω : Domain d) (gbar v : Point d → Vec ι) : Prop :=
+  ContinuousOn v (boundary Ω) ∧ v =ᵐ[surface Ω] gbar
+```
+
+**Series of cones.** A frame `e` contains for each $`k`$ an isometry $`e_k`$ of $`\mathbb R^D`$ onto $`\nu^\perp`$. So the direction $`\omega`$ can be replaced by a vector in $`\mathbb R^D`$. The statements hold for every frame, with the same constants.
+
+```lean
+def cone (a : E) (B : ℝ × E → V) (x : E) : V :=
+  ‖x - a‖ • B (‖x - a‖, ‖x - a‖⁻¹ • (x - a))
+
+def capCone (ν : Point (D + 1)) (e : Point D →ₗᵢ[ℝ] Point (D + 1)) (B : ℝ × Point D → V) (n : Point (D + 1)) : V :=
+  open Classical in
+  if 0 < inner ℝ ν n then cone 0 B (ContinuousLinearMap.adjoint e.toContinuousLinearMap n) else 0
+```
+
+```lean
+structure KernelSeries (C : ℕ → ℕ → ℝ) (e : (Fin (D + 1) → ℤ) → Point D →ₗᵢ[ℝ] Point (D + 1))
+    (K₀ : Point (D + 1) × Point (D + 1) → W) (B : (Fin (D + 1) → ℤ) → (ℝ × Point D) × Point (D + 1) → W)
+    (K : Point (D + 1) → Point (D + 1) → W) : Prop where
+  smooth : ContDiffOn ℝ ∞ K₀ (shell (D + 1) ×ˢ univ)
+  bound : ∀ j, ∀ z ∈ shell (D + 1) ×ˢ univ, ‖iteratedFDeriv ℝ j K₀ z‖ ≤ C j 0
+  periodic : ∀ x, Periodic fun y => K₀ (x, y)
+  profile : ∀ k, PrimitiveVector k → ContDiffOn ℝ ∞ (B k) (polarDomain (Point D) ×ˢ univ)
+  profile_bound : ∀ k, PrimitiveVector k → ∀ j N, ∀ z ∈ polarDomain (Point D) ×ˢ univ,
+    ‖iteratedFDeriv ℝ j (B k) z‖ ≤ C j N * (‖lattice k‖ ^ N)⁻¹
+  profile_periodic : ∀ k z, Periodic fun y => B k (z, y)
+  support : ∀ k, PrimitiveVector k → ∀ z ∈ polarDomain (Point D), 1 / 2 ≤ z.1 → ∀ y, B k (z, y) = 0
+  hasSum : ∀ x, ‖x‖ = 1 → ∀ y, HasSum (fun k : {k : Fin (D + 1) → ℤ // PrimitiveVector k} =>
+    capCone (direction k.1) (e k.1) (fun z => B k.1 (z, y)) x) (K x y - K₀ (x, y))
+```
+
+In words: $`K(n,y)=K_0(n,y)+\sum_\nu\rho_\nu B_\nu(\rho_\nu,\omega_\nu,y)`$ for unit vectors $`n`$ and all $`y`$, with one term for each primitive vector. The functions $`K_0`$ and $`B_\nu`$ are smooth in all variables together and periodic in $`y`$. The derivatives of order $`j`$ of $`K_0`$ are at most $`C(j,0)`$, and those of $`B_\nu`$ are at most $`C(j,q)N_\nu^{-q}`$, for every $`q\ge0`$. $`K_0`$ is a function on the shell $`1/2\lt\vert x\vert\lt2`$, and $`B_\nu`$ one of the radius $`\rho\gt0`$ and of a direction in the shell. Bounded derivatives for $`\rho\gt0`$ mean that $`B_\nu`$ is smooth up to $`\rho=0`$. The profiles vanish for $`\rho\ge1/2`$.
+
+**Local coordinates and cutoff functions.** The function spaces are defined in local coordinates.
+
+```lean
+structure BoundaryChart (Ω : Domain d) (U : Set (Point D)) (ψ : Point D → Point d) : Prop where
+  isOpen : IsOpen U
+  smooth : ContDiffOn ℝ ∞ ψ U
+  mapsTo : ∀ y ∈ U, ψ y ∈ boundary Ω
+  injOn : InjOn ψ U
+  immersion : ∀ y ∈ U, Function.Injective (fderiv ℝ ψ y)
+
+def chartNorm {ι : Type} [Fintype ι] (ψ : Point D → Point d) (S : Set (Point D)) (g : BoundaryInput d ι) (j : ℕ) : ℝ :=
+  ⨆ y : S, ∑ i ∈ Finset.range (j + 1), √(∫ θ, ‖iteratedFDeriv ℝ i (fun z => g (ψ z, θ)) y.1‖ ^ 2 ∂torus d)
+```
+
+```lean
+def LocalEstimate (ι : Type) [Fintype ι] (D m : ℕ)
+    (IsData : Domain (D + 1) → Coeff (D + 1) m → Tensor (D + 1) m → Corrector (D + 1) m →
+      BoundaryInput (D + 1) ι → (Point (D + 1) → Vec ι) → Prop)
+    (j : ℕ) (P : Domain (D + 1) → Set (Point D) → (Point D → Point (D + 1)) → ℝ → (Point D → Vec ι) → Prop) :
+    Prop :=
+  ∃ k : ℕ, ∀ (Ω : Domain (D + 1)) (U : Set (Point D)) (ψ : Point D → Point (D + 1)) (φ : Point D → ℝ) (ell M : ℝ),
+    BoundaryChart Ω U ψ → ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ U →
+    ∃ C : ℝ, 0 < C ∧ ∀ (A : Coeff (D + 1) m) (g : BoundaryInput (D + 1) ι) χ χstar H gbar,
+      Elliptic ell A → SmoothCoefficients A → CoefficientBound k M A → SmoothDatum g → HasCells A χ χstar H →
+      IsData Ω A H χstar g gbar →
+      ∃ v, ContinuousDatum Ω gbar v ∧ P Ω U ψ (C * chartNorm ψ (tsupport φ) g j) fun y => φ y • v (ψ y)
+```
+
+In words: let $`\psi`$ be coordinates on the open set $`U\subset\mathbb R^D`$, and let $`\varphi`$ be a smooth function with compact support in $`U`$. The estimates concern the function $`F=\varphi\cdot(\bar g\circ\psi)`$ on $`\mathbb R^D`$, which is zero outside of $`U`$, where $`\bar g`$ is the continuous representative. They have the form of a property $`P`$ with the number
+
+```math
+N=C\Vert g\Vert_{C^jL^2},\qquad
+\Vert g\Vert_{C^jL^2}=\sup_{z\in\mathrm{supp}(\varphi)}\sum_{i\le j}\Big(\int_{\mathbb T^d}\Vert\nabla_z^ig(\psi(z),\theta)\Vert^2d\theta\Big)^{1/2} .
+```
+
+The constant $`C`$ depends on $`\Omega`$, $`U`$, $`\psi`$, $`\varphi`$, on the ellipticity $`\ell`$ and on a bound $`M`$ for the derivatives of the coefficient through the order $`k`$. The order $`k`$ is chosen before all of these. It depends only on $`d`$, $`m`$, $`j`$ and the property, for instance on the exponents. The background theorem [`RegCharts.Stmt`](../BoundaryLayers/Statements/Regularity/Charts.lean) says that every boundary point has such coordinates, that the continuous representative is unique, and that differentiability along the boundary is differentiability in the coordinates. Finitely many coordinates and a partition of unity give the estimates on $`\partial\Omega`$ in the paper. This last step is not part of the statements.
+
+**Function spaces.**
+
+```lean
+def BesovBound (s : ℝ) (p : ℝ≥0∞) (J : ℕ) (N : ℝ) (F : Point D → V) : Prop :=
+  AEStronglyMeasurable F volume ∧ eLpNorm F p volume ≤ ENNReal.ofReal N ∧
+  ∀ h, ‖h‖ ≤ 1 → eLpNorm ((fwdDiff h)^[J] F) p volume ≤ ENNReal.ofReal (N * ‖h‖ ^ s)
+
+def WeakDeriv (k : ℕ) (F : Point D → V) (G : Point D → Point D [×k]→L[ℝ] V) : Prop :=
+  LocallyIntegrable F volume ∧ LocallyIntegrable G volume ∧
+  ∀ φ : Point D → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∀ v : Fin k → Point D,
+    ∫ x, iteratedFDeriv ℝ k φ x v • F x = (-1 : ℝ) ^ k • ∫ x, φ x • G x v
+
+def SobolevBound (k : ℕ) (θ p N : ℝ) (F : Point D → V) : Prop :=
+  ∃ G : (j : ℕ) → Point D → Point D [×j]→L[ℝ] V,
+    (∀ j ≤ k, WeakDeriv j F (G j) ∧ eLpNorm (G j) (ENNReal.ofReal p) volume ≤ ENNReal.ofReal N) ∧
+    (0 < θ → ∫⁻ h : Point D, ENNReal.ofReal (‖h‖ ^ (-(D + θ * p))) *
+      eLpNorm (fun x => G k (x + h) - G k x) (ENNReal.ofReal p) volume ^ p ≤ ENNReal.ofReal (N ^ p))
+```
+
+`BesovBound s p J N F` says that $`\Vert F\Vert_{L^p}\le N`$ and $`\Vert\Delta_h^JF\Vert_{L^p}\le N\vert h\vert^s`$ for $`\vert h\vert\le1`$. `SobolevBound k θ p N F` bounds the weak derivatives through order $`k`$ in $`L^p`$, and for $`\theta\gt0`$ also the Gagliardo seminorm of order $`\theta`$ of the last one. For $`p=\infty`$ the Lean number `D / p.toReal` is zero.
+
+**Layers at a rational direction.** The lifted layers of theorems 1 to 14 are functions of the phase $`\theta`$ and the depth $`t`$, with the coefficient at $`\theta-t\nu`$. At a rational direction the solution far from the boundary depends on the position $`s=\nu\cdot\theta`$ of the boundary. `LayerLimit` is this limit for given boundary values. For a prescribed flux $`\sum T_{ij}\cdot\nabla w_{ij}`$, `LayerCurrent` is the total current along the boundary: the mean over each plane $`\{\nu\cdot\theta=s\}`$ of $`\sum T_{ij}w_{ij}+\int_0^\infty A\nabla vdt`$.
+
+```lean
+def PlaneFunction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (ν : Point d) (φ : Point d → F) : Prop :=
+  TorusSmooth φ ∧ ∀ θ θ', inner ℝ ν θ = inner ℝ ν θ' → φ θ = φ θ'
+
+def LayerLimit (A : Coeff d m) (ν : Point d) (f φ : Field d m) : Prop :=
+  PlaneFunction ν φ ∧ ∃ v, DirichletLift A ν f v ∧ ∀ θ, Tendsto (fun t => v (θ, t)) atTop (𝓝 (φ θ))
+
+def boundaryCurrent (ν : Point d) (w : Fin d → Fin d → Field d m) (θ : Point d) : Vec (Fin d × Fin m) :=
+  vec fun a => ∑ i, ∑ j, tangent ν i j a.1 * w i j θ a.2
+
+def LayerCurrent (A : Coeff d m) (ν : Point d) (w : Fin d → Fin d → Field d m) (J : Point d → Vec (Fin d × Fin m)) :
+    Prop :=
+  PlaneFunction ν J ∧ ∃ v, NeumannLift A ν (liftTangentDatum ν w) v ∧
+    (∀ θ i, IntegrableOn (fun t => liftFlux A ν v i (θ, t)) (Ioi 0)) ∧
+    ∀ ψ : Point d → ℝ, PlaneFunction ν ψ →
+      average (fun θ => ψ θ • J θ) = average fun θ => ψ θ • (boundaryCurrent ν w θ +
+        vec fun a : Fin d × Fin m => ∫ t in Ioi (0 : ℝ), liftFlux A ν v a.1 (θ, t) a.2)
+```
+
+**Mean energies.** Let $`\omega`$ be a unit vector orthogonal to $`\nu`$. For a normal near $`\nu`$ in the direction $`\omega`$ the position varies slowly along the boundary. A `SlowSolution` is a bounded solution $`w`$ of $`-\mathrm{div}(\widehat A\nabla w)=0`$ in the half-space $`\{x\cdot\nu\lt0\}`$ which depends only on $`x\cdot\nu`$ and $`x\cdot\omega`$ and has the period $`1/N_\nu`$ in the direction $`\omega`$.
+
+```lean
+structure SlowSolution (H : Tensor d m) (k : Fin d → ℤ) (ω : Point d) (w : Field d m) : Prop where
+  smooth : SmoothNear {x | inner ℝ (direction k) x ≤ 0} w
+  bounded : ∃ C, ∀ x, inner ℝ (direction k) x ≤ 0 → ‖w x‖ ≤ C
+  equation : ∀ x, inner ℝ (direction k) x < 0 → ellipticOp (fun _ => H) w x = 0
+  invariant : ∀ x z, inner ℝ (direction k) x ≤ 0 → inner ℝ (direction k) z = 0 → inner ℝ ω z = 0 → w (x + z) = w x
+  periodic : ∀ x, inner ℝ (direction k) x ≤ 0 → w (x + ‖lattice k‖⁻¹ • ω) = w x
+```
+
+```lean
+def slowValue {F : Type*} (ν ω : Point d) (φ : Point d → F) (x : Point d) : F := φ (-(inner ℝ ω x) • ν)
+
+def slowFlux (ν ω : Point d) (J : Point d → Vec (Fin d × Fin m)) (x : Point d) : Value m :=
+  vec fun α => ∑ i, ω i * fderiv ℝ (fun y => slowValue ν ω J y (i, α)) x ω
+
+def slowMean (k : Fin d → ℤ) (ω : Point d) (F : Point d → ℝ) : ℝ :=
+  ‖lattice k‖ * ∫ s in (0 : ℝ)..‖lattice k‖⁻¹, F (s • ω)
+
+def ValueEnergy (H : Tensor d m) (k : Fin d → ℤ) (φ ψ : Field d m) (ω : Point d) (N : ℝ) : Prop :=
+  ∃ w, SlowSolution H k ω w ∧ (∀ x, inner ℝ (direction k) x = 0 → w x = slowValue (direction k) ω φ x) ∧
+    N = slowMean k ω fun x => inner ℝ (slowValue (direction k) ω ψ x) (conormal (fun _ => H) (direction k) w x)
+
+def FluxEnergy (H : Tensor d m) (k : Fin d → ℤ) (J J' : Point d → Vec (Fin d × Fin m)) (ω : Point d) (N : ℝ) : Prop :=
+  ∃ w, SlowSolution H k ω w ∧
+    (∀ x, inner ℝ (direction k) x = 0 → conormal (fun _ => H) (direction k) w x = slowFlux (direction k) ω J x) ∧
+    N = slowMean k ω fun x => inner ℝ (slowFlux (direction k) ω J' x) (w x)
+```
+
+`ValueEnergy H k φ ψ ω N` says: if $`w(x)=\varphi(-x\cdot\omega)`$ on the boundary, then $`N`$ is the mean over a period of $`\psi(-x\cdot\omega)\cdot(\nu\cdot\widehat A\nabla w)(x)`$. This is $`\langle\psi^{\mathsf T}\mathcal N_\omega\varphi\rangle`$ in the notation of the paper. `FluxEnergy H k J J' ω N` says the same for the solution whose flux through the boundary is the divergence of the current $`J(-x\cdot\omega)`$, tested with the divergence of $`J'(-x\cdot\omega)`$. By the background theorem [`RegSlowSolution.Stmt`](../BoundaryLayers/Statements/Regularity/Cones.lean) these solutions exist, and the energies are determined.
+
+## 28–29. The structure of the kernels
+
+[`Structure.Dirichlet.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean)
+and [`Structure.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean)
+(structure paper, Theorem 1.1).
+
+Let $`d\ge2`$ and $`m\ge1`$. There are orders $`r(j,q)`$, and for every $`\ell`$ there are constants $`C(j,q,M)`$, with the following property. Let $`A`$ be an elliptic smooth coefficient with the constant $`\ell`$, whose derivatives through order $`i`$ are bounded by $`M_i`$ for every $`i`$. For every frame there are a function $`K_0`$, profiles $`B_\nu`$ and a kernel $`K`$ such that $`K`$ is continuous on $`\mathbb S^{d-1}\times\mathbb R^d`$,
+
+```math
+K(n,y)=K_0(n,y)+\sum_{\nu}\rho_\nu B_\nu(\rho_\nu,\omega_\nu,y),\qquad
+\Vert\nabla^jK_0\Vert\le C(j,0),\qquad
+\Vert\nabla^jB_\nu\Vert\le C(j,q)N_\nu^{-q}
+```
+
+for all $`j,q\ge0`$, where $`C(j,q)=C(j,q,M_{r(j,q)})`$, and for every domain, every datum $`g`$ and the homogenized datum $`\bar g`$
+
+```math
+\bar g(x)=\int_{\mathbb T^d}K(n(x),y)g(x,y)dy\qquad\text{for almost every }x\in\partial\Omega .
+```
+
+The sum is over all rational directions. The kernel depends only on the coefficient and on the problem, so one kernel serves for all domains and all data. Its values are matrices, with rows and columns indexed by the components of the data. The derivatives are taken in all variables together. The bounds for all $`q`$ contain the sum over $`\nu`$ in (1.7) of the paper, since $`\sum_\nu N_\nu^{-d-1}`$ is finite, and the bounds for all derivatives in $`y`$ contain the norms of $`H^s(\mathbb T^d)`$.
+
+```lean
+def StructureEstimate (ι : Type) [Fintype ι] (D m : ℕ)
+    (IsData : Domain (D + 1) → Coeff (D + 1) m → Tensor (D + 1) m → Corrector (D + 1) m →
+      BoundaryInput (D + 1) ι → (Point (D + 1) → Vec ι) → Prop) : Prop :=
+  ∃ r : ℕ → ℕ → ℕ, ∀ ell : ℝ, ∃ C : ℕ → ℕ → ℝ → ℝ,
+    ∀ (M : ℕ → ℝ) (A : Coeff (D + 1) m) χ χstar H (e : (Fin (D + 1) → ℤ) → Point D →ₗᵢ[ℝ] Point (D + 1)),
+      Elliptic ell A → SmoothCoefficients A → (∀ i, CoefficientBound i (M i) A) → HasCells A χ χstar H → IsFrame e →
+      ∃ K₀ B K,
+        ContinuousOn (fun z : Point (D + 1) × Point (D + 1) => K z.1 z.2) (Metric.sphere 0 1 ×ˢ Set.univ) ∧
+        KernelSeries (fun j N => C j N (M (r j N))) e K₀ B K ∧
+        ∀ (Ω : Domain (D + 1)) (g : BoundaryInput (D + 1) ι) gbar, SmoothDatum g → IsData Ω A H χstar g gbar →
+          gbar =ᵐ[surface Ω] fun x => kernelMean K g (Ω.normal x) x
+```
+
+```lean
+def Structure.Dirichlet.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → StructureEstimate (Fin m) D m DirichletData
+```
+
+```lean
+def Structure.Neumann.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → StructureEstimate (NeumannIndex (D + 1) m) D m NeumannData
+```
+
+## 30–31. Regularity in Besov and Sobolev spaces
+
+[`Regularity.Dirichlet.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean)
+and [`Regularity.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean)
+(structure paper, Theorem 1.2, and the estimate for single derivatives after it).
+
+Let $`D=d-1\ge1`$, and let $`F=\varphi\cdot(\bar g\circ\psi)`$ be the homogenized datum in local coordinates with a cutoff function, as in the conventions. There are three estimates. The first one, for $`1\le p\le\infty`$ and integers $`J\gt1+D/p`$, is the bound in $`B^{1+D/p}_{p,\infty}`$:
+
+```math
+\Vert F\Vert_{L^p}\le C\Vert g\Vert_{C^JL^2},\qquad
+\Vert\Delta_h^JF\Vert_{L^p}\le C\Vert g\Vert_{C^JL^2}\vert h\vert^{1+D/p}\quad\text{for }\vert h\vert\le1 .
+```
+
+The second one, for $`1\le p\lt\infty`$, integers $`k\ge0`$ and $`0\le\theta\lt1`$ with $`s=k+\theta\lt1+D/p`$, is the bound in $`W^{s,p}`$ by $`C\Vert g\Vert_{C^{\lceil s\rceil}L^2}`$. The third one, for integers $`2\le j\le D`$, says that the weak derivative of order $`j`$ exists and satisfies
+
+```math
+\vert\{\Vert\nabla^jF\Vert\gt t\}\vert\le\Big(\frac Nt\Big)^{D/(j-1)}\quad\text{for all }t\gt0,\qquad N=C\Vert g\Vert_{C^jL^2} .
+```
+
+The exponents are those of a single cone. The constants are as in `LocalEstimate`.
+
+```lean
+def RegularityEstimate (ι : Type) [Fintype ι] (D m : ℕ)
+    (IsData : Domain (D + 1) → Coeff (D + 1) m → Tensor (D + 1) m → Corrector (D + 1) m →
+      BoundaryInput (D + 1) ι → (Point (D + 1) → Vec ι) → Prop) : Prop :=
+  (∀ (J : ℕ) (p : ℝ≥0∞), 1 ≤ p → 1 + D / p.toReal < J →
+    LocalEstimate ι D m IsData J fun _ _ _ => BesovBound (1 + D / p.toReal) p J) ∧
+  (∀ (k : ℕ) (θ p : ℝ), 1 ≤ p → 0 ≤ θ → θ < 1 → k + θ < 1 + D / p →
+    LocalEstimate ι D m IsData ⌈k + θ⌉₊ fun _ _ _ => SobolevBound k θ p) ∧
+  ∀ j : ℕ, 2 ≤ j → j ≤ D → LocalEstimate ι D m IsData j fun _ _ _ N F =>
+    ∃ G : Point D → Point D [×j]→L[ℝ] Vec ι, WeakDeriv j F G ∧
+      ∀ t > 0, volume {x | t < ‖G x‖} ≤ ENNReal.ofReal ((N / t) ^ ((D : ℝ) / (j - 1)))
+```
+
+```lean
+def Regularity.Dirichlet.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → RegularityEstimate (Fin m) D m DirichletData
+```
+
+```lean
+def Regularity.Neumann.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → RegularityEstimate (NeumannIndex (D + 1) m) D m NeumannData
+```
+
+## 32. Dimension two: the derivative and its jumps
+
+[`Regularity.Jumps.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean)
+(structure paper, Section 1.3, the case $`d=2`$ after Theorem 1.2).
+
+Let $`d=2`$. Then $`F`$ is a function on the line. There are a Lipschitz function $`G`$ with the constant $`N`$, countably many points $`a_i`$ in the domain of the coordinates at which the normal is rational, and vectors $`w_i`$ with $`\sum_i\Vert w_i\Vert\le N`$, such that for all $`s,t`$
+
+```math
+F(t)-F(s)=\int_s^t\Big(G(\tau)+\sum_{i:a_i\lt\tau}w_i\Big)d\tau,\qquad N=C\Vert g\Vert_{C^2L^2} .
+```
+
+So $`F'`$ has bounded variation, and $`F''`$ is the sum of a bounded function and of the point masses $`w_i`$ at $`a_i`$. The statement contains both problems. In Lean the points are $`a_ie_1`$ in `Point 1`.
+
+```lean
+def JumpEstimate (ι : Type) [Fintype ι] (m : ℕ)
+    (IsData : Domain 2 → Coeff 2 m → Tensor 2 m → Corrector 2 m →
+      BoundaryInput 2 ι → (Point 2 → Vec ι) → Prop) : Prop :=
+  LocalEstimate ι 1 m IsData 2 fun Ω U ψ N F =>
+    ∃ (I : Type) (_ : Countable I) (a : I → ℝ) (w : I → Vec ι) (G : ℝ → Vec ι),
+      (∀ i, a i • basis 0 ∈ U ∧ RationalNormal Ω (ψ (a i • basis 0))) ∧ (∀ s t, ‖G s - G t‖ ≤ N * |s - t|) ∧
+      Summable (fun i => ‖w i‖) ∧ ∑' i, ‖w i‖ ≤ N ∧
+      ∀ s t : ℝ, F (t • basis 0) - F (s • basis 0) = ∫ τ in s..t, (G τ + ∑' i, if a i < τ then w i else 0)
+```
+
+```lean
+def Regularity.Jumps.Stmt : Prop :=
+  ∀ m : ℕ, 0 < m → JumpEstimate (Fin m) m DirichletData ∧ JumpEstimate (NeumannIndex 2 m) m NeumannData
+```
+
+## 33. The effect of one kink
+
+[`Regularity.Sharp.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean)
+(structure paper, Theorem 1.3, first part, its version for Besov spaces, and the last sentence of Proposition 9.3).
+
+Let the continuous representative $`v`$ of $`\bar g`$ have a kink at the point $`\psi(y_0)`$, and let the cutoff function satisfy $`\varphi(y_0)\ne0`$. Then the function $`F=\varphi\cdot(v\circ\psi)`$ has the following properties, for both problems.
+
+First, for $`1\le p\le\infty`$, $`0\lt q\lt\infty`$ and integers $`J\gt1+D/p`$
+
+```math
+\int_0^1\Big(\sup_{\vert h\vert\le t}\frac{\Vert\Delta_h^JF\Vert_{L^p}}{t^{1+D/p}}\Big)^q\frac{dt}t=\infty ,
+```
+
+so $`F`$ is not in $`B^{1+D/p}_{p,q}`$. Second, for $`1\le p\lt\infty`$ the function $`F`$ is not in $`W^{1+D/p,p}`$. If $`1+D/p`$ is an integer, then this concerns the weak derivatives, and otherwise the Gagliardo seminorm. Third, if $`d\ge3`$, then the derivatives of order $`d`$ of $`F`$ are not all measures near $`y_0`$: for every $`r\gt0`$ their pairings with the smooth functions $`\eta`$, $`\vert\eta\vert\le1`$, with support in the ball of radius $`r`$ around $`y_0`$ are unbounded.
+
+No condition is imposed on the other kinks.
+
+```lean
+def SharpnessEstimate (ι : Type) [Fintype ι] (D m : ℕ)
+    (IsData : Domain (D + 1) → Coeff (D + 1) m → Tensor (D + 1) m → Corrector (D + 1) m →
+      BoundaryInput (D + 1) ι → (Point (D + 1) → Vec ι) → Prop) : Prop :=
+  ∀ (Ω : Domain (D + 1)) (U : Set (Point D)) (ψ : Point D → Point (D + 1)) (φ : Point D → ℝ) (y₀ : Point D) (ell : ℝ)
+    (A : Coeff (D + 1) m) (g : BoundaryInput (D + 1) ι) χ χstar H gbar v,
+    BoundaryChart Ω U ψ → ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ U → φ y₀ ≠ 0 →
+    Elliptic ell A → SmoothCoefficients A → SmoothDatum g → HasCells A χ χstar H → IsData Ω A H χstar g gbar →
+    ContinuousDatum Ω gbar v → ¬ DifferentiableWithinAt ℝ v (boundary Ω) (ψ y₀) →
+    (∀ (J : ℕ) (p : ℝ≥0∞) (q : ℝ), 1 ≤ p → 1 + D / p.toReal < J → 0 < q →
+      ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal t⁻¹ * (⨆ h ∈ Metric.closedBall (0 : Point D) t,
+        eLpNorm ((fwdDiff h)^[J] fun y => φ y • v (ψ y)) p volume /
+          ENNReal.ofReal (t ^ (1 + D / p.toReal))) ^ q = ⊤) ∧
+    (∀ (k : ℕ) (θ p N : ℝ), 1 ≤ p → 0 ≤ θ → θ < 1 → k + θ = 1 + D / p →
+      ¬ SobolevBound k θ p N fun y => φ y • v (ψ y)) ∧
+    (2 ≤ D → ∀ r > 0, ∀ N : ℝ, ∃ (η : Point D → ℝ) (w : Fin (D + 1) → Point D),
+      ContDiff ℝ ∞ η ∧ tsupport η ⊆ Metric.ball y₀ r ∧ (∀ x, |η x| ≤ 1) ∧ (∀ i, ‖w i‖ ≤ 1) ∧
+      N < ‖∫ y, iteratedFDeriv ℝ (D + 1) η y w • φ y • v (ψ y)‖)
+```
+
+```lean
+def Regularity.Sharp.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → SharpnessEstimate (Fin m) D m DirichletData ∧
+    SharpnessEstimate (NeumannIndex (D + 1) m) D m NeumannData
+```
+
+## 34. The data without kinks
+
+[`Regularity.NoKink.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean)
+(structure paper, Theorem 1.3, second part, and the two estimates after it).
+
+Suppose that $`F=\varphi\cdot(\bar g\circ\psi)`$ is differentiable everywhere. This is the case if $`\bar g`$ has no kink in the support of $`\varphi`$. Then $`F`$ is of class $`C^{1,1}`$, and the estimates of theorems 30 and 31 hold with one more derivative of $`F`$ and of $`g`$:
+
+```math
+\Vert\nabla F(x)-\nabla F(y)\Vert\le C\Vert g\Vert_{C^3L^2}\vert x-y\vert,\qquad
+\Vert F\Vert_{B^{2+D/p}_{p,\infty}}\le C\Vert g\Vert_{C^{J+1}L^2},\qquad
+\Vert F\Vert_{W^{s,p}}\le C\Vert g\Vert_{C^{\lceil s\rceil+1}L^2}
+```
+
+for $`1\le p\le\infty`$ and integers $`J\gt2+D/p`$ in the second estimate, and for $`1\le p\lt\infty`$ and $`0\le s\lt2+D/p`$ in the third one. For $`d\ge3`$ the third estimate with $`p=1`$ and $`s=d`$ says that the derivatives of order $`d`$ are integrable functions, which is part of Proposition 9.3 of the paper.
+
+```lean
+def NoKinkEstimate (ι : Type) [Fintype ι] (D m : ℕ)
+    (IsData : Domain (D + 1) → Coeff (D + 1) m → Tensor (D + 1) m → Corrector (D + 1) m →
+      BoundaryInput (D + 1) ι → (Point (D + 1) → Vec ι) → Prop) : Prop :=
+  (LocalEstimate ι D m IsData 3 fun _ _ _ N F => Differentiable ℝ F →
+    ContDiff ℝ 1 F ∧ ∀ x y, ‖fderiv ℝ F x - fderiv ℝ F y‖ ≤ N * ‖x - y‖) ∧
+  (∀ (J : ℕ) (p : ℝ≥0∞), 1 ≤ p → 2 + D / p.toReal < J →
+    LocalEstimate ι D m IsData (J + 1) fun _ _ _ N F => Differentiable ℝ F → BesovBound (2 + D / p.toReal) p J N F) ∧
+  ∀ (k : ℕ) (θ p : ℝ), 1 ≤ p → 0 ≤ θ → θ < 1 → k + θ < 2 + D / p →
+    LocalEstimate ι D m IsData (⌈k + θ⌉₊ + 1) fun _ _ _ N F => Differentiable ℝ F → SobolevBound k θ p N F
+```
+
+```lean
+def Regularity.NoKink.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → NoKinkEstimate (Fin m) D m DirichletData ∧
+    NoKinkEstimate (NeumannIndex (D + 1) m) D m NeumannData
+```
+
+## 35. Differentiability at irrational normals
+
+[`Regularity.Differentiable.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean)
+(structure paper, Section 1.2, after Theorem 1.1, and Proposition 6.2).
+
+The continuous representative of $`\bar g`$ is differentiable along $`\partial\Omega`$ at every point whose normal is not a rational direction. So all kinks are at points with rational normal. The statement contains both problems and has no quantitative part.
+
+```lean
+def DifferentiabilityEstimate (ι : Type) [Fintype ι] (D m : ℕ)
+    (IsData : Domain (D + 1) → Coeff (D + 1) m → Tensor (D + 1) m → Corrector (D + 1) m →
+      BoundaryInput (D + 1) ι → (Point (D + 1) → Vec ι) → Prop) : Prop :=
+  ∀ (Ω : Domain (D + 1)) (ell : ℝ) (A : Coeff (D + 1) m) (g : BoundaryInput (D + 1) ι) χ χstar H gbar,
+    Elliptic ell A → SmoothCoefficients A → SmoothDatum g → HasCells A χ χstar H → IsData Ω A H χstar g gbar →
+    ∃ v, ContinuousDatum Ω gbar v ∧
+      ∀ x ∈ boundary Ω, ¬ RationalNormal Ω x → DifferentiableWithinAt ℝ v (boundary Ω) x
+```
+
+```lean
+def Regularity.Differentiable.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → DifferentiabilityEstimate (Fin m) D m DirichletData ∧
+    DifferentiabilityEstimate (NeumannIndex (D + 1) m) D m NeumannData
+```
+
+## 36. The derivatives of order d
+
+[`Regularity.Principal.Stmt`](../BoundaryLayers/Statements/Main/Principal.lean)
+(structure paper, Proposition 9.3).
+
+Let $`d\ge3`$, so that $`D\ge2`$. In the sense of distributions the derivatives of order $`d=D+1`$ of $`F=\varphi\cdot(\bar g\circ\psi)`$ are
+
+```math
+\nabla^{D+1}F=G+\sum_iw_i\delta_{a_i}+\sum_i\mathrm{p.v.}\frac{\Theta_i(\sigma_i)}{r_i^D},\qquad
+r_i=\vert x-a_i\vert,\quad\sigma_i=\frac{x-a_i}{r_i} .
+```
+
+The points $`a_i`$ are countably many points with rational normal. The function $`G`$ is in weak $`L^{D/(D-1)}`$, the functions $`\Theta_i`$ are continuous on the unit sphere and have mean zero there, and
+
+```math
+\sup_{t\gt0}t\vert\{\Vert G\Vert\gt t\}\vert^{(D-1)/D}\le N,\qquad\sum_i\Vert w_i\Vert\le N,\qquad\sum_i\sup_{\vert\sigma\vert=1}\Vert\Theta_i(\sigma)\Vert\le N,\qquad N=C\Vert g\Vert_{C^{D+2}L^2} .
+```
+
+`PrincipalSeries` states the formula for the pairing with every test function. The principal values are the limits of the integrals over $`\{\vert x-a_i\vert\gt\varepsilon\}`$ as $`\varepsilon\to0`$, and their sum converges absolutely.
+
+```lean
+structure PrincipalSeries {ι : Type} (N : ℝ) (a : ι → Point D) (G : Point D → Point D [×(D + 1)]→L[ℝ] V)
+    (w : ι → Point D [×(D + 1)]→L[ℝ] V) (Θ : ι → Point D → Point D [×(D + 1)]→L[ℝ] V) (F : Point D → V) : Prop where
+  locallyIntegrable : LocallyIntegrable G volume
+  weak : ∀ t > 0, volume {x | t < ‖G x‖} ≤ ENNReal.ofReal ((N / t) ^ ((D : ℝ) / (D - 1)))
+  masses : Summable fun i => ‖w i‖
+  masses_le : ∑' i, ‖w i‖ ≤ N
+  continuous : ∀ i, ContinuousOn (Θ i) (Metric.sphere 0 1)
+  bound : ∃ S : ι → ℝ, Summable S ∧ ∑' i, S i ≤ N ∧ ∀ i σ, ‖σ‖ = 1 → ‖Θ i σ‖ ≤ S i
+  mean_zero : ∀ i, ∫ σ, Θ i (σ : Metric.sphere (0 : Point D) 1) ∂(volume : Measure (Point D)).toSphere = 0
+  pairing : ∀ φ : Point D → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∀ v : Fin (D + 1) → Point D, ∃ p : ι → V,
+    (Summable fun i => ‖p i‖) ∧
+    (∀ i, Tendsto (fun ε : ℝ => ∫ x in {x | ε < ‖x - a i‖},
+      φ x • (‖x - a i‖ ^ D)⁻¹ • Θ i (‖x - a i‖⁻¹ • (x - a i)) v) (𝓝[>] 0) (𝓝 (p i))) ∧
+    (-1 : ℝ) ^ (D + 1) • ∫ x, iteratedFDeriv ℝ (D + 1) φ x v • F x =
+      (∫ x, φ x • G x v) + (∑' i, φ (a i) • w i v) + ∑' i, p i
+```
+
+```lean
+def Regularity.Principal.Stmt : Prop :=
+  ∀ D m : ℕ, 2 ≤ D → 0 < m →
+    (LocalEstimate (Fin m) D m DirichletData (D + 2) fun Ω U ψ N F =>
+      ∃ (I : Type) (_ : Countable I) (a : I → Point D) (G : _) (w : _) (Θ : _),
+        (∀ i, a i ∈ U ∧ RationalNormal Ω (ψ (a i))) ∧ PrincipalSeries N a G w Θ F) ∧
+    LocalEstimate (NeumannIndex (D + 1) m) D m NeumannData (D + 2) fun Ω U ψ N F =>
+      ∃ (I : Type) (_ : Countable I) (a : I → Point D) (G : _) (w : _) (Θ : _),
+        (∀ i, a i ∈ U ∧ RationalNormal Ω (ψ (a i))) ∧ PrincipalSeries N a G w Θ F
+```
+
+## 37. Expansions at rational normals
+
+[`PointExpansion.Rational.Stmt`](../BoundaryLayers/Statements/Main/Points.lean)
+(structure paper, Proposition 6.2).
+
+Let $`x_0\in\partial\Omega`$ have the rational normal $`\nu`$. There are smooth functions $`\beta_0,\beta_1,\dots`$ of $`\omega\ne0`$ with $`\beta_0=\bar g(x_0)`$ such that for every $`l\ge0`$
+
+```math
+\Big\Vert\bar g(x)-\sum_{i=0}^lr^i\beta_i(\omega)\Big\Vert\le C\Vert g\Vert_{C^{l+1}L^2}N_\nu^lr^{l+1}
+```
+
+at the points $`x`$ with normal $`\sqrt{1-r^2}\nu+r\omega`$, where $`\omega`$ is a unit vector orthogonal to $`\nu`$ and $`0\lt r\le1/2`$. The data are differentiable at $`x_0`$ if and only if $`\beta_1`$ is on these unit vectors the restriction of a linear function. One family $`\beta_i`$ serves for all orders $`l`$.
+
+In Lean the points $`x_0`$ and $`x`$ belong to $`\psi(S)`$ for local coordinates $`\psi`$ on $`U`$ and a compact set $`S\subset U`$, and the norm of $`g`$ is taken over a compact neighborhood $`S'\subset U`$ of $`S`$. The constant $`C`$ depends on $`l`$, $`\Omega`$, $`\psi`$, $`S`$, $`S'`$, $`\ell`$ and on a bound for the derivatives of $`A`$ through the order $`o(l)`$, but not on $`x_0`$ and $`\nu`$.
+
+```lean
+def RationalEstimate (ι : Type) [Fintype ι] (D m : ℕ)
+    (IsData : Domain (D + 1) → Coeff (D + 1) m → Tensor (D + 1) m → Corrector (D + 1) m →
+      BoundaryInput (D + 1) ι → (Point (D + 1) → Vec ι) → Prop) : Prop :=
+  ∃ o : ℕ → ℕ, ∀ (Ω : Domain (D + 1)) (U S S' : Set (Point D)) (ψ : Point D → Point (D + 1)) (ell : ℝ),
+    BoundaryChart Ω U ψ → IsCompact S → IsCompact S' → S' ⊆ U → S ⊆ interior S' →
+    ∃ C : ℕ → ℝ → ℝ, ∀ (A : Coeff (D + 1) m) (g : BoundaryInput (D + 1) ι) χ χstar H gbar v,
+      Elliptic ell A → SmoothCoefficients A → SmoothDatum g →
+      HasCells A χ χstar H → IsData Ω A H χstar g gbar → ContinuousDatum Ω gbar v →
+      ∀ (k : Fin (D + 1) → ℤ), ∀ y₀ ∈ S, PrimitiveVector k → Ω.normal (ψ y₀) = direction k →
+        ∃ β : ℕ → Point (D + 1) → Vec ι, (∀ i, ContDiffOn ℝ (⊤ : ℕ∞) (β i) {ω | ω ≠ 0}) ∧ (∀ ω, β 0 ω = v (ψ y₀)) ∧
+          (∀ (l : ℕ) (M : ℝ), CoefficientBound (o l) M A →
+            ∀ ω r, ∀ y ∈ S, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → 0 < r → r ≤ 1 / 2 →
+            Ω.normal (ψ y) = nearPoint (direction k) ω r →
+            ‖v (ψ y) - ∑ i ∈ Finset.range (l + 1), r ^ i • β i ω‖ ≤
+              C l M * chartNorm ψ S' g (l + 1) * ‖lattice k‖ ^ l * r ^ (l + 1)) ∧
+          (DifferentiableWithinAt ℝ v (boundary Ω) (ψ y₀) ↔
+            ∃ L : Point (D + 1) →L[ℝ] Vec ι, ∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → β 1 ω = L ω)
+```
+
+```lean
+def PointExpansion.Rational.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → RationalEstimate (Fin m) D m DirichletData ∧
+    RationalEstimate (NeumannIndex (D + 1) m) D m NeumannData
+```
+
+## 38. Expansions at Diophantine normals
+
+[`PointExpansion.Diophantine.Stmt`](../BoundaryLayers/Statements/Main/Points.lean)
+(structure paper, Theorem 1.4 with (1.12) and (1.13)).
+
+Let $`\sigma\gt0`$ and $`0\lt\kappa\le1`$, and let $`\mathcal E_{\kappa,\sigma}`$ be the set of all $`x_0\in\partial\Omega`$ with $`\vert n(x_0)-\nu\vert\ge\kappa N_\nu^{-\sigma}`$ for all rational directions $`\nu`$. There is one function $`G`$ on $`\partial\Omega`$, smooth in all local coordinates, such that for all $`l\ge0`$, all $`x_0\in\mathcal E_{\kappa,\sigma}`$ and all $`x\in\partial\Omega`$
+
+```math
+\Vert\bar g(x)-G(x)\Vert\le C\kappa^{-l}\vert x-x_0\vert^{l+1}\Big(\int_{\mathbb T^d}\Vert g(x,\theta)\Vert^2d\theta\Big)^{1/2} .
+```
+
+In local coordinates $`\psi`$ on a compact set $`S`$ the derivatives of $`G\circ\psi`$ through order $`l+1`$ are at most $`C'\kappa^{-l}\Vert g\Vert_{C^{l+1}L^2}`$. If $`S`$ is convex, then the Taylor polynomial $`P_l`$ of order $`l`$ of $`G\circ\psi`$ at a point $`y_0\in S`$ with $`\psi(y_0)\in\mathcal E_{\kappa,\sigma}`$ satisfies
+
+```math
+\Vert\bar g(\psi(y))-P_l(y)\Vert\le C'\kappa^{-l}\vert y-y_0\vert^{l+1}\Vert g\Vert_{C^{l+1}L^2}\qquad\text{for }y\in S .
+```
+
+The function $`G`$ does not depend on $`l`$, on the point $`x_0`$ and on the coordinates. The constants do not depend on $`\kappa`$, $`x_0`$ and $`g`$, and they use only finitely many derivatives of $`A`$.
+
+```lean
+def diophantineSet {d : ℕ} (Ω : Domain d) (κ σ : ℝ) : Set (Point d) :=
+  {x | x ∈ boundary Ω ∧ ∀ k, PrimitiveVector k → κ * ‖lattice k‖ ^ (-σ) ≤ ‖Ω.normal x - direction k‖}
+
+def DiophantineEstimate (ι : Type) [Fintype ι] (D m : ℕ)
+    (IsData : Domain (D + 1) → Coeff (D + 1) m → Tensor (D + 1) m → Corrector (D + 1) m →
+      BoundaryInput (D + 1) ι → (Point (D + 1) → Vec ι) → Prop) : Prop :=
+  ∀ σ : ℝ, 0 < σ → ∃ r : ℕ → ℕ, ∀ (Ω : Domain (D + 1)) (ell : ℝ),
+    ∃ (C : ℕ → ℝ → ℝ) (C' : Set (Point D) → (Point D → Point (D + 1)) → ℕ → ℝ → ℝ),
+    ∀ (κ : ℝ) (A : Coeff (D + 1) m) (g : BoundaryInput (D + 1) ι) χ χstar H gbar v, 0 < κ → κ ≤ 1 →
+      Elliptic ell A → SmoothCoefficients A → SmoothDatum g → HasCells A χ χstar H → IsData Ω A H χstar g gbar →
+      ContinuousDatum Ω gbar v →
+      ∃ G : Point (D + 1) → Vec ι, (∀ U ψ, BoundaryChart (D := D) Ω U ψ → ContDiffOn ℝ (⊤ : ℕ∞) (G ∘ ψ) U) ∧
+        ∀ (l : ℕ) (M : ℝ), CoefficientBound (r l) M A →
+          (∀ x₀ ∈ diophantineSet Ω κ σ, ∀ x ∈ boundary Ω,
+            ‖v x - G x‖ ≤ C l M * (κ ^ l)⁻¹ * ‖x - x₀‖ ^ (l + 1) * √(∫ θ, ‖g (x, θ)‖ ^ 2 ∂torus (D + 1))) ∧
+          ∀ U S ψ, BoundaryChart (D := D) Ω U ψ → IsCompact S → S ⊆ U →
+            (∀ j ≤ l + 1, ∀ y ∈ S,
+              ‖iteratedFDeriv ℝ j (G ∘ ψ) y‖ ≤ C' S ψ l M * (κ ^ l)⁻¹ * chartNorm ψ S g (l + 1)) ∧
+            (Convex ℝ S → ∀ y₀ ∈ S, ψ y₀ ∈ diophantineSet Ω κ σ → ∀ y ∈ S,
+              ‖v (ψ y) - ∑ i ∈ Finset.range (l + 1),
+                  ((Nat.factorial i : ℝ))⁻¹ • iteratedFDeriv ℝ i (G ∘ ψ) y₀ (fun _ => y - y₀)‖ ≤
+                C' S ψ l M * (κ ^ l)⁻¹ * ‖y - y₀‖ ^ (l + 1) * chartNorm ψ S g (l + 1))
+```
+
+```lean
+def PointExpansion.Diophantine.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → DiophantineEstimate (Fin m) D m DirichletData ∧
+    DiophantineEstimate (NeumannIndex (D + 1) m) D m NeumannData
+```
+
+## 39. Almost every normal is Diophantine
+
+[`PointExpansion.Measure.Stmt`](../BoundaryLayers/Statements/Main/Points.lean)
+(structure paper, Section 1.4, after (1.10)).
+
+For $`\sigma\gt d/D`$ there is a constant $`C`$, which depends on $`\Omega`$ and $`\sigma`$, such that the surface measure of $`\partial\Omega\setminus\mathcal E_{\kappa,\sigma}`$ is at most $`C\kappa^D`$ for $`0\lt\kappa\le1`$. Hence almost every point of $`\partial\Omega`$ belongs to one of the sets $`\mathcal E_{\kappa,\sigma}`$.
+
+```lean
+def PointExpansion.Measure.Stmt : Prop :=
+  ∀ (D : ℕ) (Ω : Domain (D + 1)) (σ : ℝ), 1 ≤ D → ((D : ℝ) + 1) / D < σ →
+    (∃ C : ℝ, ∀ κ, 0 < κ → κ ≤ 1 →
+      surface Ω (boundary Ω \ diophantineSet Ω κ σ) ≤ ENNReal.ofReal (C * κ ^ D)) ∧
+    ∀ᵐ x ∂surface Ω, ∃ κ, 0 < κ ∧ κ ≤ 1 ∧ x ∈ diophantineSet Ω κ σ
+```
+
+## 40. The cone formula for the Dirichlet layers
+
+[`ConeFormula.Dirichlet.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean)
+(structure paper, Theorem 7.1, Dirichlet problem).
+
+Let $`f,f'`$ be smooth periodic functions, and for a good normal $`n`$ let $`v`$ be the layer with the boundary values $`f`$. The mean
+
+```math
+h(n)=\langle f'\cdot(n\cdot A\nabla v)\rangle
+```
+
+of its boundary flux against $`f'`$ has a continuous extension to all $`n\in\mathbb S^{d-1}`$. Let $`\nu`$ be a rational direction, let $`\varphi`$ be the limit of the layer at $`\nu`$ with the boundary values $`f`$, and let $`\varphi'`$ be the one for the adjoint coefficient and $`f'`$. Then there are a linear function $`L`$ and a constant $`C`$ such that for all unit vectors $`\omega`$ orthogonal to $`\nu`$ and $`0\lt r\le1/2`$
+
+```math
+\vert h(\sqrt{1-r^2}\nu+r\omega)-h(\nu)-r(L\omega+E(\omega))\vert\le Cr^2,\qquad
+E(\omega)=\langle\varphi'\cdot\mathcal N_\omega\varphi\rangle .
+```
+
+Here $`E(\omega)`$ is the mean energy `ValueEnergy` for the boundary values $`\varphi`$ and $`\varphi'`$.
+
+The statement also gives the other terms of the theorem in the paper. The linear part is the form in Green's identity for the two layers $`v,v'`$ at the direction $`\nu`$,
+
+```math
+L\omega=-\int_0^\infty\langle\partial_\tau v'\cdot(\omega\cdot A\nabla v)+(\omega\cdot A^*\nabla v')\cdot\partial_\tau v\rangle dt ,
+```
+
+where $`\partial_\tau`$ is the derivative in the depth at a fixed point of the coefficient, that is, in the direction $`(\nu,1)`$ of the variables $`(\theta,t)`$. The energy is the sum of the energies of the modes $`ck`$, $`c\in\mathbb Z`$,
+
+```math
+E(\omega)=\sum_{c\in\mathbb Z}2\pi\vert ck\vert\overline{\varphi'_c}\cdot\Lambda_c(\omega)\varphi_c ,
+```
+
+where $`\varphi_c`$ and $`\varphi'_c`$ are the Fourier coefficients and $`\Lambda_c(\omega)`$ is the Dirichlet-to-Neumann matrix `symbol` for the frequency $`-\mathrm{sgn}(c)\omega`$. `HasSum` for complex numbers contains the absolute convergence.
+
+```lean
+def layerGreen (A : Coeff d m) (ν ω : Point d) (v v' : LiftFunction d m) : ℝ :=
+  -∫ t in Ioi (0 : ℝ), average fun θ =>
+    inner ℝ (fderiv ℝ v' (θ, t) (ν, 1)) (∑ i, ω i • liftFlux A ν v i (θ, t)) +
+    inner ℝ (∑ i, ω i • liftFlux (adjoint A) ν v' i (θ, t)) (fderiv ℝ v (θ, t) (ν, 1))
+
+def valueTerm (H : Tensor d m) (k : Fin d → ℤ) (φ ψ : Field d m) (ω : Point d) (c : ℤ) : ℂ :=
+  ‖phaseFreq (c • k)‖ * inner ℂ (phaseSlice ψ (c • k))
+    (symbol (tensorMap H) (direction k) (slowFreq c ω) (phaseSlice φ (c • k)))
+```
+
+```lean
+def ConeFormula.Dirichlet.Stmt : Prop :=
+  ∀ (D m : ℕ) (ell : ℝ) (A : Coeff (D + 1) m) (χ χstar : Corrector (D + 1) m) (H : Tensor (D + 1) m)
+    (f f' : Field (D + 1) m), 1 ≤ D → Elliptic ell A → SmoothCoefficients A →
+    HasCells A χ χstar H → TorusSmooth f → TorusSmooth f' →
+    ∃ h : Point (D + 1) → ℝ, ContinuousOn h (Metric.sphere 0 1) ∧
+      (∀ n v, Diophantine n → DirichletLift A n f v → h n = average fun θ => inner ℝ (f' θ) (traceFlux A n v θ)) ∧
+      ∀ k : Fin (D + 1) → ℤ, PrimitiveVector k →
+      ∃ φ φ', LayerLimit A (direction k) f φ ∧ LayerLimit (adjoint A) (direction k) f' φ' ∧
+      ∃ (E : Point (D + 1) → ℝ) (L : Point (D + 1) →L[ℝ] ℝ) (C : ℝ),
+        (∀ v v', DirichletLift A (direction k) f v → DirichletLift (adjoint A) (direction k) f' v' →
+          ∀ ω, L ω = layerGreen A (direction k) ω v v') ∧
+        ∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → ValueEnergy H k φ φ' ω (E ω) ∧
+          HasSum (valueTerm H k φ φ' ω) (E ω : ℂ) ∧
+          ∀ r, 0 < r → r ≤ 1 / 2 →
+            |h (nearPoint (direction k) ω r) - (h (direction k) + r * (L ω + E ω))| ≤ C * r ^ 2
+```
+
+## 41. The cone formula for the Neumann layers
+
+[`ConeFormula.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean)
+(structure paper, Theorem 7.1, Neumann problem).
+
+Now let $`g=(g_{ij})`$ and $`g'=(g'_{ij})`$ be smooth periodic arrays, and for a good normal $`n`$ let $`v`$ be the layer with mean zero on the boundary and with the flux $`\sum T_{ij}(n)\cdot\nabla g_{ij}`$. The function
+
+```math
+h(n)=\Big\langle\Big(\sum_{i,j}T_{ij}(n)\cdot\nabla g'_{ij}\Big)\cdot v(\cdot,0)\Big\rangle
+```
+
+has the same properties as the one of theorem 40. In the energy $`E(\omega)`$ the solution of the homogenized equation is determined by its flux. This flux is the divergence along the boundary of the total current $`J`$ of the layer at $`\nu`$, evaluated at the slowly varying position. The test is the divergence of the current $`J'`$ of the layer for the adjoint coefficient and $`g'`$. Thus $`E(\omega)`$ is `FluxEnergy H k J J' ω`.
+
+The statement also gives the other terms of the theorem in the paper. Let $`v,v'`$ be the two layers at the direction $`\nu`$. Then
+
+```math
+L\omega=\Big\langle\Big(\sum_{i,j}T_{ij}(\omega)\cdot\nabla g'_{ij}\Big)\cdot v(\cdot,0)\Big\rangle
++\Big\langle v'(\cdot,0)\cdot\Big(\sum_{i,j}T_{ij}(\omega)\cdot\nabla g_{ij}\Big)\Big\rangle-\mathcal G_\omega(v,v') ,
+```
+
+where $`\mathcal G_\omega`$ is the form `layerGreen` of theorem 40, and $`T_{ij}(\omega)=\omega_ie_j-\omega_je_i`$. The energy is the sum of the absolutely convergent series with the terms
+
+```math
+2\pi\vert ck\vert\overline{q'_c}\cdot\Lambda_c(\omega)^{-1}q_c,\qquad q_c=i\xi_c\cdot J_c,\quad\xi_c=-\mathrm{sgn}(c)\omega ,
+```
+
+where $`J_c`$ are the Fourier coefficients of the current.
+
+```lean
+def fluxMode (k : Fin d → ℤ) (J : Point d → Vec (Fin d × Fin m)) (ω : Point d) (c : ℤ) : PhaseVec (Fin m) :=
+  Complex.I • phaseContract (slowFreq c ω) (phaseSlice J (c • k))
+
+def traceMode (H : Tensor d m) (k : Fin d → ℤ) (J : Point d → Vec (Fin d × Fin m)) (ω : Point d) (c : ℤ) :
+    PhaseVec (Fin m) :=
+  ContinuousLinearMap.inverse (symbol (tensorMap H) (direction k) (slowFreq c ω)) (fluxMode k J ω c)
+
+def fluxTerm (H : Tensor d m) (k : Fin d → ℤ) (J J' : Point d → Vec (Fin d × Fin m)) (ω : Point d) (c : ℤ) : ℂ :=
+  ‖phaseFreq (c • k)‖ * inner ℂ (fluxMode k J' ω c) (traceMode H k J ω c)
+```
+
+```lean
+def ConeFormula.Neumann.Stmt : Prop :=
+  ∀ (D m : ℕ) (ell : ℝ) (A : Coeff (D + 1) m) (χ χstar : Corrector (D + 1) m) (H : Tensor (D + 1) m)
+    (g g' : Fin (D + 1) → Fin (D + 1) → Field (D + 1) m), 1 ≤ D → Elliptic ell A → SmoothCoefficients A →
+    HasCells A χ χstar H → (∀ i j, TorusSmooth (g i j)) → (∀ i j, TorusSmooth (g' i j)) →
+    ∃ h : Point (D + 1) → ℝ, ContinuousOn h (Metric.sphere 0 1) ∧
+      (∀ n v, Diophantine n → NeumannLift A n (liftTangentDatum n g) v →
+        h n = average fun θ => inner ℝ (liftTangentDatum n g' θ) (v (θ, 0))) ∧
+      ∀ k : Fin (D + 1) → ℤ, PrimitiveVector k →
+      ∃ J J', LayerCurrent A (direction k) g J ∧ LayerCurrent (adjoint A) (direction k) g' J' ∧
+      ∃ (E : Point (D + 1) → ℝ) (L : Point (D + 1) →L[ℝ] ℝ) (C : ℝ),
+        (∀ v v', NeumannLift A (direction k) (liftTangentDatum (direction k) g) v →
+          NeumannLift (adjoint A) (direction k) (liftTangentDatum (direction k) g') v' →
+          ∀ ω, L ω = average (fun θ => inner ℝ (liftTangentDatum ω g' θ) (v (θ, 0))) +
+            average (fun θ => inner ℝ (v' (θ, 0)) (liftTangentDatum ω g θ)) - layerGreen A (direction k) ω v v') ∧
+        ∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → FluxEnergy H k J J' ω (E ω) ∧
+          HasSum (fluxTerm H k J J' ω) (E ω : ℂ) ∧
+          ∀ r, 0 < r → r ≤ 1 / 2 →
+            |h (nearPoint (direction k) ω r) - (h (direction k) + r * (L ω + E ω))| ≤ C * r ^ 2
+```
+
+## 42. The cones of the homogenized Dirichlet data
+
+[`ConeData.Dirichlet.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean)
+(structure paper, Theorem 1.5).
+
+Let $`x_0\in\partial\Omega`$ have the rational normal $`\nu`$. Let $`\varphi`$ be the limit of the layer at $`\nu`$ with the boundary values $`g(x_0,\cdot)`$, and for $`\beta=1,\dots,m`$ let $`\varphi'_\beta`$ be the limit of the layer for the adjoint coefficient with the boundary values $`-\sum_l\nu_l\chi^*_{l\beta}`$, where $`\chi^*`$ are the adjoint correctors. Then
+
+```math
+\bar g(x)=\bar g(x_0)+r(L\omega+E(\omega))+O(r^2),\qquad
+E(\omega)=\widehat A_{\nu\nu}^{-1}\big(\langle\varphi'_\beta\cdot\mathcal N_\omega\varphi\rangle\big)_{\beta=1,\dots,m}
+```
+
+at the points $`x`$ with normal $`\sqrt{1-r^2}\nu+r\omega`$, uniformly for $`0\lt r\le1/2`$, with a linear function $`L`$. The means are the energies `ValueEnergy`. The data have a kink at $`x_0`$ if and only if $`E`$ is not the restriction of a linear function to the unit vectors orthogonal to $`\nu`$. For a scalar equation with a symmetric coefficient there is a kink if and only if $`E(\omega)\ne0`$ for some $`\omega`$. The first two assertions about $`E`$ are `ConeExpansion`:
+
+```lean
+def ConeExpansion {ι : Type*} [Fintype ι] (Ω : Domain d) (v : Point d → Vec ι) (k : Fin d → ℤ) (x₀ : Point d)
+    (E : Point d → Vec ι) : Prop :=
+  (∃ (L : Point d →L[ℝ] Vec ι) (C : ℝ), ∀ ω r, ∀ x ∈ boundary Ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → 0 < r →
+    r ≤ 1 / 2 → Ω.normal x = nearPoint (direction k) ω r → ‖v x - v x₀ - r • (L ω + E ω)‖ ≤ C * r ^ 2) ∧
+  (DifferentiableWithinAt ℝ v (boundary Ω) x₀ ↔
+    ∃ L : Point d →L[ℝ] Vec ι, ∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → E ω = L ω)
+```
+
+```lean
+def ConeData.Dirichlet.Stmt : Prop :=
+  ∀ (D m : ℕ) (Ω : Domain (D + 1)) (ell : ℝ) (A : Coeff (D + 1) m) (g : BoundaryInput (D + 1) (Fin m)) χ χstar H gbar v
+    (k : Fin (D + 1) → ℤ) (x₀ : Point (D + 1)), 1 ≤ D → Elliptic ell A → SmoothCoefficients A → SmoothDatum g →
+    HasCells A χ χstar H → DirichletData Ω A H χstar g gbar → ContinuousDatum Ω gbar v → PrimitiveVector k →
+    x₀ ∈ boundary Ω → Ω.normal x₀ = direction k →
+    ∃ (φ : Field (D + 1) m) (φ' : Fin m → Field (D + 1) m) (E₀ E : Point (D + 1) → Value m),
+      LayerLimit A (direction k) (fun θ => g (x₀, θ)) φ ∧
+      (∀ β, LayerLimit (adjoint A) (direction k) (fun θ => -∑ l, direction k l • χstar l β θ) (φ' β)) ∧
+      (∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → (∀ β, ValueEnergy H k φ (φ' β) ω (E₀ ω β)) ∧
+        E ω = vec ((normalBlock H (direction k))⁻¹.mulVec (E₀ ω))) ∧
+      ConeExpansion Ω v k x₀ E ∧
+      (m = 1 → adjoint A = A → (DifferentiableWithinAt ℝ v (boundary Ω) x₀ ↔
+        ∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → E ω = 0))
+```
+
+## 43. The cones of the homogenized Neumann data
+
+[`ConeData.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean)
+(structure paper, Section 7, (7.6)).
+
+The entries of the array $`\bar g`$ are $`\bar g_{jl}\in\mathbb R^m`$. The assertions of theorem 42 hold with
+
+```math
+E(\omega)_{jl}=-\Big(\sum_i\nu_i\widehat A_{ji}\Big)\widehat A_{\nu\nu}^{-1}\big(E_0(\omega)_{l\beta}\big)_{\beta=1,\dots,m} ,
+```
+
+where $`E_0(\omega)_{l\beta}`$ is the energy `FluxEnergy` for two currents at $`\nu`$. The first one belongs to the layer with the flux $`\sum T_{ij}\cdot\nabla g_{ij}(x_0,\cdot)`$. The second one belongs to the adjoint layer in the definition of the data, whose flux is the column $`\beta`$ of $`\sum_i\nu_i\widehat A_{li}^{\mathsf T}-\nu\cdot A^*\nabla(P_l+\chi^*_l)`$. The current is defined for a flux which is written as $`\sum T_{ij}\cdot\nabla b_{ij}`$. The statement gives smooth periodic functions $`b`$ for which this holds at every normal.
+
+```lean
+def ConeData.Neumann.Stmt : Prop :=
+  ∀ (D m : ℕ) (Ω : Domain (D + 1)) (ell : ℝ) (A : Coeff (D + 1) m) (g : BoundaryInput (D + 1) (NeumannIndex (D + 1) m))
+    χ χstar H gbar v (k : Fin (D + 1) → ℤ) (x₀ : Point (D + 1)), 1 ≤ D → Elliptic ell A → SmoothCoefficients A →
+    SmoothDatum g → HasCells A χ χstar H → NeumannData Ω A H χstar g gbar → ContinuousDatum Ω gbar v →
+    PrimitiveVector k → x₀ ∈ boundary Ω → Ω.normal x₀ = direction k →
+    ∃ (b : Fin (D + 1) → Fin m → Fin (D + 1) → Fin (D + 1) → Field (D + 1) m)
+      (J : Point (D + 1) → Vec (Fin (D + 1) × Fin m))
+      (J' : Fin (D + 1) → Fin m → Point (D + 1) → Vec (Fin (D + 1) × Fin m))
+      (E₀ : Point (D + 1) → Fin (D + 1) → Value m) (E : Point (D + 1) → Vec (NeumannIndex (D + 1) m)),
+      (∀ l β i j, TorusSmooth (b l β i j)) ∧
+      (∀ l β n θ, ‖n‖ = 1 → liftTangentDatum n (b l β) θ = neumannLiftDatum A H χstar n l β θ) ∧
+      LayerCurrent A (direction k) (fun i j θ => vec fun α => g (x₀, θ) (i, j, α)) J ∧
+      (∀ l β, LayerCurrent (adjoint A) (direction k) (b l β) (J' l β)) ∧
+      (∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → (∀ l β, FluxEnergy H k J (J' l β) ω (E₀ ω l β)) ∧
+        E ω = vec fun a => -(neumannPrefactor H (direction k) a.1).mulVec (E₀ ω a.2.1) a.2.2) ∧
+      ConeExpansion Ω v k x₀ E ∧
+      (m = 1 → adjoint A = A → (DifferentiableWithinAt ℝ v (boundary Ω) x₀ ↔
+        ∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → E ω = 0))
+```
+
+## 44. The Dirichlet-to-Neumann matrix for a scalar equation
+
+[`SymbolScalar.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean)
+(structure paper, (1.16)).
+
+Let $`m=1`$, let the constant matrix $`H`$ be elliptic and symmetric, and let $`n`$ and $`\xi`$ be orthogonal unit vectors. The Dirichlet-to-Neumann matrix for the frequency $`\xi`$ in a half-space with outer normal $`n`$ is the number
+
+```math
+\Lambda=\sqrt{(n\cdot Hn)(\xi\cdot H\xi)-(n\cdot H\xi)^2} .
+```
+
+It is an even function of $`\xi`$. In Lean `symbol` is defined by the decaying solutions of the equation in the depth, for systems of any size.
+
+```lean
+def SymbolScalar.Stmt : Prop :=
+  ∀ (d : ℕ) (ell : ℝ) (H : Tensor d 1) (n ξ : Point d), Elliptic ell (fun _ : Point d => H) → (∀ i j, H i j = H j i) →
+    ‖n‖ = 1 → ‖ξ‖ = 1 → inner ℝ n ξ = 0 →
+    symbol (tensorMap H) n ξ = ((√((∑ i, ∑ j, n i * H i j 0 0 * n j) * (∑ i, ∑ j, ξ i * H i j 0 0 * ξ j) -
+      (∑ i, ∑ j, n i * H i j 0 0 * ξ j) ^ 2) : ℝ) : ℂ) • ContinuousLinearMap.id ℂ (PhaseVec (Fin 1))
+```
+
+## 45. Kinks at every rational normal
+
+[`KinksEverywhere.Stmt`](../BoundaryLayers/Statements/Main/Points.lean)
+(structure paper, Theorem 1.6).
+
+Let $`\Omega`$ be the unit ball in dimension $`d\ge2`$ and $`m=1`$. Let $`a`$ be a smooth periodic function with $`\vert a\vert\le S`$, all of whose Fourier coefficients of nonzero frequency are different from zero, and let $`u\in\mathbb R^d`$ be orthogonal to no nonzero lattice vector. Consider
+
+```math
+A=(1+\eta a)I,\qquad g=-u\cdot\nabla a,\qquad g_{il}=-u_l\partial_ia ,
+```
+
+where $`g`$ is the Dirichlet datum and $`(g_{il})`$ is the array of the Neumann data. There is a countable set $`Z\subset\mathbb R`$ such that the following holds for all $`\eta\notin Z`$ with $`\vert\eta\vert S\lt1/2`$. The coefficient is elliptic and smooth, and the correctors and both homogenized data exist. At every rational direction, which is a point of the unit sphere, neither of the two data has a representative which is differentiable along the sphere. There is a bounded function $`h`$ which is the homogenized Neumann datum $`\sum T_{il}\cdot\nabla\bar g_{il}`$ in the weak sense, and no function equal to $`h`$ almost everywhere is continuous at a rational direction.
+
+The set $`Z`$ is the same for both problems and for all rational directions. The statement also asserts that there is a `Domain` whose interior is the unit ball, and that the data are smooth.
+
+```lean
+def denseCoefficient {d : ℕ} (a : Point d → ℝ) (η : ℝ) : Coeff d 1 := Kink.isotropic fun y => 1 + η * a y
+
+def denseDirichlet {d : ℕ} (a : Point d → ℝ) (u : Point d) : BoundaryInput d (Fin 1) := fun z =>
+  vec fun _ => -fderiv ℝ a z.2 u
+
+def denseNeumann {d : ℕ} (a : Point d → ℝ) (u : Point d) : BoundaryInput d (NeumannIndex d 1) := fun z =>
+  vec fun b => -(u b.2.1 * fderiv ℝ a z.2 (basis b.1))
+
+def WeakTangentialDatum {d m : ℕ} (Ω : Domain d) (gbar : Point d → Vec (NeumannIndex d m)) (h : Field d m) : Prop :=
+  MemLp h ⊤ (surface Ω) ∧ ∀ φ : Field d m, ContDiff ℝ (⊤ : ℕ∞) φ →
+    ∫ x, inner ℝ (h x) (φ x) ∂surface Ω = neumannBoundary Ω 0 gbar φ
+
+def NoDerivativeAt {d : ℕ} {ι : Type*} [Fintype ι] (Ω : Domain d)
+    (u : Point d → Vec ι) (p : Point d) : Prop :=
+  ∀ v : Point d → Vec ι, v =ᵐ[surface Ω] u → ¬ DifferentiableWithinAt ℝ v (boundary Ω) p
+```
+
+```lean
+def KinksEverywhere.Stmt : Prop :=
+  ∀ (D : ℕ) (a : Point (D + 1) → ℝ) (u : Point (D + 1)) (S : ℝ), 1 ≤ D → TorusSmooth a → (∀ y, |a y| ≤ S) →
+    (∀ j : Fin (D + 1) → ℤ, j ≠ 0 → cellCoeff (fun y => (a y : ℂ)) j ≠ 0) →
+    (∀ j : Fin (D + 1) → ℤ, j ≠ 0 → inner ℝ u (lattice j) ≠ 0) →
+    (∃ Ω : Domain (D + 1), Ω.interior = Metric.ball 0 1) ∧ SmoothDatum (denseDirichlet a u) ∧
+    SmoothDatum (denseNeumann a u) ∧ ∃ Z : Set ℝ, Z.Countable ∧ ∀ η ∉ Z, |η| * S < 1 / 2 →
+      (∃ ell, Elliptic ell (denseCoefficient a η)) ∧ SmoothCoefficients (denseCoefficient a η) ∧
+      ∃ χ χstar H, HasCells (denseCoefficient a η) χ χstar H ∧
+        ∀ Ω : Domain (D + 1), Ω.interior = Metric.ball 0 1 → ∃ gD gN h,
+          DirichletData Ω (denseCoefficient a η) H χstar (denseDirichlet a u) gD ∧
+          NeumannData Ω (denseCoefficient a η) H χstar (denseNeumann a u) gN ∧ WeakTangentialDatum Ω gN h ∧
+          ∀ k, PrimitiveVector k → NoDerivativeAt Ω gD (direction k) ∧ NoDerivativeAt Ω gN (direction k) ∧
+            ∀ h', h' =ᵐ[surface Ω] h → ¬ ContinuousWithinAt h' (boundary Ω) (direction k)
+```
+
+## 46. The boundary values of the Neumann layers near a rational direction
+
+[`ConeTrace.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean)
+(structure paper, Proposition 7.2).
+
+Let $`g=(g_{ij})`$ be a smooth periodic array and $`\nu`$ a rational direction. For a good normal $`n=\sqrt{1-r^2}\nu+r\omega`$ let $`v_n`$ be the layer with the flux $`\sum T_{ij}(n)\cdot\nabla g_{ij}`$, and let $`v_0`$ be the one at $`\nu`$. Let $`J`$ be the total current of $`v_0`$. For every $`s\ge0`$ there is a constant $`C`$ such that for $`j\le s`$ and all unit vectors $`\omega`$ orthogonal to $`\nu`$ and $`0\lt r\le1/2`$
+
+```math
+\Vert\nabla_\theta^j\big(v_n(\theta,0)-v_0(\theta,0)-\Phi_\omega(\theta)\big)\Vert\le Cr,\qquad
+\Phi_\omega(\theta)=\sum_{c\in\mathbb Z}\Lambda_c(\omega)^{-1}q_c(\omega)e^{2\pi ick\cdot\theta} .
+```
+
+So the boundary values of the layers in general do not tend to those of the layer at $`\nu`$. The difference $`\Phi_\omega`$ is a function of $`\nu\cdot\theta`$, and it depends on the direction from which the normal tends to $`\nu`$. It is the boundary value of the slowly varying solution whose energy occurs in theorem 41. The terms are `traceMode`, with $`q_c=i\xi_c\cdot J_c`$ as in theorem 41, and the series converges absolutely. All layers have mean zero on the boundary, so there is no additive constant.
+
+```lean
+def ConeTrace.Neumann.Stmt : Prop :=
+  ∀ (D m : ℕ) (ell : ℝ) (A : Coeff (D + 1) m) (χ χstar : Corrector (D + 1) m) (H : Tensor (D + 1) m)
+    (g : Fin (D + 1) → Fin (D + 1) → Field (D + 1) m) (k : Fin (D + 1) → ℤ), 1 ≤ D → Elliptic ell A →
+    SmoothCoefficients A → HasCells A χ χstar H → (∀ i j, TorusSmooth (g i j)) → PrimitiveVector k →
+    ∃ J v₀, LayerCurrent A (direction k) g J ∧ NeumannLift A (direction k) (liftTangentDatum (direction k) g) v₀ ∧
+    ∃ Φ : Point (D + 1) → Field (D + 1) m,
+      (∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → PlaneFunction (direction k) (Φ ω) ∧
+        ∀ θ, HasSum (fun c : ℤ => Complex.exp ((inner ℝ (phaseFreq (c • k)) θ : ℝ) * Complex.I) • traceMode H k J ω c)
+          (WithLp.toLp 2 fun α => (Φ ω θ α : ℂ))) ∧
+      ∀ s : ℕ, ∃ C : ℝ, ∀ ω r v, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → 0 < r → r ≤ 1 / 2 →
+        Diophantine (nearPoint (direction k) ω r) →
+        NeumannLift A (nearPoint (direction k) ω r) (liftTangentDatum (nearPoint (direction k) ω r) g) v →
+        ∀ j ≤ s, ∀ θ, ‖iteratedFDeriv ℝ j (fun y => v (y, 0) - (v₀ (y, 0) + Φ ω y)) θ‖ ≤ C * r
+```
+
+## 47. Expansions of the kernels
+
+[`PointExpansion.Kernels.Stmt`](../BoundaryLayers/Statements/Main/Points.lean)
+(structure paper, Section 6, after Proposition 6.2).
+
+The kernel $`K(n,y)`$ of each of the two problems has at every rational direction $`\nu`$ expansions of every order,
+
+```math
+\Big\Vert\nabla_y^s\Big(K(\sqrt{1-r^2}\nu+r\omega,y)-\sum_{i=0}^lr^i\beta_i(\omega,y)\Big)\Big\Vert\le C(l,s)N_\nu^lr^{l+1}
+```
+
+for all $`l,s\ge0`$, all $`y`$, all unit vectors $`\omega`$ orthogonal to $`\nu`$ and $`0\lt r\le1/2`$. The functions $`\beta_i`$ are smooth in $`\omega\ne0`$ and $`y`$ and periodic in $`y`$, and $`\beta_0=K(\nu,\cdot)`$. One family $`\beta_i`$ serves for all $`l`$ and $`s`$. The kernel is differentiable in $`n`$ at every unit vector which is not a rational direction, and at $`\nu`$ if and only if $`\beta_1`$ is linear in $`\omega`$. Differentiability is meant with all derivatives in $`y`$, uniformly in $`y`$. The constants depend on the coefficient only through $`\ell`$ and a bound for finitely many derivatives. The kernel is continuous and represents the homogenized data of all domains and all data, as in theorems 28 and 29.
+
+```lean
+def PhaseDifferentiableAt {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (K : Point d → Point d → W)
+    (n₀ : Point d) : Prop :=
+  ∃ L : Point d →ₗ[ℝ] (Point d → W), (∀ w, TorusSmooth (L w)) ∧
+    ∀ (s : ℕ) (ε : ℝ), 0 < ε → ∃ δ > 0, ∀ n, ‖n‖ = 1 → ‖n - n₀‖ ≤ δ → ∀ y,
+      ‖iteratedFDeriv ℝ s (fun y => K n y - K n₀ y - L (n - n₀) y) y‖ ≤ ε * ‖n - n₀‖
+
+def PhaseExpansion {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (C : ℕ → ℕ → ℝ)
+    (K : Point d → Point d → W) : Prop :=
+  (∀ n, ‖n‖ = 1 → TorusSmooth (K n)) ∧
+  (∀ k, PrimitiveVector k → ∃ β : ℕ → Point d → Point d → W,
+    (∀ i, ContDiffOn ℝ (⊤ : ℕ∞) (fun z : Point d × Point d => β i z.1 z.2) ({ω | ω ≠ 0} ×ˢ univ)) ∧
+    (∀ i ω, Periodic (β i ω)) ∧ (∀ ω, β 0 ω = K (direction k)) ∧
+    (∀ l s ω r y, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → 0 < r → r ≤ 1 / 2 →
+      ‖iteratedFDeriv ℝ s
+          (fun y => K (nearPoint (direction k) ω r) y - ∑ i ∈ Finset.range (l + 1), r ^ i • β i ω y) y‖ ≤
+        C l s * ‖lattice k‖ ^ l * r ^ (l + 1)) ∧
+    (PhaseDifferentiableAt K (direction k) ↔
+      ∃ L : Point d →ₗ[ℝ] (Point d → W), ∀ ω, ‖ω‖ = 1 → inner ℝ (direction k) ω = 0 → β 1 ω = L ω)) ∧
+  ∀ n, ‖n‖ = 1 → (∀ k, PrimitiveVector k → n ≠ direction k) → PhaseDifferentiableAt K n
+```
+
+```lean
+def KernelPhaseEstimate (ι : Type) [Fintype ι] (D m : ℕ)
+    (IsData : Domain (D + 1) → Coeff (D + 1) m → Tensor (D + 1) m → Corrector (D + 1) m →
+      BoundaryInput (D + 1) ι → (Point (D + 1) → Vec ι) → Prop) : Prop :=
+  ∃ o : ℕ → ℕ → ℕ, ∀ ell : ℝ, ∃ C : ℕ → ℕ → ℝ → ℝ, ∀ (M : ℕ → ℝ) (A : Coeff (D + 1) m) χ χstar H,
+    Elliptic ell A → SmoothCoefficients A → (∀ i, CoefficientBound i (M i) A) → HasCells A χ χstar H →
+    ∃ K : Point (D + 1) → Point (D + 1) → Vec (ι × ι),
+      ContinuousOn (fun z : Point (D + 1) × Point (D + 1) => K z.1 z.2) (Metric.sphere 0 1 ×ˢ univ) ∧
+      PhaseExpansion (fun l s => C l s (M (o l s))) K ∧
+      ∀ (Ω : Domain (D + 1)) (g : BoundaryInput (D + 1) ι) gbar, SmoothDatum g → IsData Ω A H χstar g gbar →
+        gbar =ᵐ[surface Ω] fun x => kernelMean K g (Ω.normal x) x
+```
+
+```lean
+def PointExpansion.Kernels.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → 0 < m → KernelPhaseEstimate (Fin m) D m DirichletData ∧
+    KernelPhaseEstimate (NeumannIndex (D + 1) m) D m NeumannData
+```
+
+## 48. Expansions of the layers
+
+[`PointExpansion.Layers.Stmt`](../BoundaryLayers/Statements/Main/Points.lean)
+(structure paper, Section 6, after Proposition 6.2).
+
+For fixed inputs the boundary quantities of the layers have the expansions of theorem 47, as functions of the normal. In the Dirichlet problem the quantities are the boundary flux $`n\cdot A\nabla v`$ of the layer with the boundary values $`f`$, and its mean against a second function $`f'`$. In the Neumann problem they are the tangential derivatives $`T_{ij}\cdot\nabla v(\cdot,0)`$ of the boundary values of the layer with the flux $`\sum T_{ij}\cdot\nabla g_{ij}`$, and the mean of $`v(\cdot,0)`$ against $`\sum T_{ij}\cdot\nabla g'_{ij}`$. They are defined at the good normals, and the statement gives functions of all unit vectors which are equal to them there. The means do not depend on the phase. The numbers $`M_i`$ bound the derivatives of the coefficient and of the inputs through order $`i`$.
+
+```lean
+def LayerPhaseEstimate (D m : ℕ) : Prop :=
+  ∃ o : ℕ → ℕ → ℕ, ∀ ell : ℝ, ∃ C : ℕ → ℕ → ℝ → ℝ, ∀ (M : ℕ → ℝ) (A : Coeff (D + 1) m),
+    Elliptic ell A → SmoothCoefficients A → (∀ i, CoefficientBound i (M i) A) →
+    (∀ f f' : Field (D + 1) m, TorusSmooth f → TorusSmooth f' →
+      (∀ i, CellJetBound i (M i) f ∧ CellJetBound i (M i) f') →
+      ∃ (K : Point (D + 1) → Field (D + 1) m) (h : Point (D + 1) → ℝ),
+        PhaseExpansion (fun l s => C l s (M (o l s))) K ∧
+        PhaseExpansion (fun l s => C l s (M (o l s))) (fun n (_ : Point (D + 1)) => h n) ∧
+        ∀ n v, Diophantine n → DirichletLift A n f v → K n = traceFlux A n v ∧
+          h n = average fun θ => inner ℝ (f' θ) (traceFlux A n v θ)) ∧
+    ∀ g g' : Fin (D + 1) → Fin (D + 1) → Field (D + 1) m,
+      (∀ i j, TorusSmooth (g i j)) → (∀ i j, TorusSmooth (g' i j)) →
+      (∀ a i j, CellJetBound a (M a) (g i j) ∧ CellJetBound a (M a) (g' i j)) →
+      ∃ (K : Point (D + 1) → Point (D + 1) → Vec (NeumannIndex (D + 1) m)) (h : Point (D + 1) → ℝ),
+        PhaseExpansion (fun l s => C l s (M (o l s))) K ∧
+        PhaseExpansion (fun l s => C l s (M (o l s))) (fun n (_ : Point (D + 1)) => h n) ∧
+        ∀ n v, Diophantine n → NeumannLift A n (liftTangentDatum n g) v → K n = traceTangents n v ∧
+          h n = average fun θ => inner ℝ (liftTangentDatum n g' θ) (v (θ, 0))
+```
+
+```lean
+def PointExpansion.Layers.Stmt : Prop :=
+  ∀ D m : ℕ, 1 ≤ D → LayerPhaseEstimate D m
+```
+
+## 49. A laminate: the Dirichlet datum
+
+[`Laminate.Dirichlet.Stmt`](../BoundaryLayers/Statements/Main/Points.lean)
+(structure paper, Section 8, *A laminate*).
+
+Let $`\Omega`$ be the unit ball in dimension $`d\ge2`$, $`m=1`$ and $`0\lt\vert\eta\vert\lt1`$. Consider the coefficient $`(1+\eta\cos(2\pi y_1))I`$ and the Dirichlet datum $`\sin(2\pi y_1)`$. Put $`\bar a=\sqrt{1-\eta^2}`$, which is the first entry of the homogenized matrix, and let $`\rho(x)=\vert x-x_1e_1\vert`$. The continuous representative of the homogenized datum satisfies
+
+```math
+\Big\vert\bar g(x)-\frac{1-\bar a}{\eta\sqrt{\bar a}}\rho(x)\Big\vert\le C\rho(x)^2\qquad\text{for }x\in\partial\Omega,\quad x_1\gt0 ,
+```
+
+with a constant $`C`$ which depends on $`d`$ and $`\eta`$. So $`\bar g`$ has a cone at $`e_1`$. The statement contains the existence of the domain, the correctors and the homogenized datum. Theorem 14 concerns the same example with $`\eta=1/50`$.
+
+```lean
+def laminate (d : ℕ) (hd : 2 ≤ d) (η : ℝ) : Coeff d 1 :=
+  denseCoefficient (fun y => Real.cos (2 * Real.pi * y ⟨0, by omega⟩)) η
+
+def axisDistance {d : ℕ} (hd : 2 ≤ d) (x : Point d) : ℝ := ‖x - x ⟨0, by omega⟩ • basis ⟨0, by omega⟩‖
+```
+
+```lean
+def Laminate.Dirichlet.Stmt : Prop :=
+  ∀ (d : ℕ) (hd : 2 ≤ d) (η : ℝ), 0 < |η| → |η| < 1 → (∃ Ω : Domain d, Ω.interior = Metric.ball 0 1) ∧
+    (∃ ell, Elliptic ell (laminate d hd η)) ∧ SmoothCoefficients (laminate d hd η) ∧ SmoothDatum (kinkDirichlet d hd) ∧
+    ∃ χ χstar H, HasCells (laminate d hd η) χ χstar H ∧ ∀ Ω : Domain d, Ω.interior = Metric.ball 0 1 →
+      ∃ gbar v, DirichletData Ω (laminate d hd η) H χstar (kinkDirichlet d hd) gbar ∧ ContinuousDatum Ω gbar v ∧
+        ∃ C, ∀ x ∈ boundary Ω, 0 < x ⟨0, by omega⟩ →
+          |v x 0 - (1 - √(1 - η ^ 2)) / (η * √√(1 - η ^ 2)) * axisDistance hd x| ≤ C * axisDistance hd x ^ 2
+```
+
+## 50. A laminate: the Neumann data
+
+[`Laminate.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Points.lean)
+(structure paper, Section 8, *A laminate*).
+
+For the same domain and coefficient let $`g_{12}=\sin(2\pi y_1)`$ be the only nonzero entry of the Neumann data. With $`\bar a`$ and $`\rho(x)`$ as in theorem 49, the homogenized data satisfy for $`x\in\partial\Omega`$, $`x_1\gt0`$
+
+```math
+\bar g_{1k}(x)=-\frac{\eta}{2\sqrt{\bar a}}\frac{x_2x_k}{\rho(x)}+O(\rho(x)^2)\quad(k\ge2),\qquad
+\sum_{i,l}T_{il}\cdot\nabla\bar g_{il}(x)=-\frac{\eta(d-1)}{2\sqrt{\bar a}}\frac{x_2}{\rho(x)}+O(\rho(x)) ,
+```
+
+and all other entries of $`\bar g`$ are $`O(\rho(x)^2)`$. The homogenized Neumann datum on the right is the function $`h`$ in `WeakTangentialDatum`. It is defined almost everywhere, and its formula holds almost everywhere. By this formula it has no limit at $`e_1`$.
+
+```lean
+def Laminate.Neumann.Stmt : Prop :=
+  ∀ (d : ℕ) (hd : 2 ≤ d) (η : ℝ), 0 < |η| → |η| < 1 → (∃ Ω : Domain d, Ω.interior = Metric.ball 0 1) ∧
+    (∃ ell, Elliptic ell (laminate d hd η)) ∧ SmoothCoefficients (laminate d hd η) ∧ SmoothDatum (kinkNeumann d hd) ∧
+    ∃ χ χstar H, HasCells (laminate d hd η) χ χstar H ∧ ∀ Ω : Domain d, Ω.interior = Metric.ball 0 1 →
+      ∃ gbar v h, NeumannData Ω (laminate d hd η) H χstar (kinkNeumann d hd) gbar ∧ ContinuousDatum Ω gbar v ∧
+        WeakTangentialDatum Ω gbar h ∧
+        ∃ C, (∀ x ∈ boundary Ω, 0 < x ⟨0, by omega⟩ → ∀ l k,
+          |v x (l, k, 0) + (if l = ⟨0, by omega⟩ ∧ k ≠ ⟨0, by omega⟩ then
+            η / (2 * √√(1 - η ^ 2)) * (x ⟨1, by omega⟩ * x k / axisDistance hd x) else 0)| ≤
+              C * axisDistance hd x ^ 2) ∧
+          ∀ᵐ x ∂surface Ω, 0 < x ⟨0, by omega⟩ →
+            |h x 0 + η * (d - 1) / (2 * √√(1 - η ^ 2)) * (x ⟨1, by omega⟩ / axisDistance hd x)| ≤
+              C * axisDistance hd x
 ```

@@ -4,13 +4,14 @@ version: "v0.4"
 project:
   name: "Boundary layers in periodic homogenization"
   description: >-
-    A Lean 4 / Mathlib formalization of the main theorems of five papers on elliptic systems with periodic
+    A Lean 4 / Mathlib formalization of the main theorems of six papers on elliptic systems with periodic
     coefficients and oscillating boundary data in dimension d >= 2, in smooth uniformly convex domains or, for the fifth paper, in smooth bounded domains: Armstrong,
     Kuusi, Mourrat and Prange (AKMP, arXiv:1607.06716), and Shen and Zhuge (SZ16, arXiv:1610.05273, and SZ17,
     arXiv:1707.03160). It proves the homogenization of the Dirichlet and Neumann problems with convergence rates, a
     higher-order rate for the Neumann problem, and the W^{1,p} regularity of the homogenized boundary data and Hoelder regularity of their representatives.
     The fourth paper is a short note in this repository, Homogenized boundary data are Lipschitz: the data are in W^{1,infinity}, and an example shows that in general they are not C^1.
     The fifth paper is in this repository as well, Boundary layers to all orders in periodic homogenization: an expansion of the solution of the Dirichlet problem and of its derivatives, up to the boundary and to every order.
+    The sixth paper, The structure of homogenized boundary data in this repository, shows that the homogenized data are the mean of the given data against a kernel which is a smooth function of the normal plus a series of conical terms at the rational directions. It contains the Besov and Sobolev regularity of the homogenized data, their expansions at single points, a formula for the cones, and examples.
   authors:
     - "Scott Armstrong"
   responsible_maintainers:
@@ -66,6 +67,13 @@ sources:
     relationship: "formalizes"
     note: "The paper has no author line. See the statement on the use of AI. The differences between the formal statements and those of the paper are listed in lean/docs/differences.md. Independent AI reviewers examined the text."
     license: "all rights reserved; not covered by the Apache-2.0 license of the code"
+  - title: "The structure of homogenized boundary data"
+    authors: ["not listed; see the statement on the use of AI"]
+    type: "article"
+    location: "paper/homogenized-boundary-data-structure.pdf, Theorems 1.1 to 1.6 and 7.1, Propositions 6.2, 7.2 and 9.3, and Section 8"
+    relationship: "formalizes"
+    note: "The paper has no author line. See the statement on the use of AI. The differences between the formal statements and those of the paper are listed in lean/docs/differences.md. Independent AI reviewers examined the text."
+    license: "all rights reserved; not covered by the Apache-2.0 license of the code"
 
 related_formalizations:
   - id: "https://github.com/scottnarmstrong/KAM-dev"
@@ -74,8 +82,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete for the twenty-seven library theorems and their twenty-seven comparator solution wrappers. The counts exclude
-    twenty-seven intentional sorry declarations in the Challenge files. The background results used are proved as well.
+    Complete for the fifty library theorems and their fifty comparator solution wrappers. The counts exclude
+    fifty intentional sorry declarations in the Challenge files. The background results used are proved as well.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -242,6 +250,144 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/Comparator/Expansion/comparator.json"
       literature_dependencies: []
+    - declaration: "BoundaryLayers.Structure.Dirichlet.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Structure.Neumann.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Regularity.Dirichlet.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Regularity.Neumann.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Regularity.Jumps.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Regularity.Differentiable.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Regularity.Sharp.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Regularity.NoKink.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Regularity.Principal.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.ConeData.Dirichlet.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.ConeData.Neumann.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.SymbolScalar.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.PointExpansion.Rational.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.PointExpansion.Diophantine.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.PointExpansion.Measure.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.KinksEverywhere.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.ConeFormula.Dirichlet.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/LayerTheorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.ConeFormula.Neumann.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/LayerTheorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.ConeTrace.Neumann.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/LayerTheorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.PointExpansion.Kernels.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/LayerTheorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.PointExpansion.Layers.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/LayerTheorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Laminate.Dirichlet.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/LayerTheorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayers.Laminate.Neumann.proof"
+      file: "lean/BoundaryLayers/Proofs/Regularity/LayerTheorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
     - declaration: "BoundaryLayersComparator.AKMP.Theorem11.proof"
       file: "lean/Comparator/AKMP/Solution.lean"
       sorry_count: 0
@@ -404,6 +550,144 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/Comparator/Expansion/comparator.json"
       literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Structure.Dirichlet.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Structure.Neumann.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Regularity.Dirichlet.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Regularity.Neumann.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Regularity.Jumps.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Regularity.Differentiable.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Regularity.Sharp.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Regularity.NoKink.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Regularity.Principal.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.ConeData.Dirichlet.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.ConeData.Neumann.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.SymbolScalar.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.PointExpansion.Rational.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.PointExpansion.Diophantine.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.PointExpansion.Measure.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.KinksEverywhere.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.ConeFormula.Dirichlet.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.ConeFormula.Neumann.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.ConeTrace.Neumann.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.PointExpansion.Kernels.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.PointExpansion.Layers.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Laminate.Dirichlet.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
+    - declaration: "BoundaryLayersComparator.Laminate.Neumann.proof"
+      file: "lean/Comparator/Structure/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Structure/comparator.json"
+      literature_dependencies: []
 
 automation:
   methods:
@@ -416,16 +700,16 @@ automation:
       framework: "Codex and Claude Code, directed by Scott Armstrong."
       tool_setup: >-
         Lean 4.35.0-rc2 and Mathlib. The statements of the main theorems and their definitions were fixed first, and
-        kept fixed while the proofs were written. For the 383 background theorems, stating, checking and proving
-        were assigned to separate agents. Three main statements of the expansion were made stronger after their first proof, and one, Theorem 1.1 in a single statement, was added.
+        kept fixed while the proofs were written. For the 440 background theorems, stating, checking and proving
+        were assigned to separate agents. Three main statements of the expansion were made stronger after their first proof, and one, Theorem 1.1 in a single statement, was added. Some main statements of the paper on the structure of the data were made stronger after their first proof as well.
       cost:
         spend_usd: "not separately tracked (subscription-based usage)"
   notes: >-
-    The formalization was directed by Scott Armstrong, an author of AKMP. GPT-6.2 Sol wrote the Lean proofs for the first four papers, and Claude Sonnet 5.6 and Claude Opus 5.6 those for the expansion. GPT-6.3 Astra found both theorems of the note, and their first proof. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note. GPT-6.3 Astra also found the expansion and its proof. Claude Opus 5.6 organized the work and wrote the note, the paper on the expansion and the texts. The other authors of the first three papers were not involved. Every library and comparator solution proof is checked by the Lean kernel.
+    The formalization was directed by Scott Armstrong, an author of AKMP. GPT-6.2 Sol wrote the Lean proofs for the first four papers, Claude Sonnet 5.6 and Claude Opus 5.6 those for the expansion, and agents based on GPT-6.2 Sol and Claude Sonnet 5.6 those for the paper on the structure of the data. GPT-6.3 Astra found both theorems of the note, and their first proof. An agent based on Claude Opus 5.6, which refereed this proof, sketched a shorter one, and agents based on GPT-6.2 Sol worked it out; it is the proof in the note. GPT-6.3 Astra also found the expansion and its proof, and the theorems of the sixth paper and their proofs. Claude Opus 5.6 organized the work and wrote the note, the papers on the expansion and on the structure of the data, and the texts. The other authors of the first three papers were not involved. Every library and comparator solution proof is checked by the Lean kernel.
 
 fidelity:
   divergences: >-
-    See lean/docs/differences.md, which has a separate section for the expansion. In the other main results: the tangent half-space lies on the inner side of the tangent
+    See lean/docs/differences.md, which has separate sections for the expansion and for the structure of the data. In the results of the first four papers: the tangent half-space lies on the inner side of the tangent
     plane; ellipticity is assumed for the tensor of the operator; the matrix factors in the formulas for the homogenized
     data stand in the order which the derivation gives; the domain has positive curvature; the constants may depend on
     the domain; the Neumann loads without derivatives have their mean subtracted or satisfy the compatibility condition; for d = 2 the
@@ -435,7 +719,7 @@ fidelity:
 review:
   status: "ai-reviewed"
   notes: >-
-    The kernel checks the formal proofs. AI agents who had not written the formal statements compared them clause by clause with the mathematical statements. Independent AI reviewers also examined the mathematical argument in the note and the paper on the expansion.
+    The kernel checks the formal proofs. AI agents who had not written the formal statements compared them clause by clause with the mathematical statements. Independent AI reviewers also examined the mathematical argument in the note and in the papers on the expansion and on the structure of the data.
 
 alignment:
   namespace: "BoundaryLayers"
@@ -548,6 +832,98 @@ alignment:
     - source: "Expansion paper, Proposition 1.4 (ii) (no rate)"
       lean: "BoundaryLayers.Expansion.FlatNoRate.Stmt"
       module: "BoundaryLayers.Statements.Main.Expansion"
+      status: "proved"
+    - source: "Structure paper, Theorem 1.1 (the kernel of the homogenized Dirichlet data)"
+      lean: "BoundaryLayers.Structure.Dirichlet.Stmt"
+      module: "BoundaryLayers.Statements.Main.Structure"
+      status: "proved"
+    - source: "Structure paper, Theorem 1.1 (the kernel of the homogenized Neumann data)"
+      lean: "BoundaryLayers.Structure.Neumann.Stmt"
+      module: "BoundaryLayers.Statements.Main.Structure"
+      status: "proved"
+    - source: "Structure paper, Theorem 1.2 and the estimate after it (Besov, Sobolev and weak Lebesgue spaces, Dirichlet data)"
+      lean: "BoundaryLayers.Regularity.Dirichlet.Stmt"
+      module: "BoundaryLayers.Statements.Main.Structure"
+      status: "proved"
+    - source: "Structure paper, Theorem 1.2 and the estimate after it (Besov, Sobolev and weak Lebesgue spaces, Neumann data)"
+      lean: "BoundaryLayers.Regularity.Neumann.Stmt"
+      module: "BoundaryLayers.Statements.Main.Structure"
+      status: "proved"
+    - source: "Structure paper, Section 1.3 (the derivative and its jumps for d = 2)"
+      lean: "BoundaryLayers.Regularity.Jumps.Stmt"
+      module: "BoundaryLayers.Statements.Main.Structure"
+      status: "proved"
+    - source: "Structure paper, Theorem 1.3 and Proposition 9.3 (the effect of one kink)"
+      lean: "BoundaryLayers.Regularity.Sharp.Stmt"
+      module: "BoundaryLayers.Statements.Main.Structure"
+      status: "proved"
+    - source: "Structure paper, Theorem 1.3 and Proposition 9.3 (the data without kinks)"
+      lean: "BoundaryLayers.Regularity.NoKink.Stmt"
+      module: "BoundaryLayers.Statements.Main.Structure"
+      status: "proved"
+    - source: "Structure paper, Section 1.2 (differentiability at irrational normals)"
+      lean: "BoundaryLayers.Regularity.Differentiable.Stmt"
+      module: "BoundaryLayers.Statements.Main.Structure"
+      status: "proved"
+    - source: "Structure paper, Proposition 9.3 (the derivatives of order d)"
+      lean: "BoundaryLayers.Regularity.Principal.Stmt"
+      module: "BoundaryLayers.Statements.Main.Principal"
+      status: "proved"
+    - source: "Structure paper, Proposition 6.2 (expansions at rational normals)"
+      lean: "BoundaryLayers.PointExpansion.Rational.Stmt"
+      module: "BoundaryLayers.Statements.Main.Points"
+      status: "proved"
+    - source: "Structure paper, Theorem 1.4 (expansions at Diophantine normals)"
+      lean: "BoundaryLayers.PointExpansion.Diophantine.Stmt"
+      module: "BoundaryLayers.Statements.Main.Points"
+      status: "proved"
+    - source: "Structure paper, Section 1.4 (almost every normal is Diophantine)"
+      lean: "BoundaryLayers.PointExpansion.Measure.Stmt"
+      module: "BoundaryLayers.Statements.Main.Points"
+      status: "proved"
+    - source: "Structure paper, Theorem 7.1 (the cone formula, Dirichlet problem)"
+      lean: "BoundaryLayers.ConeFormula.Dirichlet.Stmt"
+      module: "BoundaryLayers.Statements.Main.Cones"
+      status: "proved"
+    - source: "Structure paper, Theorem 7.1 (the cone formula, Neumann problem)"
+      lean: "BoundaryLayers.ConeFormula.Neumann.Stmt"
+      module: "BoundaryLayers.Statements.Main.Cones"
+      status: "proved"
+    - source: "Structure paper, Theorem 1.5 (the cones of the homogenized Dirichlet data)"
+      lean: "BoundaryLayers.ConeData.Dirichlet.Stmt"
+      module: "BoundaryLayers.Statements.Main.Cones"
+      status: "proved"
+    - source: "Structure paper, Section 7, (7.6) (the cones of the homogenized Neumann data)"
+      lean: "BoundaryLayers.ConeData.Neumann.Stmt"
+      module: "BoundaryLayers.Statements.Main.Cones"
+      status: "proved"
+    - source: "Structure paper, Section 1.5, (1.16) (the Dirichlet-to-Neumann matrix of a scalar symmetric operator)"
+      lean: "BoundaryLayers.SymbolScalar.Stmt"
+      module: "BoundaryLayers.Statements.Main.Cones"
+      status: "proved"
+    - source: "Structure paper, Theorem 1.6 (kinks at every rational normal)"
+      lean: "BoundaryLayers.KinksEverywhere.Stmt"
+      module: "BoundaryLayers.Statements.Main.Points"
+      status: "proved"
+    - source: "Structure paper, Proposition 7.2 (the boundary values in the Neumann problem near a rational direction)"
+      lean: "BoundaryLayers.ConeTrace.Neumann.Stmt"
+      module: "BoundaryLayers.Statements.Main.Cones"
+      status: "proved"
+    - source: "Structure paper, Section 6, after Proposition 6.2 (expansions of the kernels)"
+      lean: "BoundaryLayers.PointExpansion.Kernels.Stmt"
+      module: "BoundaryLayers.Statements.Main.Points"
+      status: "proved"
+    - source: "Structure paper, Section 6, after Proposition 6.2 (expansions of the layers)"
+      lean: "BoundaryLayers.PointExpansion.Layers.Stmt"
+      module: "BoundaryLayers.Statements.Main.Points"
+      status: "proved"
+    - source: "Structure paper, Section 8 (a laminate, Dirichlet data)"
+      lean: "BoundaryLayers.Laminate.Dirichlet.Stmt"
+      module: "BoundaryLayers.Statements.Main.Points"
+      status: "proved"
+    - source: "Structure paper, Section 8 (a laminate, Neumann data)"
+      lean: "BoundaryLayers.Laminate.Neumann.Stmt"
+      module: "BoundaryLayers.Statements.Main.Points"
       status: "proved"
 
 acknowledgements: >-

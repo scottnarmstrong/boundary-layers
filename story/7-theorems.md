@@ -1,8 +1,8 @@
 # Step 7. The theorems
 
-[Overview](../README.md) · [← Step 6](6-rates.md)
+[Overview](../README.md) · [← Step 6](6-rates.md) · [Step 8 →](8-cones.md)
 
-This page summarizes the theorems which are proved in Lean, in the usual notation. The page [Theorems](../lean/docs/theorems.md) contains the complete statements, with links to the twenty-seven formal statements. The page [Lean formalization](../lean/README.md) also links to their proofs. The expansion in the layer is not treated in this guide. Its theorem is on the [front page](../README.md#the-expansion-in-the-layer), and the proof is in the [paper](../paper/boundary-layers-to-all-orders.pdf).
+This page summarizes the theorems which are proved in Lean, in the usual notation. The page [Theorems](../lean/docs/theorems.md) contains the complete statements, with links to the fifty formal statements. The page [Lean formalization](../lean/README.md) also links to their proofs. The expansion in the layer is not treated in this guide. Its theorem is on the [front page](../README.md#the-solution-in-the-layer), and the proof is in the [paper](../paper/boundary-layers-to-all-orders.pdf).
 
 ## The setting
 
@@ -86,6 +86,26 @@ The constant $C$ depends on $d$, $m$, $\lambda$, $\Omega$ and a bound for the de
 
 In the Neumann problem these are statements about the functions $\bar g_{ij}$, not about the flux, which contains their derivatives. The proof of the last two theorems is in [the note](../paper/homogenized-boundary-data.pdf). The convergence theorems do not use them.
 
+## The structure of the homogenized data
+
+These are the main theorems of [*The structure of homogenized boundary data*](../paper/homogenized-boundary-data-structure.pdf). They hold for $d\geq2$ and for both problems. Let $D=d-1$ be the dimension of the boundary. For a primitive lattice vector $k$ let $\nu=k/\vert k\vert$, and near $\nu$ write $n=\sqrt{1-\rho^2} \nu+\rho \omega$ with a unit vector $\omega$ orthogonal to $\nu$. [Step 8](8-cones.md) explains the proof.
+
+**The structure.** The homogenized data are given by a kernel, $\bar g(x)=\int_{\mathbb T^d}K(n(x),y) g(x,y) dy$, and
+
+$$K(n)=K_0(n)+\sum_\nu\rho_\nu B_\nu(\rho_\nu,\omega_\nu) .$$
+
+The functions $K_0$ and $B_\nu$ are smooth. All derivatives of $B_\nu$ decrease faster than every power of $\vert k\vert$.
+
+**The regularity.** For $1\leq p\lt\infty$ the function $\bar g$ is in $W^{s,p}(\partial\Omega)$ for every $s\lt1+\frac Dp$. For $1\leq p\leq\infty$ it is in the Besov space $B^s_{p,\infty}(\partial\Omega)$ with $s=1+\frac Dp$. If $1\leq j\leq d-1$, then the derivatives of order $j$ are functions, which are bounded for $j=1$ and in weak $L^{D/(j-1)}$ for $j\geq2$. For $d\geq3$ the derivatives of order $d$ are a function plus point masses and principal values at the rational points. For $d=2$ the first derivative is a Lipschitz function plus a series of jumps.
+
+**One kink.** If $\bar g$ is not differentiable at one point, then it is not in $W^{s,p}(\partial\Omega)$ for $s=1+\frac Dp$, for any $p\lt\infty$. If it is differentiable at every point, then it is in $C^{1,1}$, and in $W^{s,p}(\partial\Omega)$ for $s\lt2+\frac Dp$. It is always differentiable at the points with an irrational normal.
+
+**Single points.** At a point with a rational normal $\bar g$ has an expansion of every order in powers of $\rho$, with coefficients which are smooth functions of $\omega$. At a point with a Diophantine normal it has a Taylor expansion of every order. This is the case at almost every point of the boundary. Outside of a set of arbitrarily small measure $\bar g$ agrees with a smooth function.
+
+**The cone formula.** The term of first order at a rational normal is a linear function of $\omega$ plus an energy: the pairing of two solutions of the homogenized equation in the half-space. Their boundary values are the limits of the layer at $\nu$, for the given problem and for the adjoint one. All terms are explicit. For a laminate they can be computed by hand.
+
+**Kinks at every rational normal.** Let $a$ be a smooth periodic function all of whose Fourier coefficients $a_k$ with $k\neq0$ are different from zero. On the unit ball there are smooth data for which the homogenized data of both problems have a kink at every rational normal, if the coefficients are $1+\eta a(y)$ and $\eta$ is small, except for countably many values of $\eta$.
+
 ---
 
-[← Step 6](6-rates.md) · [Overview](../README.md)
+[← Step 6](6-rates.md) · [Overview](../README.md) · [Step 8: The cones →](8-cones.md)

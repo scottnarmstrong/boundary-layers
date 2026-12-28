@@ -6,7 +6,7 @@ The correspondence below was made by reading the mathematical texts and the Lean
 
 ## By paper
 
-This section concerns AKMP, SZ16 and SZ17; the note and the expansion have their own sections at the end. The numbers are those of the arXiv versions listed in [Sources](sources.md). The Lean setting uses smooth periodic coefficients and smooth bounded uniformly convex domains, with a quantitative supporting-plane inequality in place of ordinary strict convexity. The outward normal and inward depth conventions apply throughout. Some entries give only the part of a paper result needed in the proof. Section references refer to [the proof](proof.md).
+This section concerns AKMP, SZ16 and SZ17; the note, the expansion paper and the structure paper have their own sections at the end. The numbers are those of the arXiv versions listed in [Sources](sources.md). The Lean setting uses smooth periodic coefficients and smooth bounded uniformly convex domains, with a quantitative supporting-plane inequality in place of ordinary strict convexity. The outward normal and inward depth conventions apply throughout. Some entries give only the part of a paper result needed in the proof. Section references refer to [the proof](proof.md).
 
 | Paper and result | Lean statement | Comparison |
 |---|---|---|
@@ -505,3 +505,98 @@ Some of the known facts in Section 4.3 were already part of the library: in (I) 
 | §8.2, Lemma 8.2 | [`Expansion.Residual.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | The equation for the expansion without its last cell function. |
 | §8.3 | [`Expansion.DomainEnergy.Stmt`](../BoundaryLayers/Statements/Expansion/Domain.lean) | Energy inequality for functions with zero boundary values, and the estimates which follow from it. |
 | §8.3 | [`Expansion.Restriction.Stmt`](../BoundaryLayers/Statements/Expansion/Induction.lean) | The functions up to order $`J`$ do not depend on the pieces of higher order. |
+
+## The structure paper
+
+The numbers are those of [The structure of homogenized boundary data](../../paper/homogenized-boundary-data-structure.pdf). The domains, coefficients and homogenized data are those of the first three papers. The comparison of this section was made by reading the paper and the Lean statements, as above. See [the main theorems](theorems.md) and [the differences](differences.md).
+
+| Paper and result | Lean statement | Comparison |
+|---|---|---|
+| The homogenized data, (1.5), (2.5) and (2.6) | [`DirichletData`, `NeumannData`](../BoundaryLayers/Defs/Main/Layers.lean) (definitions) | The data are defined by the formulas with adjoint layers. The representation (1.5) by the kernel is part of `Structure.Dirichlet.Stmt` and `Structure.Neumann.Stmt`. |
+| Theorem 1.1 | [`Structure.Dirichlet.Stmt`<br>`Structure.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean) | The whole theorem. The norms of $`H^s(\mathbb T^d)`$ are replaced by bounds for all derivatives in the normal and the phase together, and the sum over $`\nu`$ by a bound for each term with every power of the height. |
+| Section 1.2, after Theorem 1.1 | [`Regularity.Differentiable.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean) | Differentiability at every point with irrational normal, for both problems. |
+| Theorem 1.2 | [`Regularity.Dirichlet.Stmt`<br>`Regularity.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean) | The same exponents and the same norms of the datum, in local coordinates with a cutoff function. The third part of the statement is the estimate in weak $`L^{D/(j-1)}`$ for the derivatives of order $`2\le j\le D`$, which follows Theorem 1.2 in the paper. |
+| Section 1.3, the case $`d=2`$ | [`Regularity.Jumps.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean) | The derivative is written as a Lipschitz function plus a series of jumps. This contains the bounded variation and the formula for the second derivative. |
+| Theorem 1.3, first part, and the statement for $`B^{1+D/p}_{p,q}`$ | [`Regularity.Sharp.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean) | Stated for every cutoff function which is not zero at the kink. The third part is the last sentence of Proposition 9.3. |
+| Theorem 1.3, second part, and the two estimates after it | [`Regularity.NoKink.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean) | The paper assumes that there is no kink at all. In Lean it is enough that the function with the cutoff is differentiable. |
+| Section 1.4, the measure after (1.10) | [`PointExpansion.Measure.Stmt`](../BoundaryLayers/Statements/Main/Points.lean) | The same estimate and its consequence for almost every point. |
+| Theorem 1.4, with (1.12) and (1.13) | [`PointExpansion.Diophantine.Stmt`](../BoundaryLayers/Statements/Main/Points.lean) | One smooth function for all orders and all points of $`\mathcal E_{\kappa,\sigma}`$. The estimate (1.11) has the norm of $`g(x,\cdot)`$ in $`L^2`$ at the same point $`x`$. The other two are stated in local coordinates. |
+| Theorem 1.5 | [`ConeData.Dirichlet.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean) | The expansion with an error $`O(r^2)`$ for all $`0\lt r\le1/2`$, the criterion for a kink, and the criterion for scalar symmetric equations. The mean energy is that of the solution of the homogenized equation. |
+| (1.16) | [`SymbolScalar.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean) | The Dirichlet-to-Neumann matrix of a scalar symmetric operator, for orthogonal unit vectors $`n`$, $`\xi`$. |
+| Theorem 1.6 | [`KinksEverywhere.Stmt`](../BoundaryLayers/Statements/Main/Points.lean) | With any bound $`S`$ for $`\vert a\vert`$ in place of the maximum. One countable set for both problems. The discontinuity holds for every choice of the values of the Neumann datum on a set of measure zero. |
+| Proposition 4.4 | [`RegBallPole.Stmt`](../BoundaryLayers/Statements/Regularity/Ball.lean)<br>[`RegSlowBlock.Stmt`](../BoundaryLayers/Statements/Regularity/Tail.lean) | Two background statements. The first one contains the smoothness in polar coordinates, with bounds which are powers of $`R`$, and the values at $`\rho=0`$. The second one identifies the coefficients in (4.10), with constants which depend on $`R`$ in an unspecified way. The proposition follows from both by Taylor's formula. This step is not formal. |
+| Proposition 6.2, homogenized data | [`PointExpansion.Rational.Stmt`](../BoundaryLayers/Statements/Main/Points.lean) | For both problems, with the same dependence on the height, on $`r`$ and on the datum, in local coordinates. The irrational normals are in `Regularity.Differentiable.Stmt`. |
+| Section 6, after Proposition 6.2, kernels | [`PointExpansion.Kernels.Stmt`](../BoundaryLayers/Statements/Main/Points.lean) | With bounds for all derivatives in $`y`$ in place of the norms of $`H^s`$, and with differentiability at the irrational normals in the same sense. |
+| Section 6, after Proposition 6.2, outputs and pairings | [`PointExpansion.Layers.Stmt`](../BoundaryLayers/Statements/Main/Points.lean) | The same. In the Neumann problem the output is the array of the tangential derivatives $`T_{ij}\cdot\nabla`$ of the boundary values. |
+| Theorem 7.1 | [`ConeFormula.Dirichlet.Stmt`<br>`ConeFormula.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean) | The energies are those of the solutions of the homogenized equation. The error is $`O(r^2)`$ for all $`0\lt r\le1/2`$, for the continuous extension of the means to all normals. The linear part is identified, and the energies are also written as the absolutely convergent series of the paper. |
+| Section 7, (7.6) | [`ConeData.Dirichlet.Stmt`<br>`ConeData.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean) | The cones of the homogenized data in both problems, with the factors from the formulas for $`\bar g`$. |
+| Proposition 7.2 | [`ConeTrace.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Cones.lean) | An error $`O(r)`$ in all derivatives. The layers are normalized to have mean zero on the boundary, so there is no additive constant. |
+| Section 8, *A laminate*, Dirichlet problem | [`Laminate.Dirichlet.Stmt`](../BoundaryLayers/Statements/Main/Points.lean) | The same constant. The error is $`O(\rho^2)`$ on the half sphere $`x_1\gt0`$. |
+| Section 8, *A laminate*, Neumann problem | [`Laminate.Neumann.Stmt`](../BoundaryLayers/Statements/Main/Points.lean) | All entries of the array on the half sphere $`x_1\gt0`$, and the Neumann datum almost everywhere there. |
+| Proposition 9.3 | [`Regularity.Principal.Stmt`](../BoundaryLayers/Statements/Main/Principal.lean)<br>[`Regularity.NoKink.Stmt`<br>`Regularity.Sharp.Stmt`](../BoundaryLayers/Statements/Main/Structure.lean) | The decomposition is the first statement. That the derivatives of order $`d`$ are integrable if there is no kink is the third part of the second one, with $`k=D+1`$, $`\theta=0`$, $`p=1`$. That they are not all measures if there is a kink is the third part of the last one. |
+
+### By section of the structure paper
+
+The 57 background statements of the structure paper occur once in this table. The main statements, and once more the two for Proposition 4.4, are listed above. Section numbers are those of the structure paper. The proofs also use the theorems on layers and phases which were proved for the first four papers, above all those in the parts `Lift`, `Phase` and `Trace`. Green's identity (Lemma 3.2) and the continuation of an invariant space (Lemma 3.4) have no statement of their own, see the [differences](differences.md#proofs).
+
+For three of these statements, `RegOutputs.Stmt`, `RegKernelDirichlet.Stmt` and `RegKernelNeumann.Stmt`, there is no theorem named `X.proof`. The library contains `X.of_inputs`, which proves the statement from other statements of this table. These have proofs, and `X.of_inputs` is applied to them where the statement is used.
+
+| Section | Lean statement | Role |
+|---|---|---|
+| §2, (2.5) | [`RegKernelDirichlet.Stmt`](../BoundaryLayers/Statements/Regularity/Kernel.lean) | The kernel of the Dirichlet data, for a coefficient with given bounds for all derivatives. |
+| §2, (2.6) | [`RegKernelNeumann.Stmt`](../BoundaryLayers/Statements/Regularity/Kernel.lean) | The kernel of the Neumann array. |
+| §2, (2.5); Theorem 1.1 | [`RegDirichletKernel.Stmt`](../BoundaryLayers/Statements/Regularity/Kernel.lean) | The same kernel, with constants which depend on finitely many derivatives of the coefficient. |
+| §2, (2.6); Theorem 1.1 | [`RegNeumannKernel.Stmt`](../BoundaryLayers/Statements/Regularity/Kernel.lean) | The same for the Neumann array. |
+| §3, (3.4) | [`RegLayerIdentity.Stmt`](../BoundaryLayers/Statements/Regularity/Layer.lean) | The energy of a layer with finitely many modes decreases at the rate of the dissipated energy. |
+| §3, (3.4) | [`RegLayerDissipative.Stmt`](../BoundaryLayers/Statements/Regularity/Layer.lean) | Dissipation for the potential and the flux, if no tangential frequency is small. |
+| §3 | [`RegLayerFamily.Stmt`](../BoundaryLayers/Statements/Regularity/Layer.lean) | The system of ordinary differential equations depends smoothly on the parameters, with polynomial bounds. |
+| §3, Lemma 3.1 | [`RegGraphSplit.Stmt`](../BoundaryLayers/Statements/Regularity/Abstract.lean) | The solutions which decay at $`+\infty`$ and at $`-\infty`$ are graphs, with polynomial bounds. |
+| §3, Lemma 3.1 | [`RegGraphUnique.Stmt`](../BoundaryLayers/Statements/Regularity/Abstract.lean) | Every solution which tends to zero at $`+\infty`$ is in the first graph. |
+| §3, Lemma 3.3 | [`RegContinuation.Stmt`](../BoundaryLayers/Statements/Regularity/Abstract.lean) | Continuation of the solution of a quadratic equation, with polynomial bounds for all derivatives. |
+| §4, (4.1) | [`RegLatticeSeparation.Stmt`](../BoundaryLayers/Statements/Regularity/Abstract.lean) | Distance of two rational directions, and a lower bound for the tangential frequencies of the fast modes. |
+| §4, Lemma 4.1 | [`RegGraphFamily.Stmt`](../BoundaryLayers/Statements/Regularity/Layer.lean) | The graph of the decaying solutions is smooth in the parameters, and so is its inverse, where no tangential frequency is small. |
+| §4, Lemma 4.2 | [`RegFastContinuation.Stmt`](../BoundaryLayers/Statements/Regularity/Pole.lean) | The fast solutions for a family of layers with a parameter. |
+| §4, Lemma 4.2 | [`RegFastColumns.Stmt`](../BoundaryLayers/Statements/Regularity/Pole.lean) | The fast solutions near a rational direction. Their slow fluxes are of order $`\rho`$. |
+| §4, Lemma 4.3 | [`RegSlowColumns.Stmt`](../BoundaryLayers/Statements/Regularity/Pole.lean) | One slow mode near a rational direction. |
+| §4, (4.5) | [`RegShiftedTensor.Stmt`](../BoundaryLayers/Statements/Regularity/Tail.lean) | The homogenized matrices of the cell problems with finitely many modes, and their limit. |
+| §4, (4.6) | [`RegSymbol.Stmt`](../BoundaryLayers/Statements/Regularity/Tail.lean) | The Dirichlet-to-Neumann matrix of an operator with constant coefficients: bounds, continuity in the coefficient, and the adjoint. |
+| §4, Proposition 4.4 | [`RegPoleValue.Stmt`](../BoundaryLayers/Statements/Regularity/Ball.lean) | The outputs near one rational direction are smooth in polar coordinates up to $`\rho=0`$, and their values there. |
+| §4, Proposition 4.4 | [`RegSlowBlock.Stmt`](../BoundaryLayers/Statements/Regularity/Tail.lean) | The slow block of the outputs up to $`O(\rho^2)`$. |
+| §4, Lemma 4.1 and Proposition 4.4 | [`RegBallPole.Stmt`](../BoundaryLayers/Statements/Regularity/Ball.lean) | The outputs on the whole sphere: polar coordinates near the rational directions of height at most $`R`$, ordinary smoothness elsewhere, with polynomial bounds in $`R`$. |
+| §5, (5.1) | [`RegBallBound.Stmt`](../BoundaryLayers/Statements/Regularity/Limit.lean) | Bounds for the outputs in all Sobolev norms, uniform in the normal and in the number of modes. |
+| §5, Lemma 5.1 | [`RegBallCauchy.Stmt`](../BoundaryLayers/Statements/Regularity/Limit.lean) | The outputs with $`R`$ and with more modes differ by less than every power of $`1/R`$. |
+| §5, Lemma 5.1 | [`RegBallExact.Stmt`](../BoundaryLayers/Statements/Regularity/Limit.lean) | At a good normal the limits are the outputs of the exact layer. |
+| §5, Lemma 5.2 | [`RegRationalLimit.Stmt`](../BoundaryLayers/Statements/Regularity/Tail.lean) | At a rational direction the tails and the currents with finitely many modes converge to those of the exact layers. |
+| §5, Lemma 5.2 | [`RegRationalLayer.Stmt`](../BoundaryLayers/Statements/Regularity/Cones.lean) | Existence and uniqueness of the limit and of the current at a rational direction. |
+| §6, Lemma 6.1, Step 1 | [`RegInterpolation.Stmt`](../BoundaryLayers/Statements/Regularity/Abstract.lean) | A very small function with polynomial bounds for all derivatives has very small derivatives. |
+| §6, Lemma 6.1 | [`RegSeries.Stmt`](../BoundaryLayers/Statements/Regularity/Series.lean) | The limit is a smooth function plus a rapidly convergent series of conical terms. |
+| §6, Lemma 6.1 | [`RegSeriesSlope.Stmt`](../BoundaryLayers/Statements/Regularity/Series.lean) | The coefficient of $`\rho`$ of the limit is the limit of the coefficients. |
+| §6, proof of Theorem 1.1 | [`RegOutputs.Stmt`](../BoundaryLayers/Statements/Regularity/Outputs.lean) | The outputs of both problems are such series, in every Sobolev norm of the phase. |
+| §6, proof of Theorem 1.1 | [`RegSynthesis.Stmt`](../BoundaryLayers/Statements/Regularity/Kernel.lean) | From Fourier coefficients to functions of the phase. |
+| §6, proof of Theorem 1.1 | [`RegKernelAlgebra.Stmt`](../BoundaryLayers/Statements/Regularity/Kernel.lean) | Sums of kernels, and products with smooth functions. |
+| §6, Proposition 6.2 | [`RegKernelExpansion.Stmt`](../BoundaryLayers/Statements/Regularity/Cones.lean) | Expansions of a kernel at every rational direction, and Taylor expansions at every normal which is badly approximated by rational ones. |
+| §6, Proposition 6.2 | [`RegPointRational.Stmt`](../BoundaryLayers/Statements/Regularity/Point.lean) | Expansions of the homogenized data at a point with rational normal, without uniform constants. |
+| §6, Proposition 6.2 | [`RegPhaseExpansion.Stmt`](../BoundaryLayers/Statements/Regularity/Phase.lean) | Expansions of a kernel with all derivatives in the phase. |
+| §7, Theorem 7.1 | [`RegBallSlopeDirichlet.Stmt`](../BoundaryLayers/Statements/Regularity/Tail.lean) | The coefficient of $`\rho`$ of the boundary flux with finitely many modes. |
+| §7, Theorem 7.1 | [`RegBallSlopeNeumann.Stmt`](../BoundaryLayers/Statements/Regularity/Tail.lean) | The same for the boundary values in the Neumann problem. |
+| §7, (7.3) | [`RegSlowSolution.Stmt`](../BoundaryLayers/Statements/Regularity/Cones.lean) | The slowly varying solutions of the homogenized equation: existence, uniqueness, and their energies as series. |
+| §7, Theorem 7.1 | [`RegConeDirichlet.Stmt`](../BoundaryLayers/Statements/Regularity/Cones.lean) | The cone formula in the Dirichlet problem, with the series for the energy and some linear part. |
+| §7, Theorem 7.1 | [`RegConeNeumann.Stmt`](../BoundaryLayers/Statements/Regularity/Cones.lean) | The same in the Neumann problem. |
+| §8, Lemma 8.1 | [`RegCellAnalytic.Stmt`](../BoundaryLayers/Statements/Regularity/Analytic.lean) | The correctors, the homogenized matrix and the potentials of the flux are analytic in $`\eta`$. |
+| §8, Lemma 8.1 | [`RegTailAnalytic.Stmt`](../BoundaryLayers/Statements/Regularity/Analytic.lean) | The tails and the currents at a rational direction are analytic, if the inputs are. |
+| §9 | [`RegCharts.Stmt`](../BoundaryLayers/Statements/Regularity/Charts.lean) | Local coordinates of the boundary, differentiability in them, and uniqueness of the continuous representative. |
+| §9, (9.1) | [`RegLocalForm.Stmt`](../BoundaryLayers/Statements/Regularity/Kernel.lean) | The data in local coordinates are a smooth function plus a series of cones, with bounds which are linear in the datum. |
+| §6, (6.2); §9, Lemma 9.1 | [`RegConeDerivatives.Stmt`](../BoundaryLayers/Statements/Regularity/Abstract.lean) | The derivatives of one cone, and its Lipschitz constant. |
+| §9, Lemma 9.1 | [`RegConeWeak.Stmt`](../BoundaryLayers/Statements/Regularity/Abstract.lean) | The derivatives of one cone through order $`D`$ are the weak derivatives. |
+| §9, Lemma 9.2 | [`RegPowerBesov.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | A function with one singular point, whose derivatives have the bounds of a homogeneous function, in Besov spaces. |
+| §9, Lemma 9.2 | [`RegPowerSobolev.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | The same in Sobolev spaces. |
+| §9 | [`RegSobolevSum.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | Series in $`W^{k+\theta,p}`$. |
+| §9 | [`RegSpaceLipschitz.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | A series of cones is Lipschitz, and its points of differentiability. |
+| §9, Theorem 1.2 | [`RegSpaceBesov.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | A series of cones in $`B^{1+D/p}_{p,\infty}`$. |
+| §9, Theorem 1.2 | [`RegSpaceSobolev.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | A series of cones in $`W^{s,p}`$, $`s\lt1+D/p`$. |
+| §9, after Theorem 1.2 | [`RegSpaceWeak.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | Its derivatives of order $`2\le j\le D`$ in weak $`L^{D/(j-1)}`$. |
+| §9, after Theorem 1.2 | [`RegSpaceJumps.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | Its derivative for $`D=1`$. |
+| §9, Theorem 1.3 | [`RegSpaceSharp.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | One kink excludes all other spaces on the critical line. |
+| §9, Theorem 1.3 | [`RegSpaceNoKink.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | One more derivative without kinks. |
+| §9, Proposition 9.3 | [`RegSpaceMeasure.Stmt`](../BoundaryLayers/Statements/Regularity/Spaces.lean) | The derivatives of order $`D+1`$: integrable functions without kinks, and not all measures with a kink. |
+| §9, Proposition 9.3 | [`RegSpacePrincipal.Stmt`](../BoundaryLayers/Statements/Regularity/Principal.lean) | The derivatives of order $`D+1`$ as a function, point masses and principal values. |

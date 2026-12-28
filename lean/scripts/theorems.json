@@ -37,5 +37,30 @@
     "Expansion.RelativeError.proof",
     "Expansion.FlatNoLimit.proof",
     "Expansion.FlatNoRate.proof"
+  ],
+  "Structure": [
+    "Structure.Dirichlet.proof",
+    "Structure.Neumann.proof",
+    "Regularity.Dirichlet.proof",
+    "Regularity.Neumann.proof",
+    "Regularity.Jumps.proof",
+    "Regularity.Differentiable.proof",
+    "Regularity.Sharp.proof",
+    "Regularity.NoKink.proof",
+    "Regularity.Principal.proof",
+    "ConeFormula.Dirichlet.proof",
+    "ConeFormula.Neumann.proof",
+    "ConeTrace.Neumann.proof",
+    "ConeData.Dirichlet.proof",
+    "ConeData.Neumann.proof",
+    "SymbolScalar.proof",
+    "PointExpansion.Rational.proof",
+    "PointExpansion.Diophantine.proof",
+    "PointExpansion.Measure.proof",
+    "PointExpansion.Kernels.proof",
+    "PointExpansion.Layers.proof",
+    "KinksEverywhere.proof",
+    "Laminate.Dirichlet.proof",
+    "Laminate.Neumann.proof"
   ]
 }
